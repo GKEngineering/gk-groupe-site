@@ -1,7 +1,7 @@
 /* ── ESPACE CLIENT — GK Groupe inc (s'ajoute à style.css) ── */
 [hidden]{display:none !important;}
 .ec-body{background:var(--paper);min-height:100vh;display:flex;flex-direction:column;}
-.ec-header .logo{height:34px;}
+.ec-header .logo{height:20px;}
 .ec-header-right{display:flex;align-items:center;gap:22px;}
 .ec-back{font-size:14px;font-weight:600;color:var(--ink-soft);}
 .ec-back:hover{color:var(--blue);}
