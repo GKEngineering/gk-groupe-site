@@ -52,9 +52,9 @@
       '<div class="veh-row">' +
         '<div class="fg"><label for="' + id + '-a">Année *</label><select id="' + id + '-a" data-f="annee"></select></div>' +
         '<div class="fg"><label for="' + id + '-ma">Marque *</label><select id="' + id + '-ma" data-f="marque"></select>' +
-          '<input data-f="marque-autre" placeholder="Marque" hidden></div>' +
+          '<input data-f="marque-autre" placeholder="Marque" aria-label="Marque du véhicule" hidden></div>' +
         '<div class="fg"><label for="' + id + '-mo">Modèle *</label><select id="' + id + '-mo" data-f="modele" disabled></select>' +
-          '<input data-f="modele-autre" placeholder="Modèle" hidden></div>' +
+          '<input data-f="modele-autre" placeholder="Modèle" aria-label="Modèle du véhicule" hidden></div>' +
       '</div>';
 
     var f = {};

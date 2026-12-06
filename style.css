@@ -238,7 +238,7 @@
   .modal-overlay.open .modal-box{transform:translateY(0);}
   .modal-close{
     position:absolute;top:16px;right:18px;background:none;border:none;
-    font-size:22px;cursor:pointer;color:#aab;width:36px;height:36px;
+    font-size:22px;cursor:pointer;color:var(--mono-grey);width:36px;height:36px;
     display:flex;align-items:center;justify-content:center;border-radius:50%;
     transition:background .15s;
   }
@@ -655,4 +655,20 @@
     #preloader img{opacity:1;}
     #trk-truck{transition:none;}
     .gkx-lines i{transition:none;}
+  }
+
+  /* lien d'évitement : visible seulement au clavier */
+  .skip-link{position:absolute;left:16px;top:-48px;z-index:1000;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px;}
+  .skip-link:focus{top:12px;}
+  .hero:focus{outline:none;}
+  /* mobile : 16 px dans les champs (sinon iOS zoome à chaque saisie) */
+  @media (max-width:768px){
+    input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px !important;}  /* !important : passe devant les règles .fg input à 14 px */
+  }
+  /* écrans tactiles : zones de toucher d'au moins 44 px */
+  @media (pointer:coarse){
+    .burger,.modal-close{min-width:44px;min-height:44px;}
+    .filter-btn,.job-btn,.call-btn,.ec-tab,.ec-chip,.ec-textbtn,.cta-phone,.adm-btn{min-height:44px;}
+    a:has(> .logo){display:inline-flex;align-items:center;min-height:44px;}
+    .ec-back,.cta-phone{display:inline-flex;align-items:center;justify-content:center;min-height:44px;}
   }

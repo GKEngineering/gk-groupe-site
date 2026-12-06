@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=202612062100">
+<link rel="stylesheet" href="style.css?v=202612062400">
 
 
 <!-- Open Graph / partage sur réseaux sociaux -->
@@ -108,6 +108,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 </head>
 <body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
 
 <div id="preloader"><img src="logo-white.png" alt="GK Groupe inc"></div>
 
@@ -155,7 +156,7 @@
   <button onclick="openModal('soumission')" class="mcb-btn mcb-quote"> Soumission gratuite</button>
 </div>
 
-<section class="hero">
+<section class="hero" id="contenu" tabindex="-1">
   <div class="route-track" aria-hidden="true">
     <svg viewBox="0 0 1200 700" preserveAspectRatio="none">
       <path class="route-line" d="M -50 600 C 250 500, 350 650, 600 500 S 950 250, 1300 350"/>
@@ -280,11 +281,11 @@
   <p class="partners-label">Partenaires de confiance</p>
   <div class="logo-track-wrap">
     <div class="logo-track">
-      <div class="partner-logo"><img src="nationex-logo.png" alt="Nationex"></div>
-      <div class="partner-logo"><img src="intelcom.png" alt="Intelcom"></div>
-      <div class="partner-logo"><img src="GLS.png" alt="GLS"></div>
-      <div class="partner-logo"><img src="logo ford.png" alt="Ford"></div>
-      <div class="partner-logo"><img src="Enterprise-Rent-A-Car-Logo.png" alt="Enterprise Rent-A-Car"></div>
+      <div class="partner-logo"><img loading="lazy" src="nationex-logo.png" alt="Nationex"></div>
+      <div class="partner-logo"><img loading="lazy" src="intelcom.png" alt="Intelcom"></div>
+      <div class="partner-logo"><img loading="lazy" src="GLS.png" alt="GLS"></div>
+      <div class="partner-logo"><img loading="lazy" src="logo ford.png" alt="Ford"></div>
+      <div class="partner-logo"><img loading="lazy" src="Enterprise-Rent-A-Car-Logo.png" alt="Enterprise Rent-A-Car"></div>
     </div>
   </div>
 </div>
@@ -586,12 +587,12 @@
       <input type="hidden" name="from_name" value="Site GK Groupe inc">
       <input type="checkbox" name="botcheck" style="display:none">
       <div class="frow">
-        <div class="fg"><label for="s-prenom">Prénom *</label><input id="s-prenom" name="prenom" required placeholder="Jean"></div>
-        <div class="fg"><label for="s-nom">Nom *</label><input id="s-nom" name="nom" required placeholder="Tremblay"></div>
+        <div class="fg"><label for="s-prenom">Prénom *</label><input id="s-prenom" name="prenom" autocomplete="given-name" required placeholder="Jean"></div>
+        <div class="fg"><label for="s-nom">Nom *</label><input id="s-nom" name="nom" autocomplete="family-name" required placeholder="Tremblay"></div>
       </div>
       <div class="frow">
-        <div class="fg"><label for="s-telephone">Téléphone *</label><input id="s-telephone" name="telephone" type="tel" required placeholder="418 000-0000"></div>
-        <div class="fg"><label for="s-courriel">Courriel *</label><input id="s-courriel" name="courriel" type="email" required placeholder="vous@exemple.com"></div>
+        <div class="fg"><label for="s-telephone">Téléphone *</label><input id="s-telephone" name="telephone" type="tel" autocomplete="tel" required placeholder="418 000-0000"></div>
+        <div class="fg"><label for="s-courriel">Courriel *</label><input id="s-courriel" name="courriel" type="email" autocomplete="email" required placeholder="vous@exemple.com"></div>
       </div>
       <div class="fg">
         <label for="s-service">Service demandé *</label>
@@ -613,8 +614,8 @@
       <div class="fg"><label for="s-message">Détails / Description</label><textarea id="s-message" name="message" placeholder="Décrivez votre besoin, adresses, quantité, contraintes..."></textarea></div>
       <button type="submit" class="form-submit">Envoyer la demande</button>
       <p class="form-note">Envoi sécurisé vers gestion@gkgroupeinc.com · <a href="confidentialite.html">Politique de confidentialité</a></p>
-      <div class="form-sent" id="s-sent">Demande envoyée. Nous vous contactons sous 24 h.</div>
-      <div class="form-error" id="s-error">Erreur d'envoi. Appelez-nous directement au <a href="tel:+15814470086">581-447-0086</a>.</div>
+      <div class="form-sent" id="s-sent" role="status">Demande envoyée. Nous vous contactons sous 24 h.</div>
+      <div class="form-error" id="s-error" role="alert">Erreur d'envoi. Appelez-nous directement au <a href="tel:+15814470086">581-447-0086</a>.</div>
     </form>
   </div>
 </div>
@@ -632,12 +633,12 @@
       <input type="hidden" name="poste" id="c-poste-hidden">
       <input type="checkbox" name="botcheck" style="display:none">
       <div class="frow">
-        <div class="fg"><label for="c-prenom">Prénom *</label><input id="c-prenom" name="prenom" required placeholder="Marie"></div>
-        <div class="fg"><label for="c-nom">Nom *</label><input id="c-nom" name="nom" required placeholder="Gagnon"></div>
+        <div class="fg"><label for="c-prenom">Prénom *</label><input id="c-prenom" name="prenom" autocomplete="given-name" required placeholder="Marie"></div>
+        <div class="fg"><label for="c-nom">Nom *</label><input id="c-nom" name="nom" autocomplete="family-name" required placeholder="Gagnon"></div>
       </div>
       <div class="frow">
-        <div class="fg"><label for="c-telephone">Téléphone *</label><input id="c-telephone" name="telephone" type="tel" required placeholder="581 000-0000"></div>
-        <div class="fg"><label for="c-courriel">Courriel *</label><input id="c-courriel" name="courriel" type="email" required placeholder="vous@exemple.com"></div>
+        <div class="fg"><label for="c-telephone">Téléphone *</label><input id="c-telephone" name="telephone" type="tel" autocomplete="tel" required placeholder="581 000-0000"></div>
+        <div class="fg"><label for="c-courriel">Courriel *</label><input id="c-courriel" name="courriel" type="email" autocomplete="email" required placeholder="vous@exemple.com"></div>
       </div>
       <div class="fg"><label for="c-poste-affiche">Poste visé</label><input name="poste_affiche" id="c-poste-affiche" placeholder="Ex: Livreur, Mécanicien..."></div>
       <div class="fg">
@@ -653,14 +654,14 @@
       <p class="cv-mail">Vous avez un CV ? Envoyez-le à <a href="mailto:recrutement@gkgroupeinc.com?subject=Candidature%20%E2%80%94%20CV">recrutement@gkgroupeinc.com</a> après avoir rempli ce formulaire.</p>
       <button type="submit" class="form-submit">Envoyer ma candidature</button>
       <p class="form-note">Envoi sécurisé vers recrutement@gkgroupeinc.com · <a href="confidentialite.html">Politique de confidentialité</a></p>
-      <div class="form-sent" id="c-sent">Candidature envoyée. Si vous avez un CV, envoyez-le à recrutement@gkgroupeinc.com.</div>
-      <div class="form-error" id="c-error">Erreur d'envoi. Appelez-nous directement au <a href="tel:+15814470086">581-447-0086</a>.</div>
+      <div class="form-sent" id="c-sent" role="status">Candidature envoyée. Si vous avez un CV, envoyez-le à recrutement@gkgroupeinc.com.</div>
+      <div class="form-error" id="c-error" role="alert">Erreur d'envoi. Appelez-nous directement au <a href="tel:+15814470086">581-447-0086</a>.</div>
     </form>
   </div>
 </div>
 
 <script src="consent.js?v=202612061200"></script>
-<script src="vehicules.js?v=202612061200"></script>
+<script src="vehicules.js?v=202612062400"></script>
 <script>
 /* ── HORAIRES GOOGLE : saisons recalculées automatiquement (été 7h-20h, hiver 8h-17h) ── */
 (function(){
