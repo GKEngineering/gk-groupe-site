@@ -199,9 +199,9 @@
     return '<div class="ec-item">' +
       '<div class="ec-item-main"><strong>' + esc(LABELS.service[r.service]) + '</strong>' +
       '<span class="ec-muted">' + esc(fmtDate(r.date_souhaitee)) + ' · ' + esc(LABELS.plage[r.plage_horaire]) + '</span>' +
-      (vehiculeTexte(r) ? '<span class="ec-muted ec-small">🚗 ' + esc(vehiculeTexte(r)) + '</span>' : '') +
+      (vehiculeTexte(r) ? '<span class="ec-muted ec-small">' + esc(vehiculeTexte(r)) + '</span>' : '') +
       '<span class="ec-muted ec-small">' + esc(r.adresse) + '</span>' +
-      (r.rdv_debut && r.statut === 'confirmee' ? '<span class="ec-rdv">📅 Rendez-vous : ' + esc(fmtRdv(r.rdv_debut)) + '</span>' : '') +
+      (r.rdv_debut && r.statut === 'confirmee' ? '<span class="ec-rdv">Rendez-vous : ' + esc(fmtRdv(r.rdv_debut)) + '</span>' : '') +
       (r.reponse_admin ? '<div class="ec-reply"><b>Message de GK Groupe</b>' + esc(r.reponse_admin) + '</div>' : '') +
       '</div>' +
       '<div class="ec-item-side">' + badge(r.statut, 'resa') +
@@ -679,7 +679,7 @@
       body = '<div class="as-summary">' +
         (s.lignes && s.lignes.length ? '<span class="ec-amount">' + esc(fmtMoney(t.total)) + '</span><button class="adm-btn" data-as="pdf">PDF ↓</button>' : '') +
         (s.statut === 'acceptee' ? soumFactureAction(s) : '') +
-        (s.statut !== 'acceptee' ? '<button class="adm-btn adm-bad" data-as="delete">🗑 Supprimer</button>' : '') +
+        (s.statut !== 'acceptee' ? '<button class="adm-btn adm-bad" data-as="delete">Supprimer</button>' : '') +
         (s.repondue_at ? '<span class="ec-muted ec-small">Réponse du client le ' + esc(fmtDateTime(s.repondue_at)) + '</span>' : '') +
         '</div><p class="ec-msg" role="status"></p>';
     }
@@ -892,8 +892,8 @@
 
   function soumFactureAction(s){
     var f = afState.rows.filter(function(x){ return x.soumission_id === s.id && x.statut !== 'annulee'; })[0];
-    if(!f) return '<button class="adm-btn adm-ok" data-as="facture">🧾 Créer la facture finale</button>';
-    return factBadge(f, FACT_ADMIN).replace('">', '">🧾 ' + esc(factureNumero(f)) + ' · ') +
+    if(!f) return '<button class="adm-btn adm-ok" data-as="facture">Créer la facture finale</button>';
+    return factBadge(f, FACT_ADMIN).replace('">', '">' + esc(factureNumero(f)) + ' · ') +
       '<button class="ec-textbtn" data-as="goto-facture" data-statut="' + esc(f.statut) + '">Voir la facture</button>';
   }
 
@@ -946,13 +946,13 @@
         '<div class="adm-actions">' +
           '<button class="adm-btn" data-af="pdf">Aperçu PDF</button>' +
           '<button class="adm-btn adm-ok" data-af="send">' + (f.statut === 'envoyee' ? 'Mettre à jour et renvoyer' : 'Envoyer la facture au client') + '</button>' +
-          (f.statut === 'envoyee' ? '<button class="adm-btn adm-ok" data-af="paid">✓ Marquer payée</button><button class="adm-btn adm-bad" data-af="cancel">Annuler la facture</button>'
-                                   : '<button class="adm-btn adm-bad" data-af="delete">🗑 Supprimer le brouillon</button>') +
+          (f.statut === 'envoyee' ? '<button class="adm-btn adm-ok" data-af="paid">Marquer payée</button><button class="adm-btn adm-bad" data-af="cancel">Annuler la facture</button>'
+                                   : '<button class="adm-btn adm-bad" data-af="delete">Supprimer le brouillon</button>') +
         '</div><p class="ec-msg" role="status"></p></div>';
     } else {
       body = '<div class="as-summary"><span class="ec-amount">' + esc(fmtMoney(t.total)) + '</span>' +
         '<button class="adm-btn" data-af="pdf">PDF ↓</button>' +
-        (f.statut === 'payee' ? '<button class="ec-textbtn" data-af="unpaid">Annuler « payée »</button>' : '<button class="adm-btn adm-bad" data-af="delete">🗑 Supprimer</button>') +
+        (f.statut === 'payee' ? '<button class="ec-textbtn" data-af="unpaid">Annuler « payée »</button>' : '<button class="adm-btn adm-bad" data-af="delete">Supprimer</button>') +
         (f.payee_at ? '<span class="ec-muted ec-small">Payée le ' + esc(fmtDateTime(f.payee_at)) + '</span>' : '') +
         '</div><p class="ec-msg" role="status"></p>';
     }
@@ -1082,7 +1082,7 @@
     sb.from('profiles').select('id, nom_complet, email, telephone, is_admin').order('nom_complet').then(function(res){
       anClients = (res.data || []).filter(function(p){ return !p.is_admin; });
       var sel = $('#an-client');
-      sel.innerHTML = '<option value="' + NEW_CLIENT + '">➕ Nouveau client (sans compte)</option>' +
+      sel.innerHTML = '<option value="' + NEW_CLIENT + '">Nouveau client (sans compte)</option>' +
         (anClients.length ? '<optgroup label="Clients avec un compte">' + anClients.map(function(p){
           return '<option value="' + esc(p.id) + '">' + esc((p.nom_complet || p.email) + (p.telephone ? ' · ' + p.telephone : '')) + '</option>';
         }).join('') + '</optgroup>' : '');
@@ -1178,7 +1178,7 @@
     $('#adm-list').innerHTML = rows.length ? rows.map(admItem).join('') : empty('Aucune réservation ici.');
     var bulk = $('#adm-bulk-delete');
     bulk.hidden = !(CLOSED.indexOf(adm.filter) !== -1 && rows.length > 1);
-    bulk.textContent = '🗑 Supprimer les ' + rows.length + ' réservations « ' + ADM_TITLES[adm.filter].toLowerCase() + ' »';
+    bulk.textContent = 'Supprimer les ' + rows.length + ' réservations « ' + ADM_TITLES[adm.filter].toLowerCase() + ' »';
   }
 
   // Seules les réservations terminées, annulées ou refusées peuvent être supprimées.
@@ -1192,10 +1192,10 @@
   function admItem(r){
     var c = resaClient(r);
     var actions = r.statut === 'en_attente'
-      ? '<button class="adm-btn adm-ok" data-adm-action="confirmee">✓ Accepter</button><button class="adm-btn adm-bad" data-adm-action="refusee">✕ Refuser</button>'
+      ? '<button class="adm-btn adm-ok" data-adm-action="confirmee">Accepter</button><button class="adm-btn adm-bad" data-adm-action="refusee">Refuser</button>'
       : r.statut === 'confirmee'
       ? '<button class="adm-btn adm-ok" data-adm-action="terminee">Marquer terminée</button><button class="adm-btn adm-bad" data-adm-action="refusee">Annuler / refuser</button>'
-      : '<button class="adm-btn adm-bad" data-adm-delete>🗑 Supprimer</button>';
+      : '<button class="adm-btn adm-bad" data-adm-delete>Supprimer</button>';
     return '<div class="adm-item" data-id="' + esc(r.id) + '">' +
       '<div class="adm-head"><div><strong>' + esc(LABELS.service[r.service]) + '</strong> ' + badge(r.statut, 'resa') +
         (r.creee_par_admin ? ' <span class="sq-src sq-src-site">Créée par GK</span>' : '') + '</div>' +
@@ -1226,13 +1226,13 @@
   function admSquare(r){
     var pay;
     if(r.paiement_statut === 'payee'){
-      pay = '<span class="ec-badge ec-ok">💳 Payée · ' + esc(fmtMoney(r.paiement_montant)) + '</span>';
+      pay = '<span class="ec-badge ec-ok">Payée · ' + esc(fmtMoney(r.paiement_montant)) + '</span>';
     } else if(r.paiement_url){
-      pay = '<span class="ec-badge ec-warn">💳 Paiement en attente · ' + esc(fmtMoney(r.paiement_montant)) + '</span>' +
+      pay = '<span class="ec-badge ec-warn">Paiement en attente · ' + esc(fmtMoney(r.paiement_montant)) + '</span>' +
             '<button class="ec-textbtn" data-sq="copy" data-url="' + esc(r.paiement_url) + '">Copier le lien</button>';
     } else if(isOpenResa(r)){
       pay = '<div class="sq-inline"><input type="number" min="1" step="0.01" placeholder="Montant $" data-sq-montant>' +
-            '<button class="adm-btn" data-sq="pay">💳 Demander le paiement</button></div>';
+            '<button class="adm-btn" data-sq="pay">Demander le paiement</button></div>';
     } else return '';
     return '<div class="sq-box"><span class="adm-k">Paiement Square</span><div class="sq-row">' + pay + '</div><p class="ec-msg sq-msg" role="status"></p></div>';
   }
@@ -1418,7 +1418,7 @@
     var t = document.createElement('div');
     t.className = 'ec-toast';
     t.setAttribute('role', 'status');
-    t.innerHTML = '<span>' + esc(text) + '</span>' + (mail ? '<a href="' + esc(mail) + '">Aussi l\'envoyer par courriel ✉</a>' : '');
+    t.innerHTML = '<span>' + esc(text) + '</span>' + (mail ? '<a href="' + esc(mail) + '">Aussi l\'envoyer par courriel</a>' : '');
     document.body.appendChild(t);
     setTimeout(function(){ t.remove(); }, 8000);
   }

@@ -329,7 +329,6 @@
     font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;
     color:var(--blue);
   }
-  .ticket.soon{background:repeating-linear-gradient(135deg,#fff,#fff 10px,#fafbff 10px,#fafbff 20px);}
   .ticket.soon .badge{color:var(--gold);}
 
   /* ---------- pourquoi / stats ---------- */
@@ -496,6 +495,8 @@
   .btn-white:hover{opacity:.88;}
   .btn-white-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45);padding:13px 24px;border-radius:10px;font-weight:600;font-size:14px;text-align:center;width:100%;transition:background .2s;}
   .btn-white-outline:hover{background:rgba(255,255,255,.12);}
+  .cta-phone{color:#fff;font-size:14px;text-align:center;text-decoration:underline;text-underline-offset:3px;opacity:.85;padding:4px 0;}
+  .cta-phone:hover{opacity:1;}
 
   /* ---- career grid ---- */
   .career-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
