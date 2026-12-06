@@ -14,6 +14,24 @@
         "value": "space grotesk",
         "createdAt": "2026-12-06T19:48:45.256Z",
         "reason": "agent: incumbent brand display font, polish pass preserves identity"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-06T21:32:15.187Z",
+        "reason": "Claude verified: #preloader logo starts at opacity 0 and fades in via logoIn keyframes (style.css:40-50)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-06T21:32:15.296Z",
+        "reason": "Claude verified: trk-map SVG and work-visual panels are full-bleed 190px visual panels with centered logos, no text against edges"
       }
     ]
   }
