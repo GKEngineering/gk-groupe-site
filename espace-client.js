@@ -18,6 +18,8 @@
     recue:'muted', en_preparation:'warn', en_route:'info', livree:'ok', probleme:'bad'
   };
   var LIVR_ORDER = ['recue','en_preparation','en_route','livree'];
+  // Le client a répondu ou annulé pendant que la page admin était ouverte : rien n'est écrasé.
+  var CHANGE_ENTRE_TEMPS = 'Ce dossier a changé entre-temps (le client a peut-être répondu ou annulé). Cliquez « Actualiser » puis réessayez.';
 
   var $ = function(s, root){ return (root || document).querySelector(s); };
   var $$ = function(s, root){ return Array.prototype.slice.call((root || document).querySelectorAll(s)); };
@@ -206,7 +208,7 @@
       (r.paiement_statut === 'payee' ? '<span class="ec-badge ec-ok">Payée ' + esc(fmtMoney(r.paiement_montant)) + '</span>'
         : r.paiement_statut === 'en_attente' && r.paiement_url && r.statut !== 'annulee' && r.statut !== 'refusee'
         ? '<a class="ec-pay" href="' + esc(r.paiement_url) + '" target="_blank" rel="noopener">Payer ' + esc(fmtMoney(r.paiement_montant)) + '</a>' : '') +
-      (withCancel && r.statut === 'en_attente' ? '<button class="ec-textbtn ec-danger" data-cancel="' + esc(r.id) + '">Annuler</button>' : '') +
+      (withCancel && r.statut === 'en_attente' && r.paiement_statut !== 'payee' ?'<button class="ec-textbtn ec-danger" data-cancel="' + esc(r.id) + '">Annuler</button>' : '') +
       '</div></div>';
   }
   function fmtRdv(d){
@@ -808,9 +810,10 @@
     } else return;
 
     $$('button', item).forEach(function(b){ b.disabled = true; });
-    sb.from('soumissions').update(patch).eq('id', s.id).then(function(res){
-      if(res.error){
-        setMsg(msg, 'Erreur : ' + res.error.message, true);
+    // .eq('statut', …) : on ne modifie que si le client n'a pas répondu entre-temps (page admin pas rafraîchie).
+    sb.from('soumissions').update(patch).eq('id', s.id).eq('statut', s.statut).select('id').then(function(res){
+      if(res.error || !res.data.length){
+        setMsg(msg, res.error ? 'Erreur : ' + res.error.message : CHANGE_ENTRE_TEMPS, true);
         $$('button', item).forEach(function(b){ b.disabled = false; });
         return;
       }
@@ -1051,9 +1054,9 @@
 
     if(question && !confirm(question)) return;
     $$('button', item).forEach(function(b){ b.disabled = true; });
-    sb.from('factures').update(patch).eq('id', f.id).then(function(res){
-      if(res.error){
-        setMsg(msg, 'Erreur : ' + res.error.message, true);
+    sb.from('factures').update(patch).eq('id', f.id).eq('statut', f.statut).select('id').then(function(res){
+      if(res.error || !res.data.length){
+        setMsg(msg, res.error ? 'Erreur : ' + res.error.message : CHANGE_ENTRE_TEMPS, true);
         $$('button', item).forEach(function(b){ b.disabled = false; });
         return;
       }
@@ -1381,9 +1384,9 @@
     if(action !== 'message') patch.statut = action;
     if(message){ patch.reponse_admin = message; patch.repondu_at = new Date().toISOString(); }
     $$('button', item).forEach(function(b){ b.disabled = true; });
-    sb.from('reservations').update(patch).eq('id', r.id).then(function(res){
-      if(res.error){
-        setMsg(msgEl, 'Erreur : ' + res.error.message, true);
+    sb.from('reservations').update(patch).eq('id', r.id).eq('statut', r.statut).select('id').then(function(res){
+      if(res.error || !res.data.length){
+        setMsg(msgEl, res.error ? 'Erreur : ' + res.error.message : CHANGE_ENTRE_TEMPS, true);
         $$('button', item).forEach(function(b){ b.disabled = false; });
         return;
       }

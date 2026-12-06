@@ -101,3 +101,19 @@ begin
 end $$;
 revoke all on function public.repondre_soumission(uuid, text) from public, anon;
 grant execute on function public.repondre_soumission(uuid, text) to authenticated;
+
+
+-- ── 5. Réservation déjà payée : le client ne peut plus l'annuler lui-même ──
+-- Sinon il pouvait payer par le lien Square puis annuler, et GK Groupe devait rembourser à la main.
+create or replace function public.annuler_reservation(p_id uuid)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  update public.reservations set statut = 'annulee'
+  where id = p_id and client_id = auth.uid() and statut = 'en_attente'
+    and paiement_statut is distinct from 'payee';
+  if not found then
+    raise exception 'Réservation introuvable, déjà traitée ou déjà payée (appelez-nous au 581-447-0086)';
+  end if;
+end $$;
+revoke all on function public.annuler_reservation(uuid) from public, anon;
+grant execute on function public.annuler_reservation(uuid) to authenticated;

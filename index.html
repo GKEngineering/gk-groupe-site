@@ -768,7 +768,7 @@ document.addEventListener('click', function(e){
 document.addEventListener('keydown', function(e){
   if(e.key === 'Escape'){
     closeModal('soumission'); closeModal('carriere');
-    document.getElementById('mobileNavOverlay').classList.remove('open');
+    if(document.getElementById('mobileNavOverlay').classList.contains('open')) toggleMobileNav();
   }
 });
 
@@ -880,7 +880,7 @@ var _qa = {
     wa: true
   },
   tarifs:{
-    user: '💰 Tarifs &amp; délais ?',
+    user: '💰 Tarifs & délais ?',
     bot: 'Nos tarifs sont établis selon chaque mandat. On offre des <b>soumissions gratuites</b> et sans engagement. Pour un estimé précis, notre équipe vous répondra rapidement.',
     wa: true
   },

@@ -181,14 +181,15 @@ create policy "etapes: admin" on public.livraison_etapes for all
 
 
 -- ── ANNULATION D'UNE RÉSERVATION PAR LE CLIENT ──────────────────
--- Le client peut seulement annuler une réservation encore « en attente ».
+-- Le client peut seulement annuler une réservation encore « en attente » et pas encore payée.
 create or replace function public.annuler_reservation(p_id uuid)
 returns void language plpgsql security definer set search_path = public as $$
 begin
   update public.reservations set statut = 'annulee'
-  where id = p_id and client_id = auth.uid() and statut = 'en_attente';
+  where id = p_id and client_id = auth.uid() and statut = 'en_attente'
+    and paiement_statut is distinct from 'payee';
   if not found then
-    raise exception 'Réservation introuvable ou déjà traitée';
+    raise exception 'Réservation introuvable, déjà traitée ou déjà payée (appelez-nous au 581-447-0086)';
   end if;
 end $$;
 revoke all on function public.annuler_reservation(uuid) from public, anon;
