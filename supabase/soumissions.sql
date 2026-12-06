@@ -42,23 +42,4 @@ drop policy if exists "soum: admin" on public.soumissions;
 create policy "soum: admin" on public.soumissions for all
   using (public.is_admin()) with check (public.is_admin());
 
--- Réponse du client : accepter / refuser une soumission envoyée, ou annuler sa demande.
-create or replace function public.repondre_soumission(p_id uuid, p_reponse text)
-returns void language plpgsql security definer set search_path = public as $$
-begin
-  if p_reponse in ('acceptee', 'refusee') then
-    update public.soumissions set statut = p_reponse, repondue_at = now()
-    where id = p_id and client_id = auth.uid() and statut = 'envoyee'
-      and (valide_jusqu is null or valide_jusqu >= (now() at time zone 'America/Toronto')::date);
-  elsif p_reponse = 'annulee' then
-    update public.soumissions set statut = 'annulee', repondue_at = now()
-    where id = p_id and client_id = auth.uid() and statut = 'demandee';
-  else
-    raise exception 'Réponse invalide';
-  end if;
-  if not found then
-    raise exception 'Soumission introuvable, déjà traitée ou expirée';
-  end if;
-end $$;
-revoke all on function public.repondre_soumission(uuid, text) from public, anon;
-grant execute on function public.repondre_soumission(uuid, text) to authenticated;
+-- La réponse du client (repondre_soumission) est définie dans securite.sql : lancer securite.sql ensuite.

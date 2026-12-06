@@ -180,42 +180,9 @@ create policy "etapes: admin" on public.livraison_etapes for all
   using (public.is_admin()) with check (public.is_admin());
 
 
--- ── ANNULATION D'UNE RÉSERVATION PAR LE CLIENT ──────────────────
--- Le client peut seulement annuler une réservation encore « en attente » et pas encore payée.
-create or replace function public.annuler_reservation(p_id uuid)
-returns void language plpgsql security definer set search_path = public as $$
-begin
-  update public.reservations set statut = 'annulee'
-  where id = p_id and client_id = auth.uid() and statut = 'en_attente'
-    and paiement_statut is distinct from 'payee'
-    and paiement_url is null;  -- lien de paiement envoyé : il reste actif chez Square, donc pas d'annulation en ligne
-  if not found then
-    raise exception 'Réservation introuvable, déjà traitée ou lien de paiement envoyé (appelez-nous au 581-447-0086)';
-  end if;
-end $$;
-revoke all on function public.annuler_reservation(uuid) from public, anon;
-grant execute on function public.annuler_reservation(uuid) to authenticated;
-
-
--- ── SUIVI PUBLIC PAR NUMÉRO ─────────────────────────────────────
--- Permet de suivre un colis sans compte, avec seulement le numéro de suivi.
--- Ne renvoie ni l'adresse, ni le client, ni les notes (les numéros se devinent).
-create or replace function public.suivre_livraison(p_numero text)
-returns json language sql stable security definer set search_path = public as $$
-  select json_build_object(
-    'numero_suivi', l.numero_suivi,
-    'statut',       l.statut,
-    'date_prevue',  l.date_prevue,
-    'updated_at',   l.updated_at,
-    'etapes', coalesce((
-      select json_agg(json_build_object('statut', e.statut, 'created_at', e.created_at)
-                      order by e.created_at)
-      from public.livraison_etapes e where e.livraison_id = l.id), '[]'::json)
-  )
-  from public.livraisons l
-  where upper(l.numero_suivi) = upper(trim(p_numero));
-$$;
-grant execute on function public.suivre_livraison(text) to anon, authenticated;
+-- ── FONCTIONS APPELÉES PAR LE SITE ──────────────────────────────
+-- annuler_reservation (annulation par le client) et suivre_livraison (suivi public par numéro)
+-- sont définies UNE seule fois, dans securite.sql : lancer securite.sql après ce fichier.
 
 
 -- ── STOCKAGE DES PDF (soumissions / factures) ───────────────────

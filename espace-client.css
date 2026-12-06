@@ -193,7 +193,6 @@
 .sq-note{white-space:pre-line;}
 .sq-src{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;}
 .sq-src-site{background:var(--blue-tint);color:var(--blue-deep);}
-.sq-src-square{background:#f1f1f1;color:#333;}
 #sq-agenda .ec-spinner{margin:40px auto;}
 .sq-tools{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
 .sq-tools .as-check{margin-bottom:0;font-size:13.5px;}

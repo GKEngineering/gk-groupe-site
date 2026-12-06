@@ -1308,8 +1308,7 @@
           '<div class="ec-item-main"><strong>' + esc(d.toLocaleTimeString('fr-CA', { hour:'2-digit', minute:'2-digit' })) + ' · ' + esc(b.service) + '</strong>' +
           '<span class="ec-muted">' + esc(b.client.nom) + (b.client.telephone ? ' · <a class="ec-link" href="tel:' + esc(b.client.telephone) + '">' + esc(b.client.telephone) + '</a>' : '') + '</span>' +
           (b.note ? '<span class="ec-muted ec-small sq-note">' + esc(b.note) + '</span>' : '') + '</div>' +
-          '<div class="ec-item-side"><span class="sq-src sq-src-' + b.source + '">' + (b.source === 'site' ? 'Site' : 'Square') + '</span>' +
-          '<span class="ec-muted ec-small">' + esc(b.duration_minutes) + ' min</span>' +
+          '<div class="ec-item-side"><span class="ec-muted ec-small">' + esc(b.duration_minutes) + ' min</span>' +
           '<span class="ec-badge ec-' + st[1] + '">' + esc(st[0]) + '</span></div></div>';
       }).join('');
   }

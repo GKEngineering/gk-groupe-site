@@ -82,6 +82,8 @@ Deno.serve(async (req) => {
     switch (body.action) {
       case 'payment_link': {
         const r = await loadReservation(body.reservation_id);
+        // Un lien déjà envoyé reste payable chez Square : en créer un 2e ferait perdre la trace du 1er paiement.
+        if (r.paiement_url) throw new HttpError(409, 'Un lien de paiement existe déjà pour cette réservation.');
         const montant = Math.round(Number(body.montant) * 100);
         if (!Number.isFinite(montant) || montant < 100) throw new HttpError(400, 'Montant invalide (1 $ minimum).');
         const nom = body.description?.trim() ||
@@ -103,7 +105,8 @@ Deno.serve(async (req) => {
           paiement_statut: 'en_attente',
           square_order_id: out.payment_link.order_id,
         };
-        await admin.from('reservations').update(patch).eq('id', r.id);
+        const { error } = await admin.from('reservations').update(patch).eq('id', r.id);
+        if (error) throw new HttpError(500, `Lien Square créé mais non enregistré (${error.message}). Ne le recréez pas : copiez-le depuis Square > Liens de paiement → ${patch.paiement_url}`);
         return json(patch);
       }
 
@@ -140,9 +143,6 @@ Deno.serve(async (req) => {
         const serviceName: Record<string, string> = {};
         for (const o of catalog.objects ?? []) serviceName[o.id] = itemNames[o.item_variation_data?.item_id] ?? o.item_variation_data?.name ?? 'Service';
 
-        const { data: linked } = await admin.from('reservations').select('id, square_booking_id').not('square_booking_id', 'is', null);
-        const linkedIds = new Set((linked ?? []).map((l) => l.square_booking_id));
-
         return json({
           bookings: bookings
             .sort((a, b) => a.start_at.localeCompare(b.start_at))
@@ -154,7 +154,6 @@ Deno.serve(async (req) => {
               service: (b.appointment_segments ?? []).map((s: any) => serviceName[s.service_variation_id]).filter(Boolean).join(', ') || 'Rendez-vous',
               client: custName[b.customer_id] ?? { nom: 'Client' },
               note: b.customer_note ?? '',
-              source: linkedIds.has(b.id) ? 'site' : 'square',
             })),
         });
       }

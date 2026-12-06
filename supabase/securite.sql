@@ -2,6 +2,8 @@
 --  GK Groupe inc — Correctifs de sécurité (novembre 2026)
 --  À coller dans Supabase > SQL Editor > New query, puis « Run ».
 --  À lancer APRÈS schema.sql, soumissions.sql et factures.sql. Relançable sans danger.
+--  Seul endroit où sont définies les fonctions appelées par le site (annuler_reservation,
+--  repondre_soumission, suivre_livraison) : ne pas les recopier ailleurs.
 -- ════════════════════════════════════════════════════════════════
 
 
@@ -13,6 +15,10 @@ returns trigger language plpgsql security definer set search_path = public as $$
 begin
   if public.is_admin() or coalesce(auth.role(), '') = 'service_role' then
     return new;
+  end if;
+  -- Le formulaire bloque les dates passées, mais seulement dans le navigateur.
+  if new.date_souhaitee < (now() at time zone 'America/Toronto')::date then
+    raise exception 'La date souhaitée est déjà passée.';
   end if;
   new.statut            := 'en_attente';
   new.paiement_montant  := null;

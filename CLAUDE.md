@@ -16,5 +16,6 @@ site public à jour.** Textes et commits en français.
   (rappel automatique par hook). Le MCP Supabase est en lecture seule.
 - **Sécurité** : la clé Supabase du navigateur est publique ; toute la protection est dans les RLS et les fonctions
   `security definer`. Utiliser l'agent `security-reviewer` avant de publier un changement Supabase/Square.
+- **Tests** : `node tests/run.mjs` (taxes TPS/TVQ et signature du webhook Square) avant de publier un changement d'argent ou de paiement.
 - **Vérifier** avec le skill `verify` (Playwright global) ; **publier** avec `/publier`.
 - `.mcp.json` contient une clé API : il est dans `.gitignore`, ne jamais le commiter.
