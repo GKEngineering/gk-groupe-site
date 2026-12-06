@@ -84,6 +84,7 @@ Deno.serve(async (req) => {
         const r = await loadReservation(body.reservation_id);
         // Un lien déjà envoyé reste payable chez Square : en créer un 2e ferait perdre la trace du 1er paiement.
         if (r.paiement_url) throw new HttpError(409, 'Un lien de paiement existe déjà pour cette réservation.');
+        if (r.statut === 'annulee' || r.statut === 'refusee') throw new HttpError(409, 'Réservation annulée ou refusée : pas de lien de paiement.');
         const montant = Math.round(Number(body.montant) * 100);
         if (!Number.isFinite(montant) || montant < 100) throw new HttpError(400, 'Montant invalide (1 $ minimum).');
         const nom = body.description?.trim() ||
@@ -105,8 +106,11 @@ Deno.serve(async (req) => {
           paiement_statut: 'en_attente',
           square_order_id: out.payment_link.order_id,
         };
-        const { error } = await admin.from('reservations').update(patch).eq('id', r.id);
+        // Écriture conditionnelle : pendant l'appel à Square, un autre clic a pu créer un lien ou le client a pu annuler.
+        const { data: saved, error } = await admin.from('reservations').update(patch)
+          .eq('id', r.id).eq('statut', r.statut).is('paiement_url', null).select('id');
         if (error) throw new HttpError(500, `Lien Square créé mais non enregistré (${error.message}). Ne le recréez pas : copiez-le depuis Square > Liens de paiement → ${patch.paiement_url}`);
+        if (!saved?.length) throw new HttpError(409, `La réservation a changé pendant la création du lien (autre lien ou annulation). Désactivez ce lien dans Square > Liens de paiement : ${patch.paiement_url}`);
         return json(patch);
       }
 
