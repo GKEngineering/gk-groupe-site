@@ -9,7 +9,6 @@
     service: { livraison:'Livraison', demenagement:'Déménagement', service_auto:'Service auto', detaillage:'Détaillage auto', autre:'Autre' },
     plage:   { matin:'Matin', apres_midi:'Après-midi', soir:'Soir' },
     resa:    { en_attente:'En attente', confirmee:'Confirmée', refusee:'Refusée', terminee:'Terminée', annulee:'Annulée' },
-    doc:     { envoyee:'Envoyée', acceptee:'Acceptée', refusee:'Refusée', payee:'Payée', en_retard:'En retard' },
     livr:    { recue:'Reçue', en_preparation:'En préparation', en_route:'En route', livree:'Livrée', probleme:'Problème' }
   };
   var TONE = {
@@ -70,7 +69,7 @@
   }
 
   var sb = window.supabase.createClient(cfg.url, cfg.anonKey);
-  var state = { user:null, profile:null, docs:[], docFilter:'tous' };
+  var state = { user:null, profile:null, docFilter:'tous' };
 
   /* ── AUTH ── */
   $$('[data-auth-tab]').forEach(function(btn){
@@ -178,7 +177,7 @@
   $$('[data-tab]').forEach(function(b){ b.addEventListener('click', function(){ goTab(b.dataset.tab); }); });
   $$('[data-go]').forEach(function(b){ b.addEventListener('click', function(){ goTab(b.dataset.go); }); });
 
-  function loadAll(){ loadReservations(); loadDocuments(); loadSoumissions(); loadFactures(); loadLivraisons(); }
+  function loadAll(){ loadReservations(); loadSoumissions(); loadFactures(); loadLivraisons(); }
 
   /* Réservations */
   function loadReservations(){
@@ -291,29 +290,12 @@
     }).catch(function(){ /* la réservation est déjà enregistrée dans Supabase */ });
   }
 
-  /* Soumissions & factures */
-  function loadDocuments(){
-    sb.from('documents').select('*').order('date_doc', { ascending:false }).then(function(res){
-      if(res.error){ $('#doc-list').innerHTML = empty('Impossible de charger vos documents.'); return; }
-      state.docs = res.data;
-      updateFactStat();
-      renderDocs();
-    });
-  }
+  /* Soumissions & factures du client (onglet Documents) */
   function renderDocs(){
-    var rows = state.docs.filter(function(d){ return state.docFilter === 'tous' || d.type === state.docFilter; });
     var soums = state.docFilter === 'facture' ? [] : state.soums;
     var facts = state.docFilter === 'soumission' ? [] : state.facts;
-    $('#doc-list').innerHTML = rows.length || soums.length || facts.length ?
-      facts.map(factItemClient).join('') + soums.map(soumItemClient).join('') + rows.map(function(d){
-      return '<div class="ec-item">' +
-        '<div class="ec-item-main"><strong>' + esc(d.titre) + '</strong>' +
-        '<span class="ec-muted">' + (d.type === 'facture' ? 'Facture' : 'Soumission') + ' n° ' + esc(d.numero) + ' · ' + esc(fmtDate(d.date_doc)) + '</span></div>' +
-        '<div class="ec-item-side">' + (d.montant != null ? '<span class="ec-amount">' + esc(fmtMoney(d.montant)) + '</span>' : '') +
-        badge(d.statut, 'doc') +
-        (d.fichier ? '<button class="ec-textbtn" data-pdf="' + esc(d.fichier) + '">PDF ↓</button>' : '') +
-        '</div></div>';
-    }).join('') : empty('Aucun document pour le moment. Cliquez « Demander une soumission » pour commencer.');
+    $('#doc-list').innerHTML = soums.length || facts.length ?
+      facts.map(factItemClient).join('') + soums.map(soumItemClient).join('') : empty('Aucun document pour le moment. Cliquez « Demander une soumission » pour commencer.');
   }
   $$('[data-doc-filter]').forEach(function(b){
     b.addEventListener('click', function(){
@@ -322,17 +304,6 @@
       renderDocs();
     });
   });
-  $('#doc-list').addEventListener('click', function(e){
-    var btn = e.target.closest('[data-pdf]');
-    if(!btn) return;
-    // Ouvre la fenêtre tout de suite (sinon le bloqueur de pop-up l'empêche), puis y charge le lien temporaire.
-    var win = window.open('', '_blank');
-    sb.storage.from('documents').createSignedUrl(btn.dataset.pdf, 120).then(function(res){
-      if(res.error){ if(win) win.close(); alert('Document introuvable. Contactez-nous.'); return; }
-      if(win) win.location = res.data.signedUrl; else location.href = res.data.signedUrl;
-    });
-  });
-
   /* ── SOUMISSIONS EN LIGNE ──
      Le client fait une demande → l'admin ajoute les lignes et l'envoie → le client la télécharge en PDF et répond. */
   var TPS = 0.05, TVQ = 0.09975;
@@ -849,8 +820,7 @@
   }
   function updateFactStat(){
     $('#stat-docs').textContent =
-      state.facts.filter(function(f){ return f.statut === 'envoyee'; }).length +
-      state.docs.filter(function(d){ return d.type === 'facture' && (d.statut === 'envoyee' || d.statut === 'en_retard'); }).length;
+      state.facts.filter(function(f){ return f.statut === 'envoyee'; }).length;
   }
   function factItemClient(f){
     var t = soumTotaux(f.lignes || [], f.taxes);
