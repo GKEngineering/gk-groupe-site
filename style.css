@@ -283,9 +283,11 @@
   .form-note{font-size:13px;line-height:1.5;color:var(--mono-grey);text-align:center;margin-top:10px;}
   .form-sent{
     display:none;background:#edfbf4;border:1.5px solid #5dd99a;
-    border-radius:10px;padding:16px;text-align:center;color:#1a6e3c;
-    font-weight:600;margin-top:14px;font-size:14px;
+    border-radius:10px;padding:16px 16px 16px 52px;color:#1a6e3c;
+    font-weight:600;margin-top:14px;font-size:14px;position:relative;
   }
+  /* coche en pixels (pixelBurst) : 26 px de canevas affichés à x3, centrés dans la marge gauche */
+  .form-sent .px-burst{position:absolute;left:-13px;top:50%;width:78px;height:78px;margin-top:-39px;image-rendering:pixelated;pointer-events:none;}
   .form-error{
     display:none;background:#fdecec;border:1.5px solid #e8a3a3;
     border-radius:10px;padding:16px;text-align:center;color:#8a1f1f;

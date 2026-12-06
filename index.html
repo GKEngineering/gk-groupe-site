@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=202612062000">
+<link rel="stylesheet" href="style.css?v=202612062100">
 
 
 <!-- Open Graph / partage sur réseaux sociaux -->
@@ -801,6 +801,50 @@ document.addEventListener('keydown', function(e){
   }
 });
 
+/* ── Confirmation d'envoi : une petite explosion de pixels qui se pose en coche, jouée une fois ── */
+function pixelBurst(anchor){
+  if(!anchor) return;
+  var N = 26, S = 3, C = N / 2, FPS = 15, D = .9;
+  // vert du message de succès, du plus foncé au plus pâle : l'effet s'éteint en pâlissant sur le fond vert clair
+  var RAMP = ['#14532d', '#1a6e3c', '#2f9e5f', '#5dd99a', '#b6ecd0'];
+  var old = anchor.querySelector('canvas'); if(old) old.remove();
+  var c = document.createElement('canvas'); c.width = c.height = N;
+  c.className = 'px-burst'; c.setAttribute('aria-hidden', 'true');
+  anchor.appendChild(c);
+  var g = c.getContext('2d'), t0 = performance.now(), sparks = [];
+  for(var i = 0; i < 10; i++) sparks.push({ a: i/10*Math.PI*2 + (i%2 ? .2 : -.1), v: 6 + (i*7%5)*1.2, life: .4 + (i*5%4)*.08 });
+  // coche 7 x 5, épaisse de 2 pixels
+  var CHECK = [[-3,0],[-2,1],[-1,2],[0,1],[1,0],[2,-1],[3,-2]];
+  function px(x, y, col){ x = Math.round(x); y = Math.round(y); if(x < 0 || y < 0 || x >= N || y >= N) return; g.fillStyle = col; g.fillRect(x, y, 1, 1); }
+  function ramp(p){ return RAMP[Math.min(RAMP.length - 1, Math.floor(p * RAMP.length))]; }
+  function out3(p){ return 1 - Math.pow(1 - p, 3); }
+  function check(upto){ for(var k = 0; k < upto; k++){ px(C + CHECK[k][0], C + CHECK[k][1], RAMP[1]); px(C + CHECK[k][0], C + CHECK[k][1] + 1, RAMP[0]); } }
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ check(CHECK.length); return; }
+  function frame(now){
+    var t = Math.floor((now - t0) / 1000 * FPS) / FPS;   // pas de 15 i/s, comme un sprite
+    g.clearRect(0, 0, N, N);
+    if(t < .14){                                        // éclair en croix, 2 images
+      var L = t < .07 ? 4 : 2;
+      for(var k = -L; k <= L; k++){ px(C + k, C, RAMP[1]); px(C, C + k, RAMP[1]); }
+      px(C, C, RAMP[0]);
+    }
+    if(t >= .07 && t < .4){                             // anneau qui s'ouvre et pâlit, après l'éclair
+      var p = (t - .07) / .33, rr = 3 + out3(p) * 5, n = Math.ceil(rr * 9);
+      for(var j = 0; j < n; j++){ var a = j / n * Math.PI * 2; px(C + Math.cos(a)*rr, C + Math.sin(a)*rr, ramp(p + .2)); }
+    }
+    sparks.forEach(function(s){                         // étincelles : partent vite, freinent, tombent un peu
+      if(t > s.life) return;
+      var p = t / s.life, d = 3 + s.v * out3(p);
+      var x = C + Math.cos(s.a)*d, y = C + Math.sin(s.a)*d + p*p*2;
+      if(p > .7 && Math.floor(t * FPS) % 2) return;     // scintille avant de s'éteindre
+      px(x, y, ramp(p));
+    });
+    if(t >= .27) check(Math.min(CHECK.length, Math.floor((t - .27) * FPS * 2) + 1));   // la coche se trace
+    if(t < D) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
 /* ── SOUMISSION FORM (envoi direct via Web3Forms) ── */
 var sVehicule = GKVehicule.mount(document.getElementById('s-vehicule'), 'vehicule_');
 var sService = document.querySelector('#form-soumission select[name=service]');
@@ -819,6 +863,7 @@ document.getElementById('form-soumission').addEventListener('submit', function(e
   }).then(function(res){ return res.json(); })
   .then(function(res){ if(!res.success) throw new Error(res.message || 'error');
     document.getElementById('s-sent').style.display = 'block';
+    pixelBurst(document.getElementById('s-sent'));
     setTimeout(function(){ closeModal('soumission'); document.getElementById('s-sent').style.display='none'; }, 2500);
     form.reset();
     sVehicule.reset();
@@ -843,6 +888,7 @@ document.getElementById('form-carriere').addEventListener('submit', function(e){
   }).then(function(res){ return res.json(); })
   .then(function(res){ if(!res.success) throw new Error(res.message || 'error');
     document.getElementById('c-sent').style.display = 'block';
+    pixelBurst(document.getElementById('c-sent'));
     setTimeout(function(){ closeModal('carriere'); document.getElementById('c-sent').style.display='none'; }, 2500);
     form.reset();
   }).catch(function(){
