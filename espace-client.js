@@ -374,6 +374,7 @@
   syncSoumVehicule();
   function toggleSoumAsk(on){
     $('#soum-ask').hidden = !on;
+    $('#btn-soum-ask').hidden = on; // pas de doublon pendant que le formulaire est ouvert
     if(on){ $('#soum-date').min = dateLocale(); $('#soum-desc').focus(); }
   }
   $('#btn-soum-ask').addEventListener('click', function(){ toggleSoumAsk($('#soum-ask').hidden); });
