@@ -15,12 +15,14 @@
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
-    font-family:'Inter',sans-serif;
+    font-family:'Archivo',sans-serif;
     background:var(--white);
     color:var(--ink);
     overflow-x:hidden;
   }
-  h1,h2,h3,.disp{font-family:'Space Grotesk',sans-serif;}
+  h1,h2,h3,.disp{font-family:'Archivo',sans-serif;}
+  /* titres en Archivo Expanded : la largeur du lettrage d'un camion fait le caractère, pas la couleur */
+  h1,h2,.disp{font-stretch:125%;}
   .mono{font-family:'JetBrains Mono',monospace;}
   a{color:inherit;text-decoration:none;}
   img{max-width:100%;display:block;}
@@ -139,7 +141,6 @@
     letter-spacing:-.02em;
     max-width:640px;
   }
-  .hero h1 .accent{color:var(--blue);}
   .hero p.lede{
     margin-top:24px;
     font-size:clamp(16px,1.6vw,19px);
@@ -217,7 +218,7 @@
   }
   .ticker-track{display:flex;flex-wrap:wrap;gap:8px 24px;}
   .ticker-track span{
-    font-family:'Inter',sans-serif;font-weight:500;
+    font-family:'Archivo',sans-serif;font-weight:500;
     font-size:13px;color:var(--mono-grey);
   }
 
@@ -243,13 +244,13 @@
     transition:background .15s;
   }
   .modal-close:hover{background:#f0f2f8;color:#333;}
-  .modal-box h3{font-family:'Space Grotesk',sans-serif;font-size:23px;font-weight:600;margin-bottom:4px;}
+  .modal-box h3{font-family:'Archivo',sans-serif;font-stretch:125%;font-size:23px;font-weight:600;margin-bottom:4px;}
   .modal-box .msub{font-size:13.5px;color:var(--mono-grey);margin-bottom:26px;line-height:1.45;}
   .fg{display:flex;flex-direction:column;gap:5px;margin-bottom:14px;}
   .fg label{font-size:12px;font-weight:600;letter-spacing:.03em;color:#444;}
   .fg input,.fg select,.fg textarea{
     padding:11px 13px;border:1.5px solid var(--line);border-radius:9px;
-    font-size:14px;font-family:'Inter',sans-serif;color:var(--ink);
+    font-size:14px;font-family:'Archivo',sans-serif;color:var(--ink);
     background:#fafbff;transition:border-color .2s;outline:none;width:100%;
   }
   .fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--blue);}
@@ -328,7 +329,7 @@
   .ticket p{font-size:14px;color:var(--mono-grey);line-height:1.55;}
   .ticket .badge{
     margin-top:auto;padding-top:18px;
-    font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;
+    font-family:'Archivo',sans-serif;font-size:12.5px;font-weight:600;
     color:var(--blue);
   }
   .ticket.soon .badge{color:var(--gold);}
@@ -341,16 +342,17 @@
   }
   .why-item:last-child{border-bottom:1px solid var(--line);}
   
-  .why-item h3{font-family:'Inter',sans-serif;font-size:18px;font-weight:600;margin-bottom:6px;}
+  .why-item h3{font-family:'Archivo',sans-serif;font-size:18px;font-weight:600;margin-bottom:6px;}
   .why-item p{font-size:14.5px;color:var(--mono-grey);line-height:1.55;}
   .stat-card{
     background:var(--ink);color:#fff;border-radius:var(--radius);
     padding:46px 36px;
   }
-  .stat-card .row{display:flex;justify-content:space-between;align-items:flex-end;padding:20px 0;border-bottom:1px solid #2a3350;}
-  .stat-card .row:last-child{border-bottom:none;}
-  .stat-card .row .val{font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:500;color:var(--blue);}
-  .stat-card .row .lbl{font-size:13px;color:#9aa3b5;max-width:160px;text-align:right;}
+  .stat-card ul{list-style:none;}
+  .stat-card li{padding:20px 0;border-bottom:1px solid #2a3350;font-size:17px;line-height:1.45;color:#b8c0d4;}
+  .stat-card li:first-child{padding-top:0;}
+  .stat-card li:last-child{border-bottom:none;padding-bottom:0;}
+  .stat-card li b{color:#fff;font-weight:600;}
 
   /* ---------- partner logos ---------- */
   .partners{
@@ -362,7 +364,7 @@
   }
   .partners-label{
     text-align:center;
-    font-family:'Inter',sans-serif;font-weight:500;
+    font-family:'Archivo',sans-serif;font-weight:500;
     font-size:13px;letter-spacing:.01em;
     color:#8a95b4;margin-bottom:32px;
   }
@@ -388,7 +390,7 @@
   .portfolio .section-head p{color:#9aa3b5;}
   .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:46px;}
   .filter-btn{
-    font-family:'Inter',sans-serif;font-size:13px;font-weight:500;
+    font-family:'Archivo',sans-serif;font-size:13px;font-weight:500;
     padding:9px 16px;border-radius:999px;border:1px solid #2a3350;color:#9aa3b5;
     cursor:pointer;background:transparent;transition:background-color .15s ease,border-color .15s ease,color .15s ease;
   }
@@ -421,7 +423,7 @@
     background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 14px,transparent 14px 26px);
     -webkit-mask:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);mask:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);
   }
-  .gkx-gk{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:64px;letter-spacing:-.02em;color:var(--blue);}
+  .gkx-gk{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:600;font-size:64px;letter-spacing:-.02em;color:var(--blue);}
   .gkx-express{
     font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;
     letter-spacing:.42em;text-transform:uppercase;color:#fff;margin-top:8px;padding-left:.42em;
@@ -433,7 +435,7 @@
   .gkx-lines i:nth-child(3){width:26px;}
   .work-info{padding:24px 26px 28px;}
   .work-info .cat{font-size:12.5px;font-weight:600;color:#6f97ff;margin-bottom:9px;display:block;}
-  .work-info h3{font-family:'Inter',sans-serif;font-size:18px;font-weight:600;margin-bottom:8px;color:#fff;}
+  .work-info h3{font-family:'Archivo',sans-serif;font-size:18px;font-weight:600;margin-bottom:8px;color:#fff;}
   .work-info p{font-size:13.5px;color:#8a95b4;line-height:1.55;}
   .work-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;list-style:none;}
   .work-tags li{
@@ -451,13 +453,13 @@
   .pack-card.featured{border:2px solid var(--blue);z-index:1;}
   .pack-badge{
     position:absolute;top:-15px;left:50%;transform:translateX(-50%);
-    background:var(--blue);color:#fff;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;
+    background:var(--blue);color:#fff;font-family:'Archivo',sans-serif;font-size:12px;font-weight:600;
     padding:6px 12px;border-radius:8px;display:flex;align-items:center;gap:6px;
     white-space:nowrap;
   }
   .pack-badge svg{width:12px;height:12px;}
   .pack-name{font-size:20px;font-weight:600;margin-bottom:8px;}
-  .pack-price{font-family:'Space Grotesk',sans-serif;font-size:38px;font-weight:500;color:var(--blue);font-variant-numeric:tabular-nums;line-height:1;}
+  .pack-price{font-family:'Archivo',sans-serif;font-stretch:125%;font-size:38px;font-weight:500;color:var(--blue);font-variant-numeric:tabular-nums;line-height:1;}
   .pack-price sup{font-size:14px;font-weight:600;margin-left:6px;color:var(--mono-grey);top:0;}
   .pack-tax{font-size:12px;color:var(--mono-grey);margin:6px 0 24px;}
   .pack-list{list-style:none;display:flex;flex-direction:column;gap:13px;margin-bottom:26px;flex:1;}
@@ -479,8 +481,8 @@
   /* ---------- process ---------- */
   .process-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
   .proc{background:#fff;padding:32px 24px;}
-  .proc .pn{display:block;font-family:'Space Grotesk',sans-serif;font-weight:500;font-variant-numeric:tabular-nums;color:var(--blue);font-size:15px;margin-bottom:10px;}
-  .proc h3{font-family:'Inter',sans-serif;font-size:16.5px;font-weight:600;margin-bottom:8px;}
+  .proc .pn{display:block;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:500;font-variant-numeric:tabular-nums;color:var(--blue);font-size:15px;margin-bottom:10px;}
+  .proc h3{font-family:'Archivo',sans-serif;font-size:16.5px;font-weight:600;margin-bottom:8px;}
   .proc p{font-size:13.5px;color:var(--mono-grey);line-height:1.5;}
 
   /* ---------- CTA / contact ---------- */
@@ -506,7 +508,7 @@
   .job-card:hover{border-color:#c3cad8;}
   .job-icon{color:var(--blue);}
   .job-icon svg{width:26px;height:26px;stroke-width:1.6;}
-  .job-card h3{font-family:'Inter',sans-serif;font-size:17px;font-weight:600;}
+  .job-card h3{font-family:'Archivo',sans-serif;font-size:17px;font-weight:600;}
   .job-card p{font-size:13.5px;color:var(--mono-grey);line-height:1.5;flex:1;}
   .job-btn{margin-top:6px;background:var(--ink);color:#fff;border:none;padding:11px 20px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;transition:background .2s;}
   .job-btn:hover{background:var(--blue);}
