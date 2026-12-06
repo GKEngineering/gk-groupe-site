@@ -188,6 +188,20 @@
   .trk-steps li.now{color:var(--ink);font-weight:500;}
   .trk-steps li.now::before{width:12px;height:12px;margin-left:2px;background:var(--blue);border:3px solid var(--blue-tint);box-sizing:content-box;margin-left:0;}
   .trk-steps time{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mono-grey);font-variant-numeric:tabular-nums;}
+  /* animation du suivi (script dans index.html) */
+  .trk-status{transition:background-color .3s ease,color .3s ease;}
+  .trk-status.ok{background:#e3f7ea;color:#12813f;}
+  .trk-status.ok::before{background:#12813f;}
+  .trk-steps li{transition:color .3s ease;}
+  .trk-steps li::before{transition:background-color .3s ease,border-color .3s ease;}
+  .trk-steps li.now.ok::before{background:#12813f;border-color:#e3f7ea;}
+  .trk-steps li.now.ok time{color:#12813f;}
+  #trk-dest{transition:fill .3s ease,stroke .3s ease;}
+  .trk-halo{transform-box:fill-box;transform-origin:center;}
+  .trk.moving .trk-halo{animation:trkPing 1.2s cubic-bezier(.16,1,.3,1) infinite;}
+  #trk-truck{transition:opacity .25s ease;}
+  .trk.arrived #trk-truck{opacity:0;}
+  @keyframes trkPing{0%{transform:scale(.6);fill-opacity:.3;}100%{transform:scale(1.6);fill-opacity:0;}}
   @media(max-width:1000px){
     .hero-top{grid-template-columns:1fr;gap:48px;}
     .trk{margin-left:0;}
@@ -611,3 +625,32 @@
   .gk-consent button.gk-accept{background:var(--blue);border-color:var(--blue);}
   .cv-mail{font-size:13px;color:var(--mono-grey);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;margin:6px 0 4px;line-height:1.5;}
   .cv-mail a{color:var(--blue);font-weight:600;text-decoration:underline;}
+
+  /* ---------- touches de mouvement ---------- */
+  /* listes : les éléments arrivent dans l'ordre (étapes 01→04, services) */
+  .process-row[data-reveal],.service-grid[data-reveal]{opacity:1;transform:none;}
+  .process-row[data-reveal] .proc,.service-grid[data-reveal] .ticket{opacity:0;transform:translateY(14px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1),background .25s ease;}
+  .process-row.in .proc,.service-grid.in .ticket{opacity:1;transform:none;}
+  .process-row .proc:nth-child(2),.service-grid .ticket:nth-child(2){transition-delay:90ms;}
+  .process-row .proc:nth-child(3),.service-grid .ticket:nth-child(3){transition-delay:180ms;}
+  .process-row .proc:nth-child(4),.service-grid .ticket:nth-child(4){transition-delay:270ms;}
+  .service-grid .ticket:nth-child(5){transition-delay:360ms;}
+  .service-grid .ticket:nth-child(6){transition-delay:450ms;}
+  .service-grid.in .ticket:hover{transition-delay:0s;}
+  /* lignes de vitesse des logos GK au survol des réalisations */
+  .gkx-lines i{transition:transform .45s cubic-bezier(.16,1,.3,1);}
+  .work-card:hover .gkx-lines i:nth-child(1){transform:translateX(-10px);}
+  .work-card:hover .gkx-lines i:nth-child(2){transform:translateX(-18px);transition-delay:40ms;}
+  .work-card:hover .gkx-lines i:nth-child(3){transform:translateX(-7px);transition-delay:80ms;}
+  /* retour visuel au clic */
+  .call-btn,.pack-btn,.job-btn,.btn-white,.btn-white-outline,.btn-ghost{transition-property:background-color,color,border-color,opacity,transform;transition-duration:.15s;}
+  .call-btn:active,.pack-btn:active,.job-btn:active,.btn-white:active,.btn-white-outline:active,.btn-ghost:active{transform:scale(.98);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    [data-reveal],.process-row[data-reveal] .proc,.service-grid[data-reveal] .ticket{opacity:1 !important;transform:none !important;transition:none !important;}
+    .trk.moving .trk-halo,.route-line,.ticker-track,#preloader img{animation:none !important;}
+    #preloader img{opacity:1;}
+    #trk-truck{transition:none;}
+    .gkx-lines i{transition:none;}
+  }

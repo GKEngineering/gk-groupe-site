@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=202612061400">
+<link rel="stylesheet" href="style.css?v=202612061600">
 
 
 <!-- Open Graph / partage sur réseaux sociaux -->
@@ -173,23 +173,26 @@
     </div>
 
     <div class="hero-visual" aria-hidden="true">
-      <div class="trk">
+      <div class="trk" id="trk">
         <div class="trk-head">
           <div><span class="trk-lbl">Suivi de livraison</span><span class="trk-num">GKX-1042</span></div>
-          <span class="trk-status">En route</span>
+          <span class="trk-status" id="trk-status">En route</span>
         </div>
+        <!-- État statique = livraison à mi-chemin ; le script (bas de page) rejoue le trajet complet -->
         <svg class="trk-map" viewBox="0 0 440 120">
           <path d="M-10 22 C 110 8, 250 34, 450 14" fill="none" stroke="#dbe4fb" stroke-width="10" stroke-linecap="round"/>
-          <path d="M240 56 C 180 68, 120 34, 48 48" fill="none" stroke="#b9c1d1" stroke-width="2" stroke-dasharray="6 6"/>
-          <path d="M396 84 C 340 84, 300 44, 240 56" fill="none" stroke="#1657ff" stroke-width="3" stroke-linecap="round"/>
+          <path id="trk-route" d="M396 84 C 340 84, 300 44, 240 56 C 180 68, 120 34, 48 48" fill="none" stroke="#b9c1d1" stroke-width="2" stroke-dasharray="6 6"/>
+          <path id="trk-done" d="M396 84 C 340 84, 300 44, 240 56 C 180 68, 120 34, 48 48" fill="none" stroke="#1657ff" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0.5"/>
           <circle cx="396" cy="84" r="4" fill="#1b2233"/>
-          <circle cx="48" cy="48" r="5" fill="#fff" stroke="#1b2233" stroke-width="2"/>
-          <circle cx="240" cy="56" r="10" fill="#eef2ff"/>
-          <circle cx="240" cy="56" r="5" fill="#1657ff"/>
-          <text x="396" y="106" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#6b7280">Chicoutimi</text>
-          <text x="48" y="72" font-family="JetBrains Mono, monospace" font-size="11" fill="#6b7280">Jonquière</text>
+          <circle id="trk-dest" cx="48" cy="48" r="5" fill="#fff" stroke="#1b2233" stroke-width="2"/>
+          <g id="trk-truck" transform="translate(240 56)">
+            <circle class="trk-halo" r="10" fill="#1657ff" fill-opacity=".14"/>
+            <circle r="5" fill="#1657ff"/>
+          </g>
+          <text x="396" y="106" text-anchor="end" font-family="Inter, sans-serif" font-size="11.5" fill="#6b7280">Chicoutimi</text>
+          <text x="48" y="72" font-family="Inter, sans-serif" font-size="11.5" fill="#6b7280">Jonquière</text>
         </svg>
-        <ol class="trk-steps">
+        <ol class="trk-steps" id="trk-steps">
           <li class="done"><span>Reçue</span><time>9 h 12</time></li>
           <li class="done"><span>En préparation</span><time>10 h 40</time></li>
           <li class="now"><span>En route</span><time>13 h 05</time></li>
@@ -686,6 +689,47 @@
   else setTimeout(hide, 250);
 })();
 
+/* ── HERO : la carte de suivi rejoue une livraison complète, une seule fois ── */
+(function(){
+  var card = document.getElementById('trk');
+  if(!card || !window.requestAnimationFrame) return;
+  var route = document.getElementById('trk-route'), done = document.getElementById('trk-done');
+  var truck = document.getElementById('trk-truck'), dest = document.getElementById('trk-dest');
+  var status = document.getElementById('trk-status'), steps = document.querySelectorAll('#trk-steps li');
+  var len = route.getTotalLength();
+  function at(p){ var pt = route.getPointAtLength(len * p); truck.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1) + ')'); done.setAttribute('stroke-dashoffset', (1 - p).toFixed(4)); }
+  function step(i){ steps.forEach(function(li, k){ li.className = k < i ? 'done' : (k === i ? 'now' : ''); }); }
+  function setStatus(txt, cls){ status.textContent = txt; status.className = 'trk-status' + (cls ? ' ' + cls : ''); }
+  function delivered(){
+    step(4); steps[3].className = 'now ok'; steps[3].querySelector('time').textContent = '16 h 48';
+    setStatus('Livrée', 'ok'); dest.setAttribute('fill', '#1657ff'); dest.setAttribute('stroke', '#1657ff');
+    card.classList.add('arrived'); // halo et camion s'effacent en douceur, l'épingle bleue prend le relais
+    setTimeout(function(){ card.classList.remove('moving'); }, 300);
+  }
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ at(1); delivered(); return; }
+
+  // Départ caché sous le préchargeur : camion à Chicoutimi, colis en préparation
+  at(0); step(1); setStatus('En préparation');
+  function drive(){
+    setTimeout(function(){
+      step(2); setStatus('En route'); card.classList.add('moving');
+      var t0 = null, dur = 2600;
+      (function frame(now){
+        if(t0 === null) t0 = now;
+        var x = Math.min((now - t0) / dur, 1);
+        var p = x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; // ease-in-out doux : démarre et freine sans temps mort
+        at(p);
+        if(p < .985) requestAnimationFrame(frame); else { at(1); delivered(); }
+      })(performance.now());
+    }, 1100);
+  }
+  // Ne démarre que si la carte est à l'écran (sinon le visiteur raterait la scène)
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); drive(); } }, {threshold:.5});
+    io.observe(card);
+  } else drive();
+})();
+
 /* ── REVEAL ON SCROLL ── */
 (function(){
   var els = document.querySelectorAll('[data-reveal]');
@@ -820,7 +864,7 @@ function toggleChat(){
   if(_chatOpen && !_chatStarted){
     _chatStarted = true;
     setTimeout(function(){ addBotMsg('Bonjour, je suis l\'assistant GK Groupe inc. À quelle question puis-je répondre ?'); }, 400);
-    setTimeout(function(){ showMainMenu(); }, 900);
+    setTimeout(function(){ showMainMenu(); }, 1100);
   }
 }
 
