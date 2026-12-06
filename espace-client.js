@@ -208,7 +208,7 @@
       (r.paiement_statut === 'payee' ? '<span class="ec-badge ec-ok">Payée ' + esc(fmtMoney(r.paiement_montant)) + '</span>'
         : r.paiement_statut === 'en_attente' && r.paiement_url && r.statut !== 'annulee' && r.statut !== 'refusee'
         ? '<a class="ec-pay" href="' + esc(r.paiement_url) + '" target="_blank" rel="noopener">Payer ' + esc(fmtMoney(r.paiement_montant)) + '</a>' : '') +
-      (withCancel && r.statut === 'en_attente' && r.paiement_statut !== 'payee' ?'<button class="ec-textbtn ec-danger" data-cancel="' + esc(r.id) + '">Annuler</button>' : '') +
+      (withCancel && r.statut === 'en_attente' && r.paiement_statut !== 'payee' && !r.paiement_url ? '<button class="ec-textbtn ec-danger" data-cancel="' + esc(r.id) + '">Annuler</button>' : '') +
       '</div></div>';
   }
   function fmtRdv(d){
@@ -1301,7 +1301,7 @@
     out.innerHTML = rows.map(function(b){
         var d = new Date(b.start_at);
         var label = d.toLocaleDateString('fr-CA', { weekday:'long', day:'numeric', month:'long' });
-        var head = label !== day ? '<h4 class="sq-day">' + esc(label) + '</h4>' : '';
+        var head = label !== day ? '<h3 class="sq-day">' + esc(label) + '</h3>' : '';
         day = label;
         var st = SQ_STATUS[b.status] || [b.status, 'muted'];
         return head + '<div class="ec-item">' +

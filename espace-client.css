@@ -42,8 +42,6 @@
   background:#0f1c3d;border-radius:var(--radius);
   padding:60px 44px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:44px;position:relative;overflow:hidden;
 }
-.gkx-logo.gkx-static{opacity:1;animation:gkx-in 1s cubic-bezier(.2,.8,.2,1) both;}
-.gkx-static .gkx-express{animation:gkx-wipe .7s cubic-bezier(.6,0,.2,1) .75s forwards;}
 .ec-perks{list-style:none;display:flex;flex-direction:column;gap:14px;max-width:360px;position:relative;}
 .ec-perks li{font-size:15px;line-height:1.5;color:rgba(255,255,255,.8);padding-left:26px;position:relative;}
 .ec-perks li::before{content:"";position:absolute;left:0;top:7px;width:12px;height:3px;border-radius:3px;background:var(--blue);box-shadow:0 5px 0 rgba(22,87,255,.5);}
