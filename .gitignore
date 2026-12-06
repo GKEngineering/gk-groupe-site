@@ -1,2 +1,4 @@
 .mcp.json
 supabase/.temp/
+.impeccable/shots/
+.impeccable/hook.cache.json

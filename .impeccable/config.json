@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-06T19:48:45.148Z",
+        "reason": "agent: incumbent brand body font, polish pass preserves identity"
+      },
+      {
+        "rule": "overused-font",
+        "value": "space grotesk",
+        "createdAt": "2026-12-06T19:48:45.256Z",
+        "reason": "agent: incumbent brand display font, polish pass preserves identity"
+      }
+    ]
+  }
+}

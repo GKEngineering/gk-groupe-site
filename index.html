@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=202611211200">
+<link rel="stylesheet" href="style.css?v=202612061300">
 
 
 <!-- Open Graph / partage sur réseaux sociaux -->
@@ -105,7 +105,7 @@
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -122,7 +122,7 @@
     <a href="#carrieres">Carrières</a>
     <a href="#contact">Contact</a>
   </nav>
-  <a href="espace-client" class="call-btn"><span class="dot"></span>Espace client</a>
+  <a href="espace-client" class="call-btn">Espace client</a>
   <button class="burger" onclick="toggleMobileNav()" aria-label="Ouvrir le menu">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
   </button>
@@ -145,7 +145,7 @@
       <a href="#carrieres" onclick="toggleMobileNav()">Carrières</a>
       <a href="#contact" onclick="toggleMobileNav()">Contact</a>
     </nav>
-    <a href="espace-client" class="call-btn"><span class="dot"></span>Espace client</a>
+    <a href="espace-client" class="call-btn">Espace client</a>
     <a href="tel:+15814470086" class="btn-ghost"> 581-447-0086</a>
   </div>
 </div>
@@ -156,18 +156,16 @@
 </div>
 
 <section class="hero">
-  <div class="route-track">
+  <div class="route-track" aria-hidden="true">
     <svg viewBox="0 0 1200 700" preserveAspectRatio="none">
       <path class="route-line" d="M -50 600 C 250 500, 350 650, 600 500 S 950 250, 1300 350"/>
-      <path class="route-line" style="animation-delay:-8s" d="M -50 200 C 300 300, 500 100, 800 220 S 1100 450, 1300 380"/>
     </svg>
   </div>
 
   <div class="hero-top">
     <div>
-      <span class="eyebrow">GK Groupe inc · Basé au Québec</span>
-      <h1>On déplace,<br>on transforme,<br><span class="accent">on prend soin.</span></h1>
-      <p class="lede">Livraison et déménagement — une seule équipe, un seul numéro à appeler. Service auto, détaillage, jardinage et déneigement arrivent bientôt.</p>
+      <h1>Livraison et déménagement<br><span class="accent">au Saguenay</span></h1>
+      <p class="lede">Une seule équipe et un seul numéro à appeler, 7&nbsp;jours sur&nbsp;7. Service auto, détaillage, jardinage et déneigement arrivent bientôt.</p>
       <div class="hero-cta">
         <a href="espace-client#inscription" class="btn-primary">Inscrivez-vous</a>
         <a href="espace-client#reserver" class="btn-primary btn-primary-outline">Réserver en ligne</a>
@@ -175,75 +173,77 @@
     </div>
 
     <div class="hero-visual" aria-hidden="true">
-      <div class="hv-blob"></div>
-      <div class="hv-card hv-card-1">
-        <div class="hv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="14" height="11"/><path d="M15 9h4l3 3v5h-7z"/><circle cx="6" cy="19" r="2"/><circle cx="17.5" cy="19" r="2"/></svg></div>
-        <div><strong>Déménagement</strong><span>en cours — Saguenay</span></div>
-      </div>
-      <div class="hv-card hv-card-2">
-        <div class="hv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></div>
-        <div><strong>Livraison express</strong><span>Arrivée estimée 17h</span></div>
-      </div>
-      <div class="hv-card hv-card-3">
-        <span class="hv-num">7j/7</span>
-        <span class="hv-lbl">Disponibilité</span>
+      <div class="trk">
+        <div class="trk-head">
+          <div><span class="trk-lbl">Suivi de livraison</span><span class="trk-num">GKX-1042</span></div>
+          <span class="trk-status">En route</span>
+        </div>
+        <svg class="trk-map" viewBox="0 0 440 120">
+          <path d="M-10 22 C 110 8, 250 34, 450 14" fill="none" stroke="#dbe4fb" stroke-width="10" stroke-linecap="round"/>
+          <path d="M240 56 C 180 68, 120 34, 48 48" fill="none" stroke="#b9c1d1" stroke-width="2" stroke-dasharray="6 6"/>
+          <path d="M396 84 C 340 84, 300 44, 240 56" fill="none" stroke="#1657ff" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="396" cy="84" r="4" fill="#1b2233"/>
+          <circle cx="48" cy="48" r="5" fill="#fff" stroke="#1b2233" stroke-width="2"/>
+          <circle cx="240" cy="56" r="10" fill="#eef2ff"/>
+          <circle cx="240" cy="56" r="5" fill="#1657ff"/>
+          <text x="396" y="106" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#6b7280">Chicoutimi</text>
+          <text x="48" y="72" font-family="JetBrains Mono, monospace" font-size="11" fill="#6b7280">Jonquière</text>
+        </svg>
+        <ol class="trk-steps">
+          <li class="done"><span>Reçue</span><time>9 h 12</time></li>
+          <li class="done"><span>En préparation</span><time>10 h 40</time></li>
+          <li class="now"><span>En route</span><time>13 h 05</time></li>
+          <li><span>Livrée</span><time>vers 17 h</time></li>
+        </ol>
       </div>
     </div>
   </div>
 
   <div class="ticker">
     <div class="ticker-track">
-      <span>Livraison locale</span><span>·</span><span>Déménagement résidentiel &amp; commercial</span><span>·</span><span>Service auto — bientôt</span><span>·</span><span>Détaillage intérieur / extérieur — bientôt</span><span>·</span><span>Jardinage — bientôt</span><span>·</span><span>Déneigement — bientôt</span><span>·</span>
-      <span>Livraison locale</span><span>·</span><span>Déménagement résidentiel &amp; commercial</span><span>·</span><span>Service auto — bientôt</span><span>·</span><span>Détaillage intérieur / extérieur — bientôt</span><span>·</span><span>Jardinage — bientôt</span><span>·</span><span>Déneigement — bientôt</span><span>·</span>
+      <span>Livraison locale</span><span>Déménagement résidentiel &amp; commercial</span><span>Service auto, bientôt</span><span>Détaillage intérieur et extérieur, bientôt</span><span>Jardinage, bientôt</span><span>Déneigement, bientôt</span>
     </div>
   </div>
 </section>
 
 <section id="services" class="services">
   <div class="section-head" data-reveal>
-    <span class="tag">Nos services</span>
-    <h2>Tout ce qu'il faut pour bouger, rouler et briller.</h2>
-    <p>Deux services actifs aujourd'hui, quatre de plus qui arrivent bientôt.</p>
+    <h2>Deux services aujourd'hui, quatre de plus bientôt</h2>
+    <p>Livraison et déménagement dès maintenant. Service auto, détaillage, jardinage et déneigement suivent.</p>
   </div>
   <div class="service-grid" data-reveal>
     <div class="ticket">
       <div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></div>
-      <span class="ticket-id">SERVICE / 01</span>
       <h3>Livraison</h3>
       <p>Colis, palettes et envois express livrés dans les délais, partout dans la région.</p>
       <span class="badge">Disponible</span>
     </div>
     <div class="ticket">
       <div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="14" height="11"/><path d="M15 9h4l3 3v5h-7z"/><circle cx="6" cy="19" r="2"/><circle cx="17.5" cy="19" r="2"/></svg></div>
-      <span class="ticket-id">SERVICE / 02</span>
       <h3>Déménagement</h3>
       <p>Résidentiel ou commercial — équipe soignée, matériel adapté, zéro casse.</p>
       <span class="badge">Disponible</span>
     </div>
     <div class="ticket soon">
       <div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
-      <span class="ticket-id">SERVICE / 03</span>
       <h3>Service auto</h3>
       <p>Entretien, réparations et inspections par des mains expérimentées.</p>
       <span class="badge">Bientôt</span>
     </div>
     <div class="ticket soon">
       <div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></div>
-      <span class="ticket-id">SERVICE / 04</span>
       <h3>Détaillage auto</h3>
       <p>Intérieur et extérieur — votre véhicule comme neuf, à chaque visite.</p>
       <span class="badge">Bientôt</span>
     </div>
     <div class="ticket soon">
       <div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-6 7-11 15-11 0 8-3 15-11 15-1.5 0-3-.3-4.2-1"/><path d="M4 20L12 12"/></svg></div>
-      <span class="ticket-id">SERVICE / 05</span>
       <h3>Jardinage</h3>
       <p>Entretien de terrain, tonte et aménagement paysager.</p>
       <span class="badge">Bientôt</span>
     </div>
     <div class="ticket soon">
       <div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1l14.2-14.2"/></svg></div>
-      <span class="ticket-id">SERVICE / 06</span>
       <h3>Déneigement</h3>
       <p>Déblaiement résidentiel et commercial de vos entrées et stationnements.</p>
       <span class="badge">Bientôt</span>
@@ -253,26 +253,22 @@
 
 <section class="why">
   <div data-reveal>
-    <span class="tag">Pourquoi GK Groupe</span>
-    <h2 style="font-size:clamp(28px,3.6vw,42px);font-weight:700;margin-bottom:30px;max-width:480px;">Une équipe, plusieurs métiers, un seul standard.</h2>
+    <h2 style="font-size:clamp(28px,3.6vw,42px);font-weight:500;margin-bottom:32px;max-width:480px;">Une équipe, plusieurs métiers, un seul standard</h2>
     <div class="why-list">
       <div class="why-item">
-        <span class="num">01</span>
-        <div><h4>Ponctualité</h4><p>On respecte l'heure convenue, à chaque livraison et chaque rendez-vous.</p></div>
+        <div><h3>Ponctualité</h3><p>On respecte l'heure convenue, à chaque livraison et chaque rendez-vous.</p></div>
       </div>
       <div class="why-item">
-        <span class="num">02</span>
-        <div><h4>Travail soigné</h4><p>Vos biens et votre véhicule sont traités comme les nôtres.</p></div>
+        <div><h3>Travail soigné</h3><p>Vos biens et votre véhicule sont traités comme les nôtres.</p></div>
       </div>
       <div class="why-item">
-        <span class="num">03</span>
-        <div><h4>Prix transparents</h4><p>Soumission claire avant de commencer, sans surprise à la facture.</p></div>
+        <div><h3>Prix transparents</h3><p>Soumission claire avant de commencer, sans surprise à la facture.</p></div>
       </div>
     </div>
   </div>
   <div class="stat-card" data-reveal>
     <div class="row"><span class="val">2</span><span class="lbl">services actifs, 4 à venir</span></div>
-    <div class="row"><span class="val">100%</span><span class="lbl">satisfaction visée à chaque mandat</span></div>
+    <div class="row"><span class="val">24 h</span><span class="lbl">pour recevoir votre soumission gratuite</span></div>
     <div class="row"><span class="val">7j/7</span><span class="lbl">disponibilité pour vos urgences</span></div>
   </div>
 </section>
@@ -286,20 +282,13 @@
       <div class="partner-logo"><img src="GLS.png" alt="GLS"></div>
       <div class="partner-logo"><img src="logo ford.png" alt="Ford"></div>
       <div class="partner-logo"><img src="Enterprise-Rent-A-Car-Logo.png" alt="Enterprise Rent-A-Car"></div>
-      <!-- duplicate for seamless loop -->
-      <div class="partner-logo"><img src="nationex-logo.png" alt="Nationex"></div>
-      <div class="partner-logo"><img src="intelcom.png" alt="Intelcom"></div>
-      <div class="partner-logo"><img src="GLS.png" alt="GLS"></div>
-      <div class="partner-logo"><img src="logo ford.png" alt="Ford"></div>
-      <div class="partner-logo"><img src="Enterprise-Rent-A-Car-Logo.png" alt="Enterprise Rent-A-Car"></div>
     </div>
   </div>
 </div>
 
 <section id="portfolio" class="portfolio">
   <div class="section-head" data-reveal>
-    <span class="tag">Portfolio</span>
-    <h2>Ce qu'on fait, en bref.</h2>
+    <h2>Ce qu'on fait, en bref</h2>
     <p>Un aperçu de nos services actuels et de ceux qui arrivent bientôt.</p>
   </div>
   <div class="filters" data-reveal>
@@ -320,7 +309,7 @@
       </div>
       <div class="work-info">
         <span class="cat">Livraison</span>
-        <h4>Livraison</h4>
+        <h3>Livraison</h3>
         <p>Colis, envois urgents et commandes livrés partout dans la région, dans les délais promis — résidentiel et commercial.</p>
         <ul class="work-tags"><li>Résidentiel</li><li>Commercial</li><li>Express</li><li>Nationex</li><li>Intelcom</li></ul>
       </div>
@@ -336,7 +325,7 @@
       </div>
       <div class="work-info">
         <span class="cat">Déménagement</span>
-        <h4>Déménagement</h4>
+        <h3>Déménagement</h3>
         <p>Appartements, maisons, bureaux — équipe soignée, matériel de protection, zéro casse. Local ou longue distance.</p>
         <ul class="work-tags"><li>Local</li><li>Longue distance</li><li>Emballage</li><li>Bureau</li></ul>
       </div>
@@ -352,7 +341,7 @@
       </div>
       <div class="work-info">
         <span class="cat">Service mécanique · bientôt</span>
-        <h4>Entretien &amp; réparations auto</h4>
+        <h3>Entretien &amp; réparations auto</h3>
         <p>Vidange, freins, inspection pré-achat, diagnostics — un service rapide, honnête et transparent pour votre véhicule.</p>
         <ul class="work-tags"><li>Inspection</li><li>Réparation</li><li>Diagnostic</li><li>Entretien</li></ul>
       </div>
@@ -368,7 +357,7 @@
       </div>
       <div class="work-info">
         <span class="cat">Détaillage auto · bientôt</span>
-        <h4>Détaillage intérieur &amp; extérieur</h4>
+        <h3>Détaillage intérieur &amp; extérieur</h3>
         <p>Lavage complet, polissage carrosserie, traitement cuir, désinfection intérieur — votre voiture ressort comme neuve.</p>
         <ul class="work-tags"><li>Intérieur</li><li>Extérieur</li><li>Polissage</li><li>Protection</li></ul>
       </div>
@@ -379,8 +368,7 @@
 
 <section id="packs" class="packs">
   <div class="section-head" data-reveal>
-    <span class="tag">Forfaits</span>
-    <h2>Trois forfaits détaillage &amp; entretien, prix clair dès le départ.</h2>
+    <h2>Trois forfaits détaillage &amp; entretien, prix clair dès le départ</h2>
     <p>Choisissez le niveau de soin qu'il faut à votre véhicule. Prix avant taxes — aucune surprise à la facture.</p>
   </div>
   <div class="pack-grid" data-reveal>
@@ -400,7 +388,7 @@
     </div>
 
     <div class="pack-card featured">
-      <span class="pack-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.2l7.1-.6z"/></svg>Le plus populaire</span>
+      <span class="pack-badge">Le plus populaire</span>
       <span class="pack-name">Standard</span>
       <div class="pack-price">250$<sup>+ tx</sup></div>
       <p class="pack-tax">Le bon équilibre entretien / protection</p>
@@ -409,7 +397,7 @@
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Protection cire</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Rénovation plastique</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Brillance pneus</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Changement de frein <em>ou</em> de pneu (sur jante)</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Changement de frein ou de pneu (sur jante)</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Bonus : parfum habitacle</li>
       </ul>
       <span class="pack-btn disabled" aria-disabled="true">Bientôt disponible</span>
@@ -435,21 +423,19 @@
 
 <section id="process">
   <div class="section-head" data-reveal>
-    <span class="tag">Comment ça fonctionne</span>
-    <h2>De l'appel à la facture, en quatre étapes.</h2>
+    <h2>De l'appel à la facture, en quatre étapes</h2>
   </div>
   <div class="process-row" data-reveal>
-    <div class="proc"><span class="pn">01</span><h4>Vous appelez</h4><p>Décrivez votre besoin, on vous répond rapidement.</p></div>
-    <div class="proc"><span class="pn">02</span><h4>Soumission</h4><p>Prix clair, sans engagement de votre part.</p></div>
-    <div class="proc"><span class="pn">03</span><h4>Exécution</h4><p>Notre équipe réalise le mandat avec soin.</p></div>
-    <div class="proc"><span class="pn">04</span><h4>Suivi</h4><p>On confirme que tout est conforme à vos attentes.</p></div>
+    <div class="proc"><span class="pn">01</span><h3>Vous appelez</h3><p>Décrivez votre besoin, on vous répond rapidement.</p></div>
+    <div class="proc"><span class="pn">02</span><h3>Soumission</h3><p>Prix clair, sans engagement de votre part.</p></div>
+    <div class="proc"><span class="pn">03</span><h3>Exécution</h3><p>Notre équipe réalise le mandat avec soin.</p></div>
+    <div class="proc"><span class="pn">04</span><h3>Suivi</h3><p>On confirme que tout est conforme à vos attentes.</p></div>
   </div>
 </section>
 
 <section id="faq">
   <div class="section-head" data-reveal>
-    <span class="tag">Questions fréquentes</span>
-    <h2>Tout ce qu'il faut savoir avant de nous contacter.</h2>
+    <h2>Tout ce qu'il faut savoir avant de nous contacter</h2>
   </div>
   <div class="faq-list" data-reveal>
     <details class="faq-item">
@@ -496,38 +482,37 @@
 <!-- ========== CARRIÈRES ========== -->
 <section id="carrieres" style="background:var(--paper);">
   <div class="section-head" data-reveal>
-    <span class="tag">Carrières</span>
-    <h2>Rejoins l'équipe GK Groupe.</h2>
+    <h2>Rejoins l'équipe GK Groupe</h2>
     <p>On est en croissance et on cherche des personnes fiables, motivées et prêtes à travailler. Envoie-nous ta candidature directement ici.</p>
   </div>
   <div class="career-grid" data-reveal>
     <div class="job-card">
       <div class="job-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></div>
-      <h4>Livreur / Coursier</h4>
+      <h3>Livreur / Coursier</h3>
       <p>Permis de conduire valide, disponibilité flexible, bon sens de l'orientation.</p>
       <button onclick="openModal('carriere','Livreur / Coursier')" class="job-btn">Postuler →</button>
     </div>
     <div class="job-card">
       <div class="job-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="14" height="11"/><path d="M15 9h4l3 3v5h-7z"/><circle cx="6" cy="19" r="2"/><circle cx="17.5" cy="19" r="2"/></svg></div>
-      <h4>Préposé au déménagement</h4>
+      <h3>Préposé au déménagement</h3>
       <p>Bonne forme physique, esprit d'équipe, soin apporté aux biens des clients.</p>
       <button onclick="openModal('carriere','Préposé au déménagement')" class="job-btn">Postuler →</button>
     </div>
     <div class="job-card">
       <div class="job-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
-      <h4>Mécanicien auto</h4>
+      <h3>Mécanicien auto</h3>
       <p>Expérience en mécanique générale, diagnostic et entretien de véhicules.</p>
       <button onclick="openModal('carriere','Mécanicien auto')" class="job-btn">Postuler →</button>
     </div>
     <div class="job-card">
       <div class="job-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></div>
-      <h4>Technicien en détaillage</h4>
+      <h3>Technicien en détaillage</h3>
       <p>Minutie, rigueur et passion pour les beaux véhicules bien entretenus.</p>
       <button onclick="openModal('carriere','Technicien en détaillage')" class="job-btn">Postuler →</button>
     </div>
     <div class="job-card open-app">
       <div class="job-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
-      <h4>Candidature spontanée</h4>
+      <h3>Candidature spontanée</h3>
       <p>Tu n'as pas trouvé ton poste ? Envoie-nous ta candidature quand même.</p>
       <button onclick="openModal('carriere','Candidature spontanée')" class="job-btn">Postuler →</button>
     </div>
@@ -575,7 +560,7 @@
 
 <div id="chatbot-bubble">
   <div class="chat-head">
-    <div class="av">🤖</div>
+    <div class="av" style="font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;">GK</div>
     <div class="info">
       <div class="name">GK Groupe inc</div>
       <div class="status">En ligne maintenant</div>
@@ -590,7 +575,7 @@
 <div class="modal-overlay" id="modal-soumission">
   <div class="modal-box">
     <button class="modal-close" onclick="closeModal('soumission')" aria-label="Fermer">✕</button>
-    <h3> Demande de soumission</h3>
+    <h3>Demande de soumission</h3>
     <p class="msub">Remplissez le formulaire — nous vous répondons dans les 24h.</p>
     <form id="form-soumission" action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data">
       <input type="hidden" name="access_key" value="7e12bb33-bec8-47ed-9c49-5411d79c59ed">
@@ -609,12 +594,12 @@
         <label for="s-service">Service demandé *</label>
         <select id="s-service" name="service" required>
           <option value="">— Choisir un service —</option>
-          <option>📦 Livraison</option>
-          <option>🚚 Déménagement</option>
-          <option>🔧 Service mécanique (bientôt)</option>
-          <option>✨ Détaillage auto (bientôt)</option>
-          <option>🌱 Jardinage (bientôt)</option>
-          <option>❄️ Déneigement (bientôt)</option>
+          <option>Livraison</option>
+          <option>Déménagement</option>
+          <option>Service mécanique (bientôt)</option>
+          <option>Détaillage auto (bientôt)</option>
+          <option>Jardinage (bientôt)</option>
+          <option>Déneigement (bientôt)</option>
         </select>
       </div>
       <div id="s-vehicule" hidden></div>
@@ -625,8 +610,8 @@
       <div class="fg"><label for="s-message">Détails / Description</label><textarea id="s-message" name="message" placeholder="Décrivez votre besoin, adresses, quantité, contraintes..."></textarea></div>
       <button type="submit" class="form-submit">Envoyer la demande →</button>
       <p class="form-note">Envoi sécurisé vers gestion@gkgroupeinc.com · <a href="confidentialite.html">Politique de confidentialité</a></p>
-      <div class="form-sent" id="s-sent">✅ Demande envoyée ! Nous vous contactons sous 24h.</div>
-      <div class="form-error" id="s-error">⚠️ Erreur d'envoi. Appelez-nous directement au <a href="tel:+15814470086">581-447-0086</a>.</div>
+      <div class="form-sent" id="s-sent">Demande envoyée. Nous vous contactons sous 24 h.</div>
+      <div class="form-error" id="s-error">Erreur d'envoi. Appelez-nous directement au <a href="tel:+15814470086">581-447-0086</a>.</div>
     </form>
   </div>
 </div>
@@ -662,17 +647,17 @@
         </select>
       </div>
       <div class="fg"><label for="c-message">Message / Expérience</label><textarea id="c-message" name="message" placeholder="Parlez-nous de vous, vos expériences passées..."></textarea></div>
-      <p class="cv-mail">📄 Vous avez un CV ? Envoyez-le à <a href="mailto:recrutement@gkgroupeinc.com?subject=Candidature%20%E2%80%94%20CV">recrutement@gkgroupeinc.com</a> après avoir rempli ce formulaire.</p>
+      <p class="cv-mail">Vous avez un CV ? Envoyez-le à <a href="mailto:recrutement@gkgroupeinc.com?subject=Candidature%20%E2%80%94%20CV">recrutement@gkgroupeinc.com</a> après avoir rempli ce formulaire.</p>
       <button type="submit" class="form-submit">Envoyer ma candidature →</button>
       <p class="form-note">Envoi sécurisé vers recrutement@gkgroupeinc.com · <a href="confidentialite.html">Politique de confidentialité</a></p>
-      <div class="form-sent" id="c-sent">✅ Candidature envoyée ! Si vous avez un CV, envoyez-le à recrutement@gkgroupeinc.com. Bonne chance 🤞</div>
-      <div class="form-error" id="c-error">⚠️ Erreur d'envoi. Appelez-nous directement au <a href="tel:+15814470086">581-447-0086</a>.</div>
+      <div class="form-sent" id="c-sent">Candidature envoyée. Si vous avez un CV, envoyez-le à recrutement@gkgroupeinc.com.</div>
+      <div class="form-error" id="c-error">Erreur d'envoi. Appelez-nous directement au <a href="tel:+15814470086">581-447-0086</a>.</div>
     </form>
   </div>
 </div>
 
-<script src="consent.js?v=202611211200"></script>
-<script src="vehicules.js?v=202611211200"></script>
+<script src="consent.js?v=202612061200"></script>
+<script src="vehicules.js?v=202612061200"></script>
 <script>
 /* ── HORAIRES GOOGLE : saisons recalculées automatiquement (été 7h-20h, hiver 8h-17h) ── */
 (function(){
@@ -834,7 +819,7 @@ function toggleChat(){
   document.getElementById('chatbot-bubble').classList.toggle('open', _chatOpen);
   if(_chatOpen && !_chatStarted){
     _chatStarted = true;
-    setTimeout(function(){ addBotMsg('Bonjour ! 👋 Je suis l\'assistant GK Groupe inc. Quelle question puis-je répondre pour vous ?'); }, 400);
+    setTimeout(function(){ addBotMsg('Bonjour, je suis l\'assistant GK Groupe inc. À quelle question puis-je répondre ?'); }, 400);
     setTimeout(function(){ showMainMenu(); }, 900);
   }
 }
@@ -859,48 +844,48 @@ function addUserMsg(text){
 
 function showMainMenu(){
   document.getElementById('chat-choices').innerHTML =
-    '<button class="chat-choice" onclick="chatQ(\'services\')">🔍 Vos services ?</button>' +
-    '<button class="chat-choice" onclick="chatQ(\'forfaits\')">💳 Vos forfaits ?</button>' +
-    '<button class="chat-choice" onclick="chatQ(\'tarifs\')">💰 Tarifs &amp; délais ?</button>' +
-    '<button class="chat-choice" onclick="chatQ(\'zone\')">📍 Zone desservie ?</button>' +
-    '<button class="chat-choice" onclick="chatQ(\'soumission\')">📋 Soumission ?</button>' +
-    '<button class="chat-choice" onclick="chatQ(\'horaires\')">🕐 Horaires ?</button>' +
-    '<button class="chat-choice" onclick="chatQ(\'equipe\')">👤 Parler à l\'équipe</button>';
+    '<button class="chat-choice" onclick="chatQ(\'services\')">Vos services ?</button>' +
+    '<button class="chat-choice" onclick="chatQ(\'forfaits\')">Vos forfaits ?</button>' +
+    '<button class="chat-choice" onclick="chatQ(\'tarifs\')">Tarifs &amp; délais ?</button>' +
+    '<button class="chat-choice" onclick="chatQ(\'zone\')">Zone desservie ?</button>' +
+    '<button class="chat-choice" onclick="chatQ(\'soumission\')">Soumission ?</button>' +
+    '<button class="chat-choice" onclick="chatQ(\'horaires\')">Horaires ?</button>' +
+    '<button class="chat-choice" onclick="chatQ(\'equipe\')">Parler à l\'équipe</button>';
 }
 
 var _qa = {
   services:{
-    user: '🔍 Vos services ?',
-    bot: 'On offre :<br>📦 <b>Livraison</b> locale &amp; express<br>🚚 <b>Déménagement</b> résidentiel &amp; commercial<br>🔧 <b>Service mécanique</b>, ✨ <b>détaillage</b>, 🌱 jardinage &amp; ❄️ déneigement <i>(bientôt !)</i>',
+    user: 'Vos services ?',
+    bot: 'On offre :<br><b>Livraison</b> locale &amp; express<br><b>Déménagement</b> résidentiel &amp; commercial<br>Bientôt : <b>service mécanique</b>, <b>détaillage</b>, jardinage &amp; déneigement',
     wa: false
   },
   forfaits:{
-    user: '💳 Vos forfaits ?',
-    bot: 'On a 3 forfaits détaillage &amp; entretien :<br>🔹 <b>Base</b> — 150$ + tx<br>🔹 <b>Standard</b> — 250$ + tx <i>(le plus populaire)</i><br>🔹 <b>Premium</b> — 350$ + tx<br>Détails complets dans la section <b>Forfaits</b> du site.',
+    user: 'Vos forfaits ?',
+    bot: 'On a 3 forfaits détaillage &amp; entretien :<br>· <b>Base</b> — 150$ + tx<br>· <b>Standard</b> — 250$ + tx (le plus populaire)<br>· <b>Premium</b> — 350$ + tx<br>Détails complets dans la section <b>Forfaits</b> du site.',
     wa: true
   },
   tarifs:{
-    user: '💰 Tarifs & délais ?',
+    user: 'Tarifs & délais ?',
     bot: 'Nos tarifs sont établis selon chaque mandat. On offre des <b>soumissions gratuites</b> et sans engagement. Pour un estimé précis, notre équipe vous répondra rapidement.',
     wa: true
   },
   zone:{
-    user: '📍 Zone desservie ?',
+    user: 'Zone desservie ?',
     bot: 'On dessert principalement le <b>Saguenay</b> et les environs. Pour des destinations plus éloignées, contactez-nous directement.',
     wa: true
   },
   soumission:{
-    user: '📋 Soumission ?',
+    user: 'Soumission ?',
     bot: 'Pour une soumission, remplissez notre formulaire ou appelez-nous. Notre équipe vous contacte dans les <b>24h</b> avec un prix clair et sans surprise.',
     wa: true
   },
   horaires:{
-    user: '🕐 Horaires ?',
+    user: 'Horaires ?',
     bot: 'Nous sommes disponibles <b>7 jours sur 7</b>, de 7h à 20h l\'été et de 8h à 17h l\'hiver. Pour les urgences hors horaires, contactez l\'équipe directement sur WhatsApp.',
     wa: true
   },
   equipe:{
-    user: "👤 Parler à l'équipe",
+    user: "Parler à l'équipe",
     bot: null,
     wa: true
   }
@@ -916,9 +901,9 @@ function chatQ(key){
 
     setTimeout(function(){
       if(qa.wa){
-        addBotMsg('Pour toute autre question, je vous transfère à notre équipe directement sur <b>WhatsApp</b> 👇');
+        addBotMsg('Pour toute autre question, je vous transfère à notre équipe directement sur <b>WhatsApp</b>.');
         document.getElementById('chat-choices').innerHTML =
-          '<button class="chat-wa-choice" onclick="window.open(\'https://wa.me/15814470086\',\'_blank\')">💬 Écrire à l\'équipe sur WhatsApp</button>' +
+          '<button class="chat-wa-choice" onclick="window.open(\'https://wa.me/15814470086\',\'_blank\')">Écrire à l\'équipe sur WhatsApp</button>' +
           '<button class="chat-choice" onclick="showMainMenu()">← Autres questions</button>';
       } else {
         document.getElementById('chat-choices').innerHTML =
