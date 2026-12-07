@@ -245,6 +245,10 @@
     transition:background .15s;
   }
   .modal-close:hover{background:#f0f2f8;color:#333;}
+  .modal-close svg{width:18px;height:18px;}
+  .chat-close{margin-left:auto;width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:none;border:none;border-radius:8px;color:rgba(255,255,255,.65);cursor:pointer;transition:color .15s ease,background-color .15s ease;}
+  .chat-close:hover{color:#fff;background:rgba(255,255,255,.08);}
+  .chat-close svg{width:18px;height:18px;}
   .modal-box h3{font-family:'Archivo',sans-serif;font-stretch:125%;font-size:23px;font-weight:600;margin-bottom:4px;}
   .modal-box .msub{font-size:13.5px;color:var(--mono-grey);margin-bottom:26px;line-height:1.45;}
   .fg{display:flex;flex-direction:column;gap:5px;margin-bottom:14px;}

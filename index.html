@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=202612071000">
+<link rel="stylesheet" href="style.css?v=202612071100">
 
 
 <!-- Open Graph / partage sur réseaux sociaux -->
@@ -615,7 +615,7 @@
       <div class="name">GK Groupe inc</div>
       <div class="status">Assistant automatique</div>
     </div>
-    <button onclick="toggleChat()" aria-label="Fermer le clavardage" style="margin-left:auto;background:none;border:none;color:rgba(255,255,255,.65);font-size:20px;cursor:pointer;">✕</button>
+    <button onclick="toggleChat()" aria-label="Fermer le clavardage" class="chat-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
   </div>
   <div class="chat-body" id="chat-body"></div>
   <div class="chat-choices" id="chat-choices"></div>
@@ -624,7 +624,7 @@
 <!-- ══ MODAL SOUMISSION ══ -->
 <div class="modal-overlay" id="modal-soumission">
   <div class="modal-box">
-    <button class="modal-close" onclick="closeModal('soumission')" aria-label="Fermer">✕</button>
+    <button class="modal-close" onclick="closeModal('soumission')" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     <h3>Demande de soumission</h3>
     <p class="msub">Gratuit et sans engagement. On vous répond avec un prix sous 24&nbsp;h.</p>
     <form id="form-soumission" action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data">
@@ -682,7 +682,7 @@
 <!-- ══ MODAL INVENTAIRE DE DÉMÉNAGEMENT (outil gratuit) ══ -->
 <div class="modal-overlay" id="modal-inventaire">
   <div class="modal-box">
-    <button class="modal-close" onclick="closeModal('inventaire')" aria-label="Fermer">✕</button>
+    <button class="modal-close" onclick="closeModal('inventaire')" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     <h3>Inventaire de déménagement</h3>
     <p class="msub">Indiquez combien de meubles vous avez. On ajoute la liste à votre demande de soumission pour un prix plus juste.</p>
     <div id="inv-list"></div>
@@ -696,7 +696,7 @@
 <!-- ══ MODAL LISTE D'ATTENTE (nouveaux services) ══ -->
 <div class="modal-overlay" id="modal-attente">
   <div class="modal-box">
-    <button class="modal-close" onclick="closeModal('attente')" aria-label="Fermer">✕</button>
+    <button class="modal-close" onclick="closeModal('attente')" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     <h3>Soyez avisé du lancement</h3>
     <p class="msub">On vous écrit une seule fois, le jour où le service ouvre.</p>
     <form id="form-attente" action="https://api.web3forms.com/submit" method="POST">
@@ -726,7 +726,7 @@
 <!-- ══ MODAL CARRIÈRE ══ -->
 <div class="modal-overlay" id="modal-carriere">
   <div class="modal-box">
-    <button class="modal-close" onclick="closeModal('carriere')" aria-label="Fermer">✕</button>
+    <button class="modal-close" onclick="closeModal('carriere')" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     <h3 id="carriere-title">Postuler chez GK Groupe inc</h3>
     <p class="msub" id="carriere-sub">Remplissez le formulaire — on vous revient rapidement.</p>
     <form id="form-carriere" action="https://api.web3forms.com/submit" method="POST">
