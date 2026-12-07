@@ -237,6 +237,7 @@
     position:relative;
   }
   .modal-overlay.open .modal-box{transform:translateY(0);}
+  .modal-box:focus{outline:none;}  /* le focus va sur la fenêtre à l'ouverture ; pas d'anneau autour du cadre entier */
   .modal-close{
     position:absolute;top:16px;right:18px;background:none;border:none;
     font-size:22px;cursor:pointer;color:var(--mono-grey);width:36px;height:36px;

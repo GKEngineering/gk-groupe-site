@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=202612070600">
+<link rel="stylesheet" href="style.css?v=202612070700">
 
 
 <!-- Open Graph / partage sur réseaux sociaux -->
@@ -848,11 +848,41 @@ function toggleMobileNav(){
 /* ══════════════════════════════════════════════
    MODALS
 ══════════════════════════════════════════════ */
+/* ── Fenêtres accessibles : annoncées comme dialogue, focus dedans, Tab gardé dedans, focus rendu à la fermeture ── */
+var modalOpener = null;
+document.querySelectorAll('.modal-overlay').forEach(function(o){
+  var box = o.querySelector('.modal-box'), h = box.querySelector('h3');
+  box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('tabindex', '-1');
+  if(h){ if(!h.id) h.id = o.id + '-titre'; box.setAttribute('aria-labelledby', h.id); }
+});
+function modalFocusables(o){
+  return Array.prototype.filter.call(
+    o.querySelectorAll('button, a[href], input:not([type=hidden]), select, textarea'),
+    function(el){ return !el.disabled && !el.hidden && el.offsetParent !== null; });
+}
+document.addEventListener('keydown', function(e){
+  if(e.key !== 'Tab') return;
+  var o = document.querySelector('.modal-overlay.open');
+  if(!o) return;
+  var f = modalFocusables(o); if(!f.length) return;
+  var first = f[0], last = f[f.length - 1], a = document.activeElement;
+  if(!o.contains(a) || a === o.querySelector('.modal-box')){ e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+  else if(e.shiftKey && a === first){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey && a === last){ e.preventDefault(); first.focus(); }
+});
+
 function openModal(id, poste){
   var overlay = document.getElementById('modal-' + id);
   if(!overlay) return;
+  var a = document.activeElement;
+  if(a && !a.closest('.modal-overlay')) modalOpener = a;  // élément de la page à qui rendre le focus
   overlay.classList.add('open');
   document.body.style.overflow = 'hidden';
+  // focus sur la fenêtre elle-même : pas de clavier mobile ouvert d'office
+  // (après le début de la transition : une fenêtre encore « hidden » ne peut pas recevoir le focus)
+  setTimeout(function(){
+    if(overlay.classList.contains('open')) overlay.querySelector('.modal-box').focus({ preventScroll: true });
+  }, 60);
   if(id === 'carriere' && poste){
     var sub = document.getElementById('carriere-sub');
     var posteFld = document.getElementById('c-poste-affiche');
@@ -871,8 +901,13 @@ function openModal(id, poste){
 }
 function closeModal(id){
   var overlay = document.getElementById('modal-' + id);
-  if(overlay) overlay.classList.remove('open');
+  if(!overlay || !overlay.classList.contains('open')) return;
+  overlay.classList.remove('open');
   document.body.style.overflow = '';
+  if(!document.querySelector('.modal-overlay.open') && modalOpener && document.contains(modalOpener)){
+    modalOpener.focus({ preventScroll: true });
+    modalOpener = null;
+  }
 }
 
 /* ── INVENTAIRE DE DÉMÉNAGEMENT : volumes moyens en pieds cubes (estimation) ── */
