@@ -11,6 +11,15 @@
     --gold:#946200;
     --radius:14px;
     --shadow-soft:0 20px 45px -20px rgba(10,14,26,.25);
+    /* sur fond encre (portfolio, bandeau des logos, cartes de chiffres) */
+    --ink-raised:#10182c;      /* carte posée sur l'encre */
+    --ink-visual:#0f1c3d;      /* bande visuelle bleu nuit des cartes */
+    --ink-line:#1e2a45;        /* trait discret */
+    --ink-line-strong:#2a3350; /* séparateur, contour de pastille */
+    --ink-line-hover:#34477a;  /* contour au survol */
+    --ink-text-1:#b8c0d4;      /* texte courant sur encre */
+    --ink-text-2:#9aa3b5;      /* texte secondaire sur encre (7:1) */
+    --blue-on-ink:#6f97ff;     /* bleu lisible sur encre */
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -395,7 +404,7 @@
     padding:46px 36px;
   }
   .stat-card ul{list-style:none;}
-  .stat-card li{padding:20px 0;border-bottom:1px solid #2a3350;font-size:17px;line-height:1.45;color:#b8c0d4;}
+  .stat-card li{padding:20px 0;border-bottom:1px solid var(--ink-line-strong);font-size:17px;line-height:1.45;color:var(--ink-text-1);}
   .stat-card li:first-child{padding-top:0;}
   .stat-card li:last-child{border-bottom:none;padding-bottom:0;}
   .stat-card li b{color:#fff;font-weight:600;}
@@ -404,15 +413,15 @@
   .partners{
     background:var(--ink);
     padding:70px 0;
-    border-top:1px solid #1a2240;
-    border-bottom:1px solid #1a2240;
+    border-top:1px solid var(--ink-line);
+    border-bottom:1px solid var(--ink-line);
     overflow:hidden;
   }
   .partners-label{
     text-align:center;
     font-family:'Archivo',sans-serif;font-weight:500;
     font-size:13px;letter-spacing:.01em;
-    color:#8a95b4;margin-bottom:32px;
+    color:var(--ink-text-2);margin-bottom:32px;
   }
   .logo-track-wrap{position:relative;overflow:hidden;}
   .logo-track{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;padding:0 6vw;}
@@ -438,22 +447,22 @@
 
   /* ---------- portfolio ---------- */
   .portfolio{background:var(--ink);color:#fff;}
-  .portfolio .section-head p{color:#9aa3b5;}
+  .portfolio .section-head p{color:var(--ink-text-2);}
   .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:46px;}
   .filter-btn{
     font-family:'Archivo',sans-serif;font-size:13px;font-weight:500;
-    padding:9px 16px;border-radius:999px;border:1px solid #2a3350;color:#9aa3b5;
+    padding:9px 16px;border-radius:999px;border:1px solid var(--ink-line-strong);color:var(--ink-text-2);
     cursor:pointer;background:transparent;transition:background-color .15s ease,border-color .15s ease,color .15s ease;
   }
   .filter-btn.active, .filter-btn:hover{background:var(--blue);border-color:var(--blue);color:#fff;}
   .work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
   .work-card{
-    border-radius:var(--radius);overflow:hidden;background:#10182c;
-    border:1px solid #1e2a45;
+    border-radius:var(--radius);overflow:hidden;background:var(--ink-raised);
+    border:1px solid var(--ink-line);
     cursor:default;
     transition:border-color .2s ease;
   }
-  .work-card:hover{border-color:#34477a;}
+  .work-card:hover{border-color:var(--ink-line-hover);}
   .work-visual{
     height:190px;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
@@ -465,7 +474,7 @@
     font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.01em;
     color:rgba(255,255,255,.5);position:relative;z-index:1;
   }
-  .delivery-bg,.moving-bg,.mec-bg,.detail-bg{background:#0f1c3d;}
+  .delivery-bg,.moving-bg,.mec-bg,.detail-bg{background:var(--ink-visual);}
   /* Logos animés GK (cartes Réalisations) */
   /* Logos GK (cartes Réalisations) : fixes, sans effet */
   .gkx-logo{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;line-height:1;}
@@ -485,13 +494,13 @@
   .gkx-lines i:nth-child(2){width:50px;}
   .gkx-lines i:nth-child(3){width:26px;}
   .work-info{padding:24px 26px 28px;}
-  .work-info .cat{font-size:12.5px;font-weight:600;color:#6f97ff;margin-bottom:9px;display:block;}
+  .work-info .cat{font-size:12.5px;font-weight:600;color:var(--blue-on-ink);margin-bottom:9px;display:block;}
   .work-info h3{font-family:'Archivo',sans-serif;font-size:18px;font-weight:600;margin-bottom:8px;color:#fff;}
-  .work-info p{font-size:13.5px;color:#8a95b4;line-height:1.55;}
+  .work-info p{font-size:13.5px;color:var(--ink-text-2);line-height:1.55;}
   .work-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;list-style:none;}
   .work-tags li{
     font-size:12px;font-weight:500;
-    padding:5px 11px;border-radius:999px;border:1px solid #2a3a60;color:#9aa8c6;
+    padding:5px 11px;border-radius:999px;border:1px solid var(--ink-line-strong);color:var(--ink-text-2);
   }
 
   /* ---------- forfaits (packs) ---------- */
