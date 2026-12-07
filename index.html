@@ -582,7 +582,7 @@
   <div class="modal-box">
     <button class="modal-close" onclick="closeModal('soumission')" aria-label="Fermer">✕</button>
     <h3>Demande de soumission</h3>
-    <p class="msub">Remplissez le formulaire — nous vous répondons dans les 24h.</p>
+    <p class="msub">Gratuit et sans engagement. On vous répond avec un prix sous 24&nbsp;h.</p>
     <form id="form-soumission" action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data">
       <input type="hidden" name="access_key" value="7e12bb33-bec8-47ed-9c49-5411d79c59ed">
       <input type="hidden" name="subject" value="Nouvelle demande de soumission — GK Groupe inc">
@@ -614,7 +614,7 @@
         <div class="fg"><label for="s-ville">Ville / Secteur</label><input id="s-ville" name="ville" placeholder="Chicoutimi, Jonquière..."></div>
       </div>
       <div class="fg"><label for="s-message">Détails / Description</label><textarea id="s-message" name="message" placeholder="Décrivez votre besoin, adresses, quantité, contraintes..."></textarea></div>
-      <button type="submit" class="form-submit">Envoyer la demande</button>
+      <button type="submit" class="form-submit">Recevoir ma soumission gratuite</button>
       <p class="form-note">Envoi sécurisé vers gestion@gkgroupeinc.com · <a href="confidentialite.html">Politique de confidentialité</a></p>
       <div class="form-sent" id="s-sent" role="status">Demande envoyée. Nous vous contactons sous 24 h.</div>
       <div class="form-error" id="s-error" role="alert">Erreur d'envoi. Appelez-nous directement au <a href="tel:+15814470086">581-447-0086</a>.</div>
@@ -866,6 +866,8 @@ document.getElementById('form-soumission').addEventListener('submit', function(e
   }).then(function(res){ return res.json(); })
   .then(function(res){ if(!res.success) throw new Error(res.message || 'error');
     document.getElementById('s-sent').style.display = 'block';
+    // Conversion GA4 : gtag n'existe que si le visiteur a accepté les témoins (consent.js, Loi 25)
+    if(typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { service: data.get('service') });
     pixelBurst(document.getElementById('s-sent'));
     setTimeout(function(){ closeModal('soumission'); document.getElementById('s-sent').style.display='none'; }, 2500);
     form.reset();
@@ -874,7 +876,7 @@ document.getElementById('form-soumission').addEventListener('submit', function(e
   }).catch(function(){
     document.getElementById('s-error').style.display = 'block';
   }).finally(function(){
-    btn.disabled = false; btn.textContent = 'Envoyer la demande';
+    btn.disabled = false; btn.textContent = 'Recevoir ma soumission gratuite';
   });
 });
 
