@@ -254,3 +254,14 @@
 .ec-cancel-tip{font-size:13.5px;line-height:1.5;color:var(--ink-soft);}
 .ec-cancel-actions{display:flex;gap:20px;flex-wrap:wrap;}
 .ec-cancel-actions .ec-textbtn{min-height:44px;}
+
+/* Inscription : œil du mot de passe, aide du téléphone, suggestion de courriel */
+.ec-pass{position:relative;}
+.ec-pass input{width:100%;padding-right:52px;}
+.ec-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:none;border-radius:8px;color:var(--mono-grey);cursor:pointer;}
+.ec-eye:hover,.ec-eye[aria-pressed="true"]{color:var(--blue);}
+.ec-eye svg{width:18px;height:18px;}
+.ec-help{font-size:12.5px;color:var(--mono-grey);}
+.ec-typo{text-align:left;padding:4px 0;font-size:13px;}
+#btn-resend{display:block;margin:4px auto 0;min-height:44px;}
+#btn-resend[hidden]{display:none;}

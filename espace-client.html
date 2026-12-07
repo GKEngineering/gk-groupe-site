@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=202612071300">
-<link rel="stylesheet" href="espace-client.css?v=202612071400">
+<link rel="stylesheet" href="espace-client.css?v=202612071700">
 </head>
 <body class="ec-body">
 
@@ -67,21 +67,22 @@
 
       <form id="form-login" class="ec-form" data-auth-panel="login">
         <div class="fg"><label for="login-email">Courriel</label><input id="login-email" type="email" autocomplete="email" required></div>
-        <div class="fg"><label for="login-pass">Mot de passe</label><input id="login-pass" type="password" autocomplete="current-password" required></div>
+        <div class="fg"><label for="login-pass">Mot de passe</label><div class="ec-pass"><input id="login-pass" type="password" autocomplete="current-password" required><button type="button" class="ec-eye" data-eye aria-label="Afficher le mot de passe" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
         <button type="submit" class="form-submit">Se connecter</button>
         <button type="button" class="ec-textbtn" id="btn-forgot">Mot de passe oublié ?</button>
       </form>
 
       <form id="form-signup" class="ec-form" data-auth-panel="signup" hidden>
         <div class="fg"><label for="su-name">Nom complet</label><input id="su-name" type="text" autocomplete="name" required></div>
-        <div class="fg"><label for="su-phone">Téléphone</label><input id="su-phone" type="tel" autocomplete="tel" required></div>
-        <div class="fg"><label for="su-email">Courriel</label><input id="su-email" type="email" autocomplete="email" required></div>
-        <div class="fg"><label for="su-pass">Mot de passe <span class="ec-muted">(8 caractères min.)</span></label><input id="su-pass" type="password" autocomplete="new-password" minlength="8" required></div>
+        <div class="fg"><label for="su-phone">Téléphone</label><input id="su-phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="su-phone-aide"><span class="ec-help" id="su-phone-aide">Pour confirmer l'heure de votre rendez-vous.</span></div>
+        <div class="fg"><label for="su-email">Courriel</label><input id="su-email" type="email" autocomplete="email" required><button type="button" class="ec-textbtn ec-typo" id="su-email-typo" hidden></button></div>
+        <div class="fg"><label for="su-pass">Mot de passe <span class="ec-muted">(8 caractères min.)</span></label><div class="ec-pass"><input id="su-pass" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="ec-eye" data-eye aria-label="Afficher le mot de passe" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
         <button type="submit" class="form-submit">Créer mon compte</button>
         <p class="form-note">En créant un compte, vous acceptez notre <a href="confidentialite.html">politique de confidentialité</a>.</p>
       </form>
 
       <p class="ec-msg" id="auth-msg" role="status"></p>
+      <button type="button" class="ec-textbtn" id="btn-resend" hidden>Renvoyer le lien de confirmation</button>
 
       <div class="ec-divider"><span>ou</span></div>
       <form id="form-track-public" class="ec-track-inline">
@@ -394,6 +395,6 @@
 <script src="consent.js?v=202612070200"></script>
 <script src="supabase-config.js?v=202611211200"></script>
 <script src="vehicules.js?v=202612062400"></script>
-<script src="espace-client.js?v=202612071600"></script>
+<script src="espace-client.js?v=202612071800"></script>
 </body>
 </html>

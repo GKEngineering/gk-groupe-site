@@ -77,6 +77,7 @@
       $$('[data-auth-tab]').forEach(function(b){ b.classList.toggle('active', b === btn); });
       $$('[data-auth-panel]').forEach(function(p){ p.hidden = p.dataset.authPanel !== btn.dataset.authTab; });
       setMsg($('#auth-msg'), '');
+      $('#btn-resend').hidden = true;
     });
   });
 
@@ -108,12 +109,58 @@
         data: { nom_complet: $('#su-name').value.trim(), telephone: $('#su-phone').value.trim() }
       }
     }).then(function(res){
+      if(res.error && res.error.message === 'User already registered'){
+        // Pas d'impasse : on bascule sur la connexion, courriel déjà rempli
+        $('[data-auth-tab=login]').click();
+        $('#login-email').value = $('#su-email').value.trim();
+        $('#login-pass').focus();
+        return setMsg($('#auth-msg'), 'Un compte existe déjà avec ce courriel. Connectez-vous, ou cliquez « Mot de passe oublié ? ».', true);
+      }
       if(res.error) return setMsg($('#auth-msg'), authError(res.error), true);
       // Venu par « Réserver en ligne » : le lien de confirmation par courriel perd #reserver,
       // on retient l'intention (seulement si l'inscription a réussi) pour ouvrir la réservation à la première connexion.
       try { if(location.hash === '#reserver') localStorage.setItem('gk-apres-inscription', 'reserver'); } catch(err){}
-      if(!res.data.session) setMsg($('#auth-msg'), 'Compte créé ! Cliquez sur le lien envoyé à votre courriel pour l\'activer.');
+      if(!res.data.session){
+        emailInscrit = $('#su-email').value.trim();  // le renvoi part toujours à l'adresse inscrite
+        setMsg($('#auth-msg'), 'Compte créé. Cliquez sur le lien envoyé à ' + emailInscrit + ' pour l\'activer. Pas reçu ? Regardez dans vos courriels indésirables.');
+        $('#btn-resend').hidden = false;
+      }
     }).finally(function(){ busy(form, false); });
+  });
+
+  // Renvoyer le lien de confirmation (Supabase limite la fréquence : le message d'erreur s'affiche alors)
+  var emailInscrit = '';
+  $('#btn-resend').addEventListener('click', function(){
+    var btn = this, email = emailInscrit;
+    if(!email) return;
+    btn.disabled = true;
+    sb.auth.resend({ type:'signup', email: email, options:{ emailRedirectTo: location.origin + location.pathname } })
+      .then(function(res){ setMsg($('#auth-msg'), res.error ? authError(res.error) : 'Lien renvoyé à ' + email + '.', !!res.error); })
+      .finally(function(){ btn.disabled = false; });
+  });
+
+  // Œil : afficher ou masquer le mot de passe
+  $$('[data-eye]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var input = btn.parentNode.querySelector('input'), voir = input.type === 'password';
+      input.type = voir ? 'text' : 'password';
+      btn.setAttribute('aria-pressed', voir ? 'true' : 'false');
+      btn.setAttribute('aria-label', voir ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+    });
+  });
+
+  // Faute de frappe dans le domaine du courriel : on propose la correction, sans l'imposer
+  var DOMAINES = { 'gmial.com':'gmail.com', 'gmai.com':'gmail.com', 'gmal.com':'gmail.com', 'gamil.com':'gmail.com', 'gnail.com':'gmail.com', 'gmail.co':'gmail.com',
+    'hotmial.com':'hotmail.com', 'hotmal.com':'hotmail.com', 'hotmai.com':'hotmail.com', 'hotmail.co':'hotmail.com',
+    'outlok.com':'outlook.com', 'outloo.com':'outlook.com', 'yahooo.com':'yahoo.com', 'yaho.com':'yahoo.com' };
+  $('#su-email').addEventListener('blur', function(){
+    var v = this.value.trim(), at = v.lastIndexOf('@'), typo = $('#su-email-typo');
+    var bon = at > 0 ? DOMAINES[v.slice(at + 1).toLowerCase()] : null;
+    typo.hidden = !bon;
+    if(bon){ typo.dataset.email = v.slice(0, at + 1) + bon; typo.textContent = 'Vouliez-vous dire ' + typo.dataset.email + ' ?'; }
+  });
+  $('#su-email-typo').addEventListener('click', function(){
+    $('#su-email').value = this.dataset.email; this.hidden = true; $('#su-email').focus();
   });
 
   $('#btn-forgot').addEventListener('click', function(){
