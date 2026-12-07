@@ -109,6 +109,9 @@
       }
     }).then(function(res){
       if(res.error) return setMsg($('#auth-msg'), authError(res.error), true);
+      // Venu par « Réserver en ligne » : le lien de confirmation par courriel perd #reserver,
+      // on retient l'intention (seulement si l'inscription a réussi) pour ouvrir la réservation à la première connexion.
+      try { if(location.hash === '#reserver') localStorage.setItem('gk-apres-inscription', 'reserver'); } catch(err){}
       if(!res.data.session) setMsg($('#auth-msg'), 'Compte créé ! Cliquez sur le lien envoyé à votre courriel pour l\'activer.');
     }).finally(function(){ busy(form, false); });
   });
@@ -159,6 +162,8 @@
     show('view-loading');
     sb.from('profiles').select('is_admin, nom_complet').eq('id', user.id).maybeSingle().then(function(res){
       if(state.user !== user) return;
+      var apres = null;  // intention notée à l'inscription, consommée à la première connexion (client ou admin)
+      try { apres = localStorage.getItem('gk-apres-inscription'); localStorage.removeItem('gk-apres-inscription'); } catch(err){}
       if(res.data && res.data.is_admin){
         $('#adm-name').textContent = res.data.nom_complet || user.email;
         show('view-admin'); loadAdmin(); return;
@@ -166,7 +171,7 @@
       show('view-app');
       $('#resa-date').min = dateLocale(1);
       loadAll();
-      if(location.hash === '#reserver') goTab('reserver');
+      if(location.hash === '#reserver' || apres === 'reserver') goTab('reserver');
     });
   }
 
@@ -1482,7 +1487,11 @@
   // Lien espace-client#inscription (bouton « Inscrivez-vous » du site) : ouvre directement la création de compte.
   if(location.hash === '#inscription') $('[data-auth-tab=signup]').click();
   // Lien espace-client#reserver (boutons « Réserver en ligne » du site) : après connexion, ouvre l'onglet Réservations.
-  if(location.hash === '#reserver') setMsg($('#auth-msg'), 'Connectez-vous ou créez un compte pour réserver en ligne.');
+  // Qui arrive par « Réserver en ligne » sans session est presque toujours un nouveau client : création de compte d'abord.
+  if(location.hash === '#reserver'){
+    $('[data-auth-tab=signup]').click();
+    setMsg($('#auth-msg'), 'Créez votre compte pour réserver en ligne. Déjà client ? Onglet « Connexion ».');
+  }
   // Retour de la page de paiement Square (redirect_url défini dans supabase/functions/square).
   if(new URLSearchParams(location.search).get('paiement') === 'merci'){
     showToast('Merci ! Votre paiement a bien été reçu.', '');
