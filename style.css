@@ -585,12 +585,18 @@
   .chat-wa-choice{background:#25D366;color:#fff;border:none;font-size:13px;font-weight:600;padding:11px 16px;border-radius:12px;cursor:pointer;width:100%;margin-bottom:8px;transition:opacity .2s;}
   .chat-wa-choice:hover{opacity:.9;}
   @media(max-width:900px){
-    #chatbot-btn{bottom:132px;}
-    #chatbot-bubble{bottom:206px;}
+    /* --gk-consent-h : hauteur du bandeau de consentement ouvert (consent.js), sinon 0 */
+    #chatbot-btn{bottom:max(132px, calc(var(--gk-consent-h, 0px) + 28px));}
+    #chatbot-bubble{
+      bottom:max(206px, calc(var(--gk-consent-h, 0px) + 102px));
+      /* jamais plus haute que l'espace libre au-dessus de sa base (petits écrans, bandeau ouvert) */
+      max-height:min(560px, calc(100vh - max(206px, calc(var(--gk-consent-h, 0px) + 102px)) - 16px));
+    }
+    .chat-body{min-height:80px;}
   }
   @media(max-width:480px){
-    #chatbot-bubble{width:calc(100vw - 32px);right:16px;bottom:206px;}
-    #chatbot-btn{right:20px;bottom:132px;}
+    #chatbot-bubble{width:calc(100vw - 32px);right:16px;}
+    #chatbot-btn{right:20px;}
   }
 
   /* ---------- FAQ ---------- */

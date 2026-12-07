@@ -33,9 +33,17 @@
     });
   }
 
+  // Hauteur du bandeau en variable CSS : sur mobile, le chatbot remonte au-dessus au lieu d'être caché.
+  function majHauteur(){
+    var b = document.getElementById('gk-consent');
+    if(b) document.documentElement.style.setProperty('--gk-consent-h', b.offsetHeight + 'px');
+  }
+
   function close(){
     var b = document.getElementById('gk-consent');
     if(b) b.remove();
+    document.documentElement.style.removeProperty('--gk-consent-h');
+    window.removeEventListener('resize', majHauteur);
   }
 
   function open(){
@@ -59,6 +67,8 @@
       if(wasOn) location.reload();
     });
     document.body.appendChild(b);
+    majHauteur();
+    window.addEventListener('resize', majHauteur);
   }
 
   window.GKConsent = { open: open };
