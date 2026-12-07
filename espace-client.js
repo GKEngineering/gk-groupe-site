@@ -214,17 +214,50 @@
     return new Date(d).toLocaleString('fr-CA', { weekday:'long', day:'numeric', month:'long', hour:'2-digit', minute:'2-digit' });
   }
   document.addEventListener('click', function(e){
+    /* Annulation : une question facultative (pourquoi), et pour « ma date a changé »,
+       l'option de déplacer au lieu d'annuler. Le bouton d'annulation reste toujours visible. */
     var cancel = e.target.closest('[data-cancel]');
     if(cancel){
-      if(!confirm('Annuler cette réservation ?')) return;
-      cancel.disabled = true;
-      sb.rpc('annuler_reservation', { p_id: cancel.dataset.cancel }).then(function(res){
-        if(res.error){ alert('Impossible d\'annuler : ' + res.error.message); cancel.disabled = false; }
+      var item = cancel.closest('.ec-item'), id = cancel.dataset.cancel;
+      var open = item.nextElementSibling && item.nextElementSibling.matches('[data-cancel-panel]');
+      document.querySelectorAll('[data-cancel-panel]').forEach(function(p){ p.remove(); });
+      if(open) return;
+      item.insertAdjacentHTML('afterend',
+        '<div class="ec-cancel" data-cancel-panel>' +
+          '<label for="ann-' + esc(id) + '">Pourquoi annulez-vous ? (facultatif)</label>' +
+          '<select id="ann-' + esc(id) + '" data-cancel-reason>' +
+            '<option value="">Choisir</option>' +
+            '<option value="date_changee">Ma date a changé</option>' +
+            '<option value="moins_cher">J\'ai trouvé moins cher</option>' +
+            '<option value="autre_fournisseur">Je prends un autre fournisseur</option>' +
+            '<option value="plus_besoin">Je n\'en ai plus besoin</option>' +
+            '<option value="autre">Autre raison</option>' +
+          '</select>' +
+          '<p class="ec-cancel-tip" hidden>Pas besoin d\'annuler : appelez-nous au <a class="ec-link" href="tel:+15814470086">581-447-0086</a> et on déplace votre réservation à la nouvelle date.</p>' +
+          '<div class="ec-cancel-actions">' +
+            '<button type="button" class="ec-textbtn" data-cancel-keep>Garder ma réservation</button>' +
+            '<button type="button" class="ec-textbtn ec-danger" data-cancel-confirm="' + esc(id) + '">Confirmer l\'annulation</button>' +
+          '</div>' +
+        '</div>');
+      item.nextElementSibling.querySelector('select').focus();
+      return;
+    }
+    if(e.target.closest('[data-cancel-keep]')){ e.target.closest('[data-cancel-panel]').remove(); return; }
+    var confirmBtn = e.target.closest('[data-cancel-confirm]');
+    if(confirmBtn){
+      var panel = confirmBtn.closest('[data-cancel-panel]');
+      confirmBtn.disabled = true;
+      sb.rpc('annuler_reservation', { p_id: confirmBtn.dataset.cancelConfirm, p_raison: panel.querySelector('[data-cancel-reason]').value || null }).then(function(res){
+        if(res.error){ alert('Impossible d\'annuler : ' + res.error.message); confirmBtn.disabled = false; }
         else loadReservations();
       });
     }
     var go = e.target.closest('[data-go-inline]');
     if(go) goTab(go.dataset.goInline);
+  });
+  document.addEventListener('change', function(e){
+    if(!e.target.matches('[data-cancel-reason]')) return;
+    e.target.closest('[data-cancel-panel]').querySelector('.ec-cancel-tip').hidden = e.target.value !== 'date_changee';
   });
 
   var AUTO_SERVICES = ['service_auto', 'detaillage'];
@@ -1159,6 +1192,7 @@
     return r.profiles || { nom_complet: r.client_nom, telephone: r.client_telephone, email: r.client_courriel };
   }
 
+  var ANNULATION_RAISONS = { date_changee:'Date changée', moins_cher:'Trouvé moins cher', autre_fournisseur:'Autre fournisseur', plus_besoin:'Plus besoin', autre:'Autre' };
   function admItem(r){
     var c = resaClient(r);
     var actions = r.statut === 'en_attente'
@@ -1179,6 +1213,7 @@
         '<div><span class="adm-k">Reçue le</span>' + esc(fmtDateTime(r.created_at)) + '</div>' +
       '</div>' +
       (r.details ? '<p class="adm-details">« ' + esc(r.details) + ' »</p>' : '') +
+      (r.statut === 'annulee' && r.annulation_raison ? '<p class="adm-details">Raison de l\'annulation : ' + esc(ANNULATION_RAISONS[r.annulation_raison] || r.annulation_raison) + '</p>' : '') +
       (r.reponse_admin ? '<div class="ec-reply"><b>Votre dernier message' + (r.repondu_at ? ' (' + esc(fmtDateTime(r.repondu_at)) + ')' : '') + '</b>' + esc(r.reponse_admin) + '</div>' : '') +
       admSquare(r) +
       '<div class="adm-reply">' +

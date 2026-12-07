@@ -7,6 +7,14 @@
 -- ════════════════════════════════════════════════════════════════
 
 
+-- ── 0. Raison d'annulation (choisie par le client dans l'espace client, facultative) ──
+alter table public.reservations add column if not exists annulation_raison text;
+alter table public.reservations drop constraint if exists reservations_annulation_raison_check;
+alter table public.reservations add constraint reservations_annulation_raison_check
+  check (annulation_raison is null
+         or annulation_raison in ('date_changee', 'moins_cher', 'autre_fournisseur', 'plus_besoin', 'autre'));
+
+
 -- ── 1. Réservations : un client ne peut pas remplir les colonnes réservées à GK Groupe ──
 -- Sans ce trigger, un client pouvait créer (via l'API) une réservation déjà « payée »,
 -- avec un faux message de GK Groupe ou un faux lien de paiement.
@@ -33,6 +41,7 @@ begin
   new.client_nom        := null;
   new.client_telephone  := null;
   new.client_courriel   := null;
+  new.annulation_raison := null;
   new.created_at        := now();
   return new;
 end $$;
@@ -111,10 +120,12 @@ grant execute on function public.repondre_soumission(uuid, text) to authenticate
 
 -- ── 5. Réservation déjà payée : le client ne peut plus l'annuler lui-même ──
 -- Sinon il pouvait payer par le lien Square puis annuler, et GK Groupe devait rembourser à la main.
-create or replace function public.annuler_reservation(p_id uuid)
+-- p_raison (facultative) : une des valeurs permises par reservations_annulation_raison_check.
+drop function if exists public.annuler_reservation(uuid);
+create or replace function public.annuler_reservation(p_id uuid, p_raison text default null)
 returns void language plpgsql security definer set search_path = public as $$
 begin
-  update public.reservations set statut = 'annulee'
+  update public.reservations set statut = 'annulee', annulation_raison = nullif(p_raison, '')
   where id = p_id and client_id = auth.uid() and statut = 'en_attente'
     and paiement_statut is distinct from 'payee'
     and paiement_url is null;  -- lien de paiement envoyé : il reste actif chez Square, donc pas d'annulation en ligne
@@ -122,5 +133,5 @@ begin
     raise exception 'Réservation introuvable, déjà traitée ou lien de paiement envoyé (appelez-nous au 581-447-0086)';
   end if;
 end $$;
-revoke all on function public.annuler_reservation(uuid) from public, anon;
-grant execute on function public.annuler_reservation(uuid) to authenticated;
+revoke all on function public.annuler_reservation(uuid, text) from public, anon;
+grant execute on function public.annuler_reservation(uuid, text) to authenticated;
