@@ -32,6 +32,15 @@
         ],
         "createdAt": "2026-12-06T21:32:15.296Z",
         "reason": "Claude verified: trk-map SVG and work-visual panels are full-bleed 190px visual panels with centered logos, no text against edges"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-07T03:34:22.741Z",
+        "reason": "Claude verified: .gkx-logo::after is the dashed route line under the GKX logo, the site's delivery-route signature (style.css), not surface decoration"
       }
     ]
   }
