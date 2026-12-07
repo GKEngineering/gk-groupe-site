@@ -342,6 +342,14 @@
   }
   .badge-notify:hover{color:var(--blue);}
 
+  /* ---------- page déménagement ---------- */
+  .inline-link{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+  .land-phone{margin-top:18px;font-size:15px;color:var(--ink-soft);}
+  .land-phone a{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+  .service-grid.service-grid-2{grid-template-columns:repeat(2,1fr);}
+  @media(max-width:900px){.service-grid.service-grid-2{grid-template-columns:1fr;}}
+  .land-h2{font-size:clamp(28px,3.6vw,42px);font-weight:500;margin-bottom:32px;max-width:480px;}
+
   /* ---------- parrainage ---------- */
   .ref-row{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;}
   .ref-note{flex:1;min-width:240px;max-width:520px;font-size:13.5px;line-height:1.55;color:var(--mono-grey);}

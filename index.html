@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=202612070700">
+<link rel="stylesheet" href="style.css?v=202612070800">
 
 
 <!-- Open Graph / partage sur réseaux sociaux -->
@@ -359,7 +359,7 @@
       <div class="work-info">
         <span class="cat">Déménagement</span>
         <h3>Déménagement</h3>
-        <p>Appartements, maisons, bureaux — équipe soignée, matériel de protection. Local ou longue distance.</p>
+        <p>Appartements, maisons, bureaux — équipe soignée, matériel de protection. Local ou longue distance. <a href="demenagement-saguenay" class="inline-link">Tout sur le déménagement</a></p>
         <ul class="work-tags"><li>Local</li><li>Longue distance</li><li>Emballage</li><li>Bureau</li></ul>
       </div>
     </div>
@@ -513,7 +513,7 @@
   <div class="cta-block" data-reveal>
     <div>
       <h2>Recevez votre prix sous 24 h, sans engagement</h2>
-      <p style="opacity:.8;margin-top:12px;font-size:15px;">Gratuit et sans engagement. Vos biens sont assurés en cas de bris.</p>
+      <p style="margin-top:12px;font-size:15px;">Gratuit et sans engagement. Vos biens sont assurés en cas de bris.</p>
     </div>
     <div class="contact-btns">
       <button onclick="openModal('soumission')" class="btn-white"> Demander une soumission</button>
@@ -573,7 +573,7 @@
     <div>
       <h2>Services</h2>
       <a href="#services">Livraison</a>
-      <a href="#services">Déménagement</a>
+      <a href="demenagement-saguenay">Déménagement</a>
       <a href="#services">Service auto</a>
       <a href="#services">Détaillage</a>
       <a href="#packs">Forfaits</a>
@@ -979,6 +979,16 @@ function inventaireTotal(){
   });
   return { volume: volume, lignes: lignes };
 }
+/* Liens entrants : /?service=demenagement#soumission ouvre la soumission, #inventaire ouvre l'inventaire */
+window.addEventListener('load', function(){
+  var services = { demenagement: 'Déménagement', livraison: 'Livraison' };
+  var s = services[new URLSearchParams(location.search).get('service')];
+  if(location.hash === '#soumission' || location.hash === '#inventaire'){
+    if(s){ sService.value = s; sService.dispatchEvent(new Event('change')); }
+    if(location.hash === '#inventaire') openInventaire(); else openModal('soumission');
+  }
+});
+
 function openInventaire(){
   closeModal('soumission');
   openModal('inventaire');
