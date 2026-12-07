@@ -341,6 +341,24 @@
   }
   .badge-notify:hover{color:var(--blue);}
 
+  /* ---------- inventaire de déménagement (outil gratuit) ---------- */
+  .inv-group{border:none;padding:0;margin:0 0 18px;}
+  .inv-group legend{font-family:'Archivo',sans-serif;font-weight:600;font-size:14px;margin-bottom:6px;}
+  .inv-row{display:grid;grid-template-columns:1fr 84px;align-items:center;gap:12px;padding:4px 0;border-bottom:1px solid var(--line);}
+  .inv-row label{font-size:14px;color:var(--ink);}
+  .inv-row input{
+    min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;
+    font-family:'Archivo',sans-serif;font-size:15px;text-align:center;background:#fafbff;width:100%;
+  }
+  .inv-row input:focus{border-color:var(--blue);outline:none;}
+  .inv-total{font-size:16px;margin:6px 0 4px;}
+  .inv-total b{font-size:20px;}
+  .inv-link{
+    align-self:flex-start;background:none;border:none;padding:10px 0 0;min-height:44px;cursor:pointer;
+    color:var(--blue);font-weight:600;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;
+  }
+  .inv-link[hidden]{display:none;}
+
   /* ---------- pourquoi / stats ---------- */
   .why{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;}
   .why-list{display:flex;flex-direction:column;gap:0;}
