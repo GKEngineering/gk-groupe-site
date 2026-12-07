@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=202612070500">
+<link rel="stylesheet" href="style.css?v=202612070600">
 
 
 <!-- Open Graph / partage sur réseaux sociaux -->
@@ -464,6 +464,17 @@
   </div>
 </section>
 
+<section id="parrainage">
+  <div class="section-head" data-reveal>
+    <h2>Recommandez-nous : 25&nbsp;$ pour vous, 25&nbsp;$ pour votre proche</h2>
+    <p>Votre proche indique votre nom dans sa demande de soumission et obtient 25&nbsp;$ de rabais sur son premier mandat. Une fois ce mandat payé, vous recevez 25&nbsp;$ de crédit sur votre prochain mandat.</p>
+  </div>
+  <div class="ref-row" data-reveal>
+    <button type="button" class="btn-primary" onclick="openModal('soumission')">Demander une soumission</button>
+    <p class="ref-note">Rabais et crédit avant taxes. Un crédit par nouveau client, offert seulement aux personnes qui n'ont jamais fait affaire avec GK Groupe. Crédit non monnayable.</p>
+  </div>
+</section>
+
 <section id="faq">
   <div class="section-head" data-reveal>
     <h2>Tout ce qu'il faut savoir avant de nous contacter</h2>
@@ -638,6 +649,7 @@
         <div class="fg"><label for="s-date">Date souhaitée</label><input id="s-date" name="date" type="date"></div>
         <div class="fg"><label for="s-ville">Ville / Secteur</label><input id="s-ville" name="ville" placeholder="Chicoutimi, Jonquière..."></div>
       </div>
+      <div class="fg"><label for="s-parrain">Recommandé par (facultatif)</label><input id="s-parrain" name="recommande_par" placeholder="Nom ou téléphone de la personne"></div>
       <div class="fg"><label for="s-message">Détails / Description</label><textarea id="s-message" name="message" placeholder="Décrivez votre besoin, adresses, quantité, contraintes..."></textarea><button type="button" class="inv-link" id="s-inv" hidden onclick="openInventaire()">Faire mon inventaire de meubles (2 min)</button></div>
       <button type="submit" class="form-submit">Recevoir ma soumission gratuite</button>
       <p class="form-note">Envoi sécurisé vers gestion@gkgroupeinc.com · <a href="confidentialite.html">Politique de confidentialité</a></p>
