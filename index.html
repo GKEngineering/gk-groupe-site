@@ -36,9 +36,11 @@
 <script type="application/ld+json" id="ld-business">
 {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": "MovingCompany",
+  "@id": "https://gkgroupeinc.com/#entreprise",
   "name": "GK Groupe inc",
   "image": "https://gkgroupeinc.com/logo.png",
+  "logo": "https://gkgroupeinc.com/logo.png",
   "url": "https://gkgroupeinc.com/",
   "telephone": "+1-581-447-0086",
   "email": "gestion@gkgroupeinc.com",
@@ -48,7 +50,15 @@
     "addressRegion": "QC",
     "addressCountry": "CA"
   },
-  "areaServed": "Saguenay et environs",
+  "areaServed": { "@type": "City", "name": "Saguenay" },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Services offerts",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Livraison locale et express", "description": "Colis, palettes et envois express livrés dans la région du Saguenay, pour particuliers et commerces." } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Déménagement résidentiel et commercial", "description": "Appartements, maisons et bureaux, local ou longue distance, avec matériel de protection." } }
+    ]
+  },
   "openingHoursSpecification": [
     {
       "@type": "OpeningHoursSpecification",
@@ -66,8 +76,18 @@
       "validFrom": "2026-11-01",
       "validThrough": "2027-04-30"
     }
-  ],
-  "sameAs": []
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "GK Groupe inc",
+  "alternateName": "GK Groupe",
+  "url": "https://gkgroupeinc.com/",
+  "inLanguage": "fr-CA",
+  "publisher": { "@id": "https://gkgroupeinc.com/#entreprise" }
 }
 </script>
 <script type="application/ld+json">
@@ -92,13 +112,18 @@
     },
     {
       "@type": "Question",
-      "name": "Quels sont vos forfaits de détaillage ?",
+      "name": "Quels sont vos forfaits de détaillage et entretien ?",
       "acceptedAnswer": { "@type": "Answer", "text": "Trois forfaits : Base à 150$ plus taxes, Standard à 250$ plus taxes, et Premium à 350$ plus taxes." }
     },
     {
       "@type": "Question",
       "name": "Quels sont vos horaires ?",
       "acceptedAnswer": { "@type": "Answer", "text": "GK Groupe est disponible 7 jours sur 7, de 7h à 20h l'été (mai à octobre) et de 8h à 17h l'hiver (novembre à avril)." }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment réserver ou obtenir une soumission ?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Trois façons : remplissez le formulaire de soumission, réservez un rendez-vous en ligne, ou appelez au 581-447-0086." }
     }
   ]
 }
