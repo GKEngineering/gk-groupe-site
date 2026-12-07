@@ -349,6 +349,8 @@
   .service-grid.service-grid-2{grid-template-columns:repeat(2,1fr);}
   @media(max-width:900px){.service-grid.service-grid-2{grid-template-columns:1fr;}}
   .prix-list{max-width:760px;}
+  .breadcrumb{font-size:13px;color:var(--mono-grey);margin-bottom:18px;display:flex;gap:8px;flex-wrap:wrap;}
+  .breadcrumb a{color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;}
   .land-h2{font-size:clamp(28px,3.6vw,42px);font-weight:500;margin-bottom:32px;max-width:480px;}
 
   /* ---------- parrainage ---------- */
