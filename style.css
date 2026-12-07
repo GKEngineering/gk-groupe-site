@@ -333,6 +333,13 @@
     color:var(--blue);
   }
   .ticket.soon .badge{color:var(--gold);}
+  /* « Bientôt » cliquable : ouvre la liste d'attente */
+  .badge-notify{
+    align-self:flex-start;background:none;border:none;cursor:pointer;
+    min-height:44px;padding-left:0;padding-right:0;text-align:left;
+    text-decoration:underline;text-underline-offset:3px;
+  }
+  .badge-notify:hover{color:var(--blue);}
 
   /* ---------- pourquoi / stats ---------- */
   .why{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;}

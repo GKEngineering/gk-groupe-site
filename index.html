@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=202612070300">
+<link rel="stylesheet" href="style.css?v=202612070400">
 
 
 <!-- Open Graph / partage sur réseaux sociaux -->
@@ -257,25 +257,25 @@
       <div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
       <h3>Service auto</h3>
       <p>Entretien, réparations et inspections de votre véhicule.</p>
-      <span class="badge">Bientôt</span>
+      <button type="button" class="badge badge-notify" onclick="openAttente('Service auto')">Bientôt · M'aviser du lancement</button>
     </div>
     <div class="ticket soon">
       <div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></div>
       <h3>Détaillage auto</h3>
       <p>Intérieur et extérieur, du lavage au traitement du cuir.</p>
-      <span class="badge">Bientôt</span>
+      <button type="button" class="badge badge-notify" onclick="openAttente('Détaillage auto')">Bientôt · M'aviser du lancement</button>
     </div>
     <div class="ticket soon">
       <div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-6 7-11 15-11 0 8-3 15-11 15-1.5 0-3-.3-4.2-1"/><path d="M4 20L12 12"/></svg></div>
       <h3>Jardinage</h3>
       <p>Entretien de terrain, tonte et aménagement paysager.</p>
-      <span class="badge">Bientôt</span>
+      <button type="button" class="badge badge-notify" onclick="openAttente('Jardinage')">Bientôt · M'aviser du lancement</button>
     </div>
     <div class="ticket soon">
       <div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1l14.2-14.2"/></svg></div>
       <h3>Déneigement</h3>
       <p>Déblaiement résidentiel et commercial de vos entrées et stationnements.</p>
-      <span class="badge">Bientôt</span>
+      <button type="button" class="badge badge-notify" onclick="openAttente('Déneigement')">Bientôt · M'aviser du lancement</button>
     </div>
   </div>
 </section>
@@ -415,7 +415,7 @@
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Vidange d'huile moteur</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Bonus : nettoyage des jantes</li>
       </ul>
-      <span class="pack-btn disabled" aria-disabled="true">Bientôt disponible</span>
+      <button type="button" class="pack-btn" onclick="openAttente('Détaillage auto')">Bientôt · M'aviser du lancement</button>
     </div>
 
     <div class="pack-card featured">
@@ -431,7 +431,7 @@
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Changement de frein ou de pneu (sur jante)</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Bonus : parfum habitacle</li>
       </ul>
-      <span class="pack-btn disabled" aria-disabled="true">Bientôt disponible</span>
+      <button type="button" class="pack-btn" onclick="openAttente('Détaillage auto')">Bientôt · M'aviser du lancement</button>
     </div>
 
     <div class="pack-card">
@@ -446,7 +446,7 @@
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Frein <b>et</b> pneu inclus (avec ou sans jante)</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Bonus : nettoyage du compartiment moteur</li>
       </ul>
-      <span class="pack-btn disabled" aria-disabled="true">Bientôt disponible</span>
+      <button type="button" class="pack-btn" onclick="openAttente('Détaillage auto')">Bientôt · M'aviser du lancement</button>
     </div>
 
   </div>
@@ -647,6 +647,36 @@
   </div>
 </div>
 
+<!-- ══ MODAL LISTE D'ATTENTE (nouveaux services) ══ -->
+<div class="modal-overlay" id="modal-attente">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('attente')" aria-label="Fermer">✕</button>
+    <h3>Soyez avisé du lancement</h3>
+    <p class="msub">On vous écrit une seule fois, le jour où le service ouvre.</p>
+    <form id="form-attente" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="7e12bb33-bec8-47ed-9c49-5411d79c59ed">
+      <input type="hidden" name="subject" value="Liste d'attente — GK Groupe inc">
+      <input type="hidden" name="from_name" value="Site GK Groupe inc">
+      <input type="checkbox" name="botcheck" style="display:none">
+      <div class="fg">
+        <label for="a-service">Service qui vous intéresse *</label>
+        <select id="a-service" name="service" required>
+          <option value="">— Choisir un service —</option>
+          <option>Service auto</option>
+          <option>Détaillage auto</option>
+          <option>Jardinage</option>
+          <option>Déneigement</option>
+        </select>
+      </div>
+      <div class="fg"><label for="a-courriel">Courriel *</label><input id="a-courriel" name="courriel" type="email" autocomplete="email" required placeholder="vous@exemple.com"></div>
+      <button type="submit" class="form-submit">M'aviser du lancement</button>
+      <p class="form-note">Votre courriel sert uniquement à vous aviser du lancement de ce service. Retrait en tout temps : <a href="mailto:gestion@gkgroupeinc.com">gestion@gkgroupeinc.com</a> · <a href="confidentialite.html">Politique de confidentialité</a></p>
+      <div class="form-sent" id="a-sent" role="status">C'est noté. On vous écrit dès l'ouverture du service.</div>
+      <div class="form-error" id="a-error" role="alert">Erreur d'envoi. Appelez-nous directement au <a href="tel:+15814470086">581-447-0086</a>.</div>
+    </form>
+  </div>
+</div>
+
 <!-- ══ MODAL CARRIÈRE ══ -->
 <div class="modal-overlay" id="modal-carriere">
   <div class="modal-box">
@@ -818,6 +848,35 @@ function closeModal(id){
   if(overlay) overlay.classList.remove('open');
   document.body.style.overflow = '';
 }
+
+/* ── LISTE D'ATTENTE des services à venir ── */
+function openAttente(service){
+  document.getElementById('a-service').value = service || '';
+  openModal('attente');
+}
+document.getElementById('form-attente').addEventListener('submit', function(e){
+  e.preventDefault();
+  var form = this;
+  var btn = form.querySelector('.form-submit');
+  var data = new FormData(form);
+  data.set('subject', "Liste d'attente — " + data.get('service'));
+  document.getElementById('a-error').style.display = 'none';
+  btn.disabled = true; btn.textContent = 'Envoi en cours…';
+  fetch(form.action, {
+    method: 'POST', body: data, headers: { 'Accept': 'application/json' }
+  }).then(function(res){ return res.json(); })
+  .then(function(res){ if(!res.success) throw new Error(res.message || 'error');
+    document.getElementById('a-sent').style.display = 'block';
+    // gtag n'existe que si le visiteur a accepté les témoins (consent.js, Loi 25)
+    if(typeof window.gtag === 'function') window.gtag('event', 'liste_attente', { service: data.get('service') });
+    setTimeout(function(){ closeModal('attente'); document.getElementById('a-sent').style.display='none'; }, 2500);
+    form.reset();
+  }).catch(function(){
+    document.getElementById('a-error').style.display = 'block';
+  }).finally(function(){
+    btn.disabled = false; btn.textContent = "M'aviser du lancement";
+  });
+});
 document.addEventListener('click', function(e){
   if(e.target.classList.contains('modal-overlay')) closeModal(e.target.id.replace('modal-',''));
   if(e.target.id === 'mobileNavOverlay') toggleMobileNav();
