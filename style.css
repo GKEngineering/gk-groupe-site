@@ -384,6 +384,11 @@
   .partner-logo{overflow:hidden;}
   .partner-logo img[alt="Ford"]{transform:scale(2.2);}
   .partner-logo img[alt="Enterprise Rent-A-Car"]{transform:scale(1.7);}
+  /* mobile : 2 logos par ligne au lieu d'une colonne de 5 cartes */
+  @media(max-width:480px){
+    .logo-track{gap:12px;}
+    .partner-logo{width:calc(50% - 6px);height:64px;padding:12px 16px;}
+  }
 
   /* ---------- portfolio ---------- */
   .portfolio{background:var(--ink);color:#fff;}
