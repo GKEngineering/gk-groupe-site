@@ -1,7 +1,7 @@
 # GK Groupe inc
 
 > Entreprise de livraison et de déménagement à Saguenay (Québec, Canada). Une seule équipe et un seul numéro,
-> 7 jours sur 7. Service auto, détaillage, jardinage et déneigement arrivent bientôt.
+> 7 jours sur 7. Service auto, détaillage, jardinage, déneigement et expédition maritime arrivent bientôt.
 
 ## Services offerts aujourd'hui
 
@@ -14,6 +14,7 @@
 - Détaillage auto intérieur et extérieur. Forfaits annoncés : Base 150 $ + taxes, Standard 250 $ + taxes, Premium 350 $ + taxes.
 - Jardinage : entretien de terrain, tonte, aménagement paysager.
 - Déneigement résidentiel et commercial.
+- Expédition maritime en conteneur, du Canada vers l'étranger : effets personnels, véhicules et marchandises, avec suivi en ligne.
 
 ## Prix
 
