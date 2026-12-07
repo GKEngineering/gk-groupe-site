@@ -885,10 +885,34 @@ document.addEventListener('keydown', function(e){
   else if(!e.shiftKey && a === last){ e.preventDefault(); first.focus(); }
 });
 
+/* ── Mesure GA4 (seulement si le visiteur a accepté les témoins : gtag n'existe qu'après, voir consent.js) ── */
+function mesurer(evenement, params){
+  if(typeof window.gtag === 'function') window.gtag('event', evenement, params);
+}
+// D'où vient le clic : en-tête, barre mobile, chatbot, ou la section de la page
+function emplacement(el){
+  if(!el || !el.closest) return 'autre';
+  if(el.closest('.mobile-cta-bar')) return 'barre-mobile';
+  if(el.closest('#chatbot-bubble')) return 'chatbot';
+  if(el.closest('.modal-overlay')) return 'formulaire';
+  if(el.closest('#mobileNavOverlay')) return 'menu-mobile';
+  if(el.closest('header')) return 'en-tete';
+  if(el.closest('.hero')) return 'hero';
+  var sec = el.closest('section[id]');
+  return sec ? sec.id : 'autre';
+}
+// Appels et WhatsApp : souvent la première source de clients, invisibles sans ça
+document.addEventListener('click', function(e){
+  var lien = e.target.closest && e.target.closest('a[href^="tel:"]');
+  if(lien) mesurer('appel_clic', { emplacement: emplacement(lien) });
+  if(e.target.closest && e.target.closest('.chat-wa-choice')) mesurer('whatsapp_clic', { emplacement: 'chatbot' });
+}, true);
+
 function openModal(id, poste){
   var overlay = document.getElementById('modal-' + id);
   if(!overlay) return;
   var a = document.activeElement;
+  if(id === 'soumission') mesurer('soumission_ouverte', { emplacement: emplacement(a) });
   if(a && !a.closest('.modal-overlay')) modalOpener = a;  // élément de la page à qui rendre le focus
   overlay.classList.add('open');
   document.body.style.overflow = 'hidden';
