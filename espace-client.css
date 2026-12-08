@@ -39,7 +39,8 @@
 /* ── Connexion ── */
 .ec-auth{display:grid;grid-template-columns:1fr 440px;gap:40px;align-items:center;min-height:calc(100vh - 260px);}
 .ec-auth-brand{
-  background:#0f1c3d;border-radius:var(--radius);
+  /* Image générée (Higgsfield) : remplacer par une vraie photo du même nom */
+  background:linear-gradient(rgba(15,28,61,.72),rgba(15,28,61,.88)),url(illustrations/ec-auth.jpg) center/cover,#0f1c3d;border-radius:var(--radius);
   padding:60px 44px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:44px;position:relative;overflow:hidden;
 }
 .ec-perks{list-style:none;display:flex;flex-direction:column;gap:14px;max-width:360px;position:relative;}
