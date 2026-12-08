@@ -1,3 +1,8 @@
+/* Conversions GA4 : seulement après un succès confirmé, et seulement si le visiteur a accepté les témoins
+   (gtag n'existe qu'après, voir consent.js). Aucun renseignement personnel envoyé. */
+function mesurer(evenement, params){
+  if(typeof window.gtag === 'function') window.gtag('event', evenement, params || {});
+}
 /* ── ESPACE CLIENT — GK Groupe inc ── */
 (function(){
   var cfg = window.GK_SUPABASE || {};
@@ -117,6 +122,7 @@
         return setMsg($('#auth-msg'), 'Un compte existe déjà avec ce courriel. Connectez-vous, ou cliquez « Mot de passe oublié ? ».', true);
       }
       if(res.error) return setMsg($('#auth-msg'), authError(res.error), true);
+      mesurer('sign_up', { method: 'courriel' });
       // Venu par « Réserver en ligne » : le lien de confirmation par courriel perd #reserver,
       // on retient l'intention (seulement si l'inscription a réussi) pour ouvrir la réservation à la première connexion.
       try { if(location.hash === '#reserver') localStorage.setItem('gk-apres-inscription', 'reserver'); } catch(err){}
@@ -344,6 +350,7 @@
     sb.from('reservations').insert(row).then(function(res){
       if(res.error){ setMsg($('#resa-msg'), 'Erreur : ' + res.error.message, true); return; }
       setMsg($('#resa-msg'), 'Réservation envoyée ! On vous confirme sous 24h.');
+      mesurer('reservation_creee', { service: row.service });
       form.reset();
       if(resaVehicule) resaVehicule.reset();
       syncVehicule();
@@ -450,6 +457,7 @@
     busy(form, true);
     sb.from('soumissions').insert(row).then(function(res){
       if(res.error){ setMsg($('#soum-msg'), 'Erreur : ' + res.error.message, true); return; }
+      mesurer('generate_lead', { service: row.service, emplacement: 'espace-client' });
       form.reset();
       if(soumVehicule) soumVehicule.reset();
       syncSoumVehicule();
