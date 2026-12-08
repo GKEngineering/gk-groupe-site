@@ -1,13 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 190" role="img" aria-label="Illustration : camion de déménagement GK et meubles protégés">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 190" role="img" aria-label="Illustration : camion de déménagement lettré GK Express, Ça doit rouler, et meubles protégés">
   <rect x="0" y="152" width="400" height="2" fill="#27324d"/>
   <!-- camion -->
   <rect x="150" y="62" width="150" height="80" rx="6" fill="#f4f6fb"/>
   <rect x="300" y="88" width="52" height="54" rx="6" fill="#1657ff"/>
   <path d="M310 96h26l10 18h-36z" fill="#cfe0ff"/>
   <rect x="150" y="136" width="202" height="8" rx="3" fill="#c4cad8"/>
-  <text x="170" y="112" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="30" fill="#1657ff">GK</text>
-  <text x="222" y="111" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#0a0e1a">GROUPE</text>
-  <rect x="170" y="120" width="110" height="3" rx="1.5" fill="#1657ff" opacity=".35"/>
+  <!-- lettrage GK EXPRESS « Ça doit rouler » (même logo que le fourgon de livraison) -->
+  <g transform="translate(52 -4)">
+    <g transform="skewX(-12)" font-family="Arial Black,Arial,sans-serif" font-weight="900">
+      <text x="128" y="104" font-size="31" fill="#1a73e8">GK</text>
+      <text x="178" y="104" font-size="16" fill="#111" letter-spacing="-.3">EXPRESS</text>
+      <text x="150" y="132" font-size="9.5" fill="#111" font-family="Arial,sans-serif" font-weight="700" letter-spacing=".2">ÇA DOIT ROULER</text>
+    </g>
+    <path d="M238 109C190 108 140 111 113 118c-8 2-9 6-2 9l10 3c-5-3-4-6 3-8 26-7 66-11 114-13z" fill="#1a73e8"/>
+  </g>
   <circle cx="188" cy="148" r="13" fill="#0a0e1a" stroke="#5b6680" stroke-width="3"/>
   <circle cx="320" cy="148" r="13" fill="#0a0e1a" stroke="#5b6680" stroke-width="3"/>
   <circle cx="188" cy="148" r="4" fill="#5b6680"/><circle cx="320" cy="148" r="4" fill="#5b6680"/>
