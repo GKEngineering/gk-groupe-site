@@ -981,6 +981,11 @@ function closeModal(id){
   if(!overlay || !overlay.classList.contains('open')) return;
   overlay.classList.remove('open');
   document.body.style.overflow = '';
+  // Soumission commencée puis fermée sans envoi : compte seulement le nombre de champs remplis, aucun contenu
+  if(id === 'soumission' && typeof window.gtag === 'function' && document.getElementById('s-sent').style.display !== 'block'){
+    var remplis = ['s-prenom','s-nom','s-telephone','s-courriel','s-service'].filter(function(f){ return document.getElementById(f).value; }).length;
+    if(remplis && !window.GK_ABANDON){ window.GK_ABANDON = true; window.gtag('event', 'soumission_abandon', { champs_remplis: remplis }); }
+  }
   if(!document.querySelector('.modal-overlay.open') && modalOpener && document.contains(modalOpener)){
     modalOpener.focus({ preventScroll: true });
     modalOpener = null;
@@ -1100,6 +1105,7 @@ document.addEventListener('keydown', function(e){
   if(e.key === 'Escape'){
     closeModal('soumission'); closeModal('carriere'); closeModal('attente'); closeModal('inventaire');
     if(document.getElementById('mobileNavOverlay').classList.contains('open')) toggleMobileNav();
+    if(_chatOpen && !document.querySelector('.modal-overlay.open')){ toggleChat(); document.getElementById('chatbot-btn').focus(); }
   }
 });
 
@@ -1228,6 +1234,7 @@ var _chatStarted = false;
 function toggleChat(){
   _chatOpen = !_chatOpen;
   document.getElementById('chatbot-bubble').classList.toggle('open', _chatOpen);
+  document.getElementById('chatbot-btn').setAttribute('aria-expanded', _chatOpen);
   if(_chatOpen && !_chatStarted){
     _chatStarted = true;
     setTimeout(function(){ addBotMsg('Bonjour, je suis l\'assistant GK Groupe inc. À quelle question puis-je répondre ?'); }, 400);
