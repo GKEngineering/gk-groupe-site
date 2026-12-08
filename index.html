@@ -787,6 +787,21 @@
 </div>
 
 <script>
+/* Provenance de la visite, notée à la première page de la session (onglet) : campagne, site d'origine ou accès direct.
+   Gardée dans l'onglet seulement (sessionStorage), envoyée seulement avec une demande. Aucun renseignement personnel. */
+(function(){
+  try {
+    if(sessionStorage.getItem('gk-prov')) return;
+    var q = new URLSearchParams(location.search), utm = [], p = 'Accès direct';
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function(k){ if(q.get(k)) utm.push(q.get(k)); });
+    var ref = document.referrer ? new URL(document.referrer).hostname : '';
+    if(utm.length) p = 'Campagne : ' + utm.join(' / ');
+    else if(ref && ref !== location.hostname) p = 'Site : ' + ref.replace(/^www\./, '');
+    sessionStorage.setItem('gk-prov', p + ' (entrée : ' + (location.pathname.replace(/\.html$/, '') || '/') + ')');
+  } catch(err){}
+})();
+</script>
+<script>
 /* Parrainage : le nom du parrain est retiré de l'adresse avant Google Analytics (aucun nom envoyé à Google) */
 (function(){
   var q = new URLSearchParams(location.search), v = q.get('parrain');
@@ -1163,6 +1178,7 @@ syncVehicule();
 /* D'où vient le visiteur : campagne (utm_*), sinon site d'origine, sinon accès direct.
    Aucun renseignement personnel, seulement la source de la visite. */
 function provenanceVisite(){
+  try { if(sessionStorage.getItem('gk-prov')) return sessionStorage.getItem('gk-prov'); } catch(err){}
   var q = new URLSearchParams(location.search), utm = [];
   ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function(k){ if(q.get(k)) utm.push(q.get(k)); });
   if(utm.length) return 'Campagne : ' + utm.join(' / ');
