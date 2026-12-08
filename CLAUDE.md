@@ -10,7 +10,7 @@ site public à jour.** Textes et commits en français.
 - `supabase/*.sql` : schéma, RLS, correctifs (`securite.sql`). `supabase/functions/` : edge functions Square.
 
 ## Règles
-- **Cache** : quand `style.css`, `espace-client.css/js`, `consent.js`, `vehicules.js` ou `supabase-config.js` change,
+- **Cache** : quand `style.css`, `espace-client.css/js`, `consent.js`, `vehicules.js`, `supabase-config.js`, `motion.min.js` ou `animations.js` change,
   mettre à jour `?v=` dans chaque page qui le charge. Un hook Stop bloque si c'est oublié.
 - **SQL** : modifier `supabase/*.sql` ne change pas la base. Il faut l'exécuter dans Supabase > SQL Editor
   (rappel automatique par hook). Le MCP Supabase est en lecture seule.

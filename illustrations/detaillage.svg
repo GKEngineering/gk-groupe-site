@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 190" role="img" aria-label="Illustration : voiture qui brille, détaillage auto à venir">
+  <rect x="0" y="152" width="400" height="2" fill="#27324d"/>
+  <path d="M110 120l22-30q6-8 16-8h86q10 0 18 8l30 30h18q10 0 10 10v12H100v-12q0-10 10-10z" fill="#1657ff"/>
+  <path d="M142 96q4-6 10-6h36v28h-58zM196 90h36q8 0 14 6l20 22h-70z" fill="#cfe0ff"/>
+  <path d="M120 126h180" stroke="#8fb0ff" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="148" cy="146" r="15" fill="#0a0e1a" stroke="#5b6680" stroke-width="3"/>
+  <circle cx="262" cy="146" r="15" fill="#0a0e1a" stroke="#5b6680" stroke-width="3"/>
+  <circle cx="148" cy="146" r="5" fill="#5b6680"/><circle cx="262" cy="146" r="5" fill="#5b6680"/>
+  <path d="M310 40l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#f4f6fb"/>
+  <path d="M86 58l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#f4f6fb" opacity=".8"/>
+  <path d="M340 92l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#8fb0ff"/>
+</svg>

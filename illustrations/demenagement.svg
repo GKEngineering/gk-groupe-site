@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 190" role="img" aria-label="Illustration : camion de déménagement GK et meubles protégés">
+  <rect x="0" y="152" width="400" height="2" fill="#27324d"/>
+  <!-- camion -->
+  <rect x="150" y="62" width="150" height="80" rx="6" fill="#f4f6fb"/>
+  <rect x="300" y="88" width="52" height="54" rx="6" fill="#1657ff"/>
+  <path d="M310 96h26l10 18h-36z" fill="#cfe0ff"/>
+  <rect x="150" y="136" width="202" height="8" rx="3" fill="#c4cad8"/>
+  <text x="170" y="112" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="30" fill="#1657ff">GK</text>
+  <text x="222" y="111" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#0a0e1a">GROUPE</text>
+  <rect x="170" y="120" width="110" height="3" rx="1.5" fill="#1657ff" opacity=".35"/>
+  <circle cx="188" cy="148" r="13" fill="#0a0e1a" stroke="#5b6680" stroke-width="3"/>
+  <circle cx="320" cy="148" r="13" fill="#0a0e1a" stroke="#5b6680" stroke-width="3"/>
+  <circle cx="188" cy="148" r="4" fill="#5b6680"/><circle cx="320" cy="148" r="4" fill="#5b6680"/>
+  <!-- sofa sous couverture bleue -->
+  <path d="M40 112q0-14 14-14h52q14 0 14 14v34H40z" fill="#3a6dff"/>
+  <path d="M48 104q30 10 64 0M46 124q34 8 70 0" stroke="#8fb0ff" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+  <!-- boîtes -->
+  <rect x="96" y="118" width="40" height="34" rx="2" fill="#c9a06a"/>
+  <rect x="96" y="118" width="40" height="6" fill="#b08650"/>
+  <rect x="104" y="88" width="30" height="30" rx="2" fill="#d7b27c"/>
+  <rect x="116" y="88" width="6" height="30" fill="#b08650"/>
+</svg>

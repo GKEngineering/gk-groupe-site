@@ -5,7 +5,7 @@ Compares the working tree (uncommitted + unpushed commits) to origin/main.
 import json, re, subprocess, sys
 sys.stdout.reconfigure(encoding="utf-8")
 
-ASSETS = ["style.css", "espace-client.css", "espace-client.js", "consent.js", "vehicules.js", "supabase-config.js"]
+ASSETS = ["style.css", "espace-client.css", "espace-client.js", "consent.js", "vehicules.js", "supabase-config.js", "motion.min.js", "animations.js"]
 PAGES = ["index.html", "espace-client.html", "confidentialite.html"]
 
 

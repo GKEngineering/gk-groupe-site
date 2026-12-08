@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 190" role="img" aria-label="Illustration : fourgon de livraison GK Express et colis">
+  <rect x="0" y="152" width="400" height="2" fill="#27324d"/>
+  <!-- lignes de vitesse -->
+  <rect x="40" y="86" width="44" height="5" rx="2.5" fill="#1657ff"/>
+  <rect x="24" y="102" width="60" height="5" rx="2.5" fill="#1657ff" opacity=".7"/>
+  <rect x="48" y="118" width="36" height="5" rx="2.5" fill="#1657ff" opacity=".45"/>
+  <!-- fourgon -->
+  <path d="M98 70h150v72H98z" fill="#f4f6fb"/>
+  <path d="M248 82h34q10 0 16 10l18 26v24h-68z" fill="#f4f6fb"/>
+  <path d="M256 90h26q6 0 10 6l12 18h-48z" fill="#cfe0ff"/>
+  <rect x="98" y="136" width="218" height="8" rx="3" fill="#c4cad8"/>
+  <text x="116" y="112" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="28" fill="#1657ff">GK</text>
+  <text x="166" y="111" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#0a0e1a">Express</text>
+  <circle cx="136" cy="148" r="13" fill="#0a0e1a" stroke="#5b6680" stroke-width="3"/>
+  <circle cx="280" cy="148" r="13" fill="#0a0e1a" stroke="#5b6680" stroke-width="3"/>
+  <circle cx="136" cy="148" r="4" fill="#5b6680"/><circle cx="280" cy="148" r="4" fill="#5b6680"/>
+  <!-- colis -->
+  <rect x="330" y="122" width="34" height="30" rx="2" fill="#c9a06a"/>
+  <rect x="344" y="122" width="6" height="30" fill="#b08650"/>
+  <rect x="336" y="98" width="24" height="24" rx="2" fill="#d7b27c"/>
+  <!-- repère GKX -->
+  <path d="M356 40c-10 0-17 7-17 16 0 12 17 28 17 28s17-16 17-28c0-9-7-16-17-16z" fill="#1657ff"/>
+  <circle cx="356" cy="56" r="6" fill="#f4f6fb"/>
+</svg>
