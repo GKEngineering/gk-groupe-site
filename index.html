@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=202612072345">
+<link rel="stylesheet" href="style.css?v=202612080600">
 <!-- Animations Motion (animations.js) : cache les éléments avant leur entrée ; sécurité : tout réapparaît après 3 s si le script n'a pas chargé -->
 <style>.mo .hero-bar,.mo .hero-top .lede,.mo .hero-cta>*,.mo .hero-info,.mo .hero-panel,.mo .hero-visual .trk,.mo .pack-grid>*,.mo .work-grid>*,.mo .ref-row>*,.mo .career-grid>*,.mo .stat-card li{opacity:0}</style>
 <script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('mo');setTimeout(function(){if(!window.Motion)document.documentElement.classList.remove('mo')},3000)}</script>
@@ -235,8 +235,7 @@
 
     <div class="hero-visual" aria-hidden="true">
       <div class="hero-panel">
-        <!-- Illustration temporaire : remplacer par une vraie photo de l'équipe ou du camion -->
-        <img src="illustrations/demenagement.svg" alt="" width="400" height="190">
+        <img src="illustrations/demenagement.jpg" alt="" width="1200" height="679" fetchpriority="high">
       </div>
       <div class="trk" id="trk">
         <div class="trk-head">
@@ -341,9 +340,9 @@
     </div>
   </div>
   <div class="stat-card" data-reveal>
-    <!-- Vidéo temporaire : remplacer par une vraie vidéo (même nom de fichier), garder une affiche .jpg -->
-    <video controls preload="none" playsinline poster="videos/offre-demenagement.jpg" width="1280" height="720" style="display:block;width:100%;height:auto;border-radius:12px;margin-bottom:24px;background:#0a0e1a" aria-label="Vidéo : l'offre de déménagement de GK Groupe inc en 17 secondes">
-      <source src="videos/offre-demenagement.webm" type="video/webm">
+    <!-- Vidéo générée (Higgsfield) : remplacer par une vraie vidéo du même nom, garder une affiche .jpg -->
+    <video controls preload="none" playsinline poster="videos/offre-demenagement.jpg" width="1280" height="720" style="display:block;width:100%;height:auto;border-radius:12px;margin-bottom:24px;background:#0a0e1a" aria-label="Vidéo : deux déménageurs chargent un sofa protégé dans le camion GK Express">
+      <source src="videos/offre-demenagement.mp4" type="video/mp4">
     </video>
     <ul>
       <li><b>2 services actifs</b>, 5 autres à venir</li>
@@ -382,8 +381,8 @@
 
     <div class="work-card" data-cat="livraison">
       <div class="work-visual delivery-bg">
-        <!-- Illustration temporaire : remplacer par une vraie photo (même nom de fichier en .jpg) -->
-        <img src="illustrations/livraison.svg" alt="Illustration : fourgon de livraison GK Express et colis" loading="lazy" width="400" height="190" style="width:100%;height:100%;object-fit:cover">
+        <!-- Image générée (Higgsfield) : remplacer par une vraie photo du même nom -->
+        <img src="illustrations/livraison.jpg" alt="Fourgon de livraison GK Express garé devant une maison, livreur qui apporte un colis" loading="lazy" width="1200" height="679" style="width:100%;height:100%;object-fit:cover">
       </div>
       <div class="work-info">
         <span class="cat">Livraison</span>
@@ -395,8 +394,8 @@
 
     <div class="work-card" data-cat="demenagement">
       <div class="work-visual moving-bg">
-        <!-- Illustration temporaire : remplacer par une vraie photo (même nom de fichier en .jpg) -->
-        <img src="illustrations/demenagement.svg" alt="Illustration : camion de déménagement lettré GK Express et meubles protégés" loading="lazy" width="400" height="190" style="width:100%;height:100%;object-fit:cover">
+        <!-- Image générée (Higgsfield) : remplacer par une vraie photo du même nom -->
+        <img src="illustrations/demenagement.jpg" alt="Camion GK Express : deux déménageurs montent un sofa protégé par une couverture" loading="lazy" width="1200" height="679" style="width:100%;height:100%;object-fit:cover">
       </div>
       <div class="work-info">
         <span class="cat">Déménagement</span>
@@ -408,8 +407,8 @@
 
     <div class="work-card" data-cat="auto">
       <div class="work-visual mec-bg">
-        <!-- Illustration temporaire : remplacer par une vraie photo (même nom de fichier en .jpg) -->
-        <img src="illustrations/service-auto.svg" alt="Illustration : voiture et clé, service auto à venir" loading="lazy" width="400" height="190" style="width:100%;height:100%;object-fit:cover">
+        <!-- Image générée (Higgsfield) : remplacer par une vraie photo du même nom -->
+        <img src="illustrations/service-auto.jpg" alt="Mécanicien qui serre une roue à la clé dynamométrique, service auto à venir" loading="lazy" width="1200" height="679" style="width:100%;height:100%;object-fit:cover">
       </div>
       <div class="work-info">
         <span class="cat">Service mécanique · bientôt</span>
@@ -421,8 +420,8 @@
 
     <div class="work-card" data-cat="auto">
       <div class="work-visual detail-bg">
-        <!-- Illustration temporaire : remplacer par une vraie photo (même nom de fichier en .jpg) -->
-        <img src="illustrations/detaillage.svg" alt="Illustration : voiture qui brille, détaillage auto à venir" loading="lazy" width="400" height="190" style="width:100%;height:100%;object-fit:cover">
+        <!-- Image générée (Higgsfield) : remplacer par une vraie photo du même nom -->
+        <img src="illustrations/detaillage.jpg" alt="Capot bleu fraîchement poli essuyé à la microfibre, détaillage auto à venir" loading="lazy" width="1200" height="679" style="width:100%;height:100%;object-fit:cover">
       </div>
       <div class="work-info">
         <span class="cat">Détaillage auto · bientôt</span>
