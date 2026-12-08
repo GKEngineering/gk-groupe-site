@@ -487,6 +487,11 @@
   </div>
   <div class="ref-row" data-reveal>
     <button type="button" class="btn-primary" onclick="openModal('soumission')">Demander une soumission</button>
+    <form class="ref-share" id="ref-share" style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;">
+      <div class="fg" style="margin:0;min-width:220px;"><label for="ref-nom">Déjà client ? Votre nom</label><input id="ref-nom" maxlength="60" autocomplete="name" required placeholder="Jean Tremblay"></div>
+      <button type="submit" class="btn-primary btn-primary-outline">Partager mon lien</button>
+      <p id="ref-lien" role="status" style="flex-basis:100%;font-size:13.5px;word-break:break-all;"></p>
+    </form>
     <p class="ref-note">Rabais et crédit avant taxes. Un crédit par nouveau client, offert seulement aux personnes qui n'ont jamais fait affaire avec GK Groupe. Crédit non monnayable.</p>
   </div>
 </section>
@@ -781,6 +786,16 @@
   </div>
 </div>
 
+<script>
+/* Parrainage : le nom du parrain est retiré de l'adresse avant Google Analytics (aucun nom envoyé à Google) */
+(function(){
+  var q = new URLSearchParams(location.search), v = q.get('parrain');
+  if(v === null) return;
+  window.GK_PARRAIN = v.trim().slice(0, 60);
+  q.delete('parrain');
+  history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+})();
+</script>
 <script src="consent.js?v=202612070200"></script>
 <script src="vehicules.js?v=202612062400"></script>
 <script>
@@ -1011,6 +1026,23 @@ window.addEventListener('load', function(){
     if(s){ sService.value = s; sService.dispatchEvent(new Event('change')); }
     if(location.hash === '#inventaire') openInventaire(); else openModal('soumission');
   }
+  /* Lien de parrainage : /?parrain=Nom#soumission remplit « Recommandé par » */
+  if(window.GK_PARRAIN) document.getElementById('s-parrain').value = window.GK_PARRAIN;
+});
+/* Le client crée son lien de parrainage (nom seulement, rien n'est envoyé au serveur) */
+document.getElementById('ref-share').addEventListener('submit', function(e){
+  e.preventDefault();
+  var nom = document.getElementById('ref-nom').value.trim().slice(0, 60), out = document.getElementById('ref-lien');
+  if(!nom) return;
+  var lien = 'https://gkgroupeinc.com/?parrain=' + encodeURIComponent(nom) + '&utm_source=parrainage&utm_medium=lien#soumission';
+  var texte = 'Je te recommande GK Groupe pour ton déménagement ou tes livraisons au Saguenay. Avec mon lien, tu as 25 $ de rabais sur ton premier mandat :';
+  if(window.gtag) gtag('event', 'parrainage_lien');
+  if(navigator.share){
+    navigator.share({ title: 'GK Groupe inc', text: texte, url: lien }).catch(function(){});
+    out.textContent = lien;
+  } else if(navigator.clipboard){
+    navigator.clipboard.writeText(texte + ' ' + lien).then(function(){ out.textContent = 'Lien copié : ' + lien; }, function(){ out.textContent = lien; });
+  } else out.textContent = lien;
 });
 
 function openInventaire(){
