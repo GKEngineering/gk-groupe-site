@@ -1178,8 +1178,12 @@ document.getElementById('form-soumission').addEventListener('submit', function(e
   var form = this;
   var btn = form.querySelector('.form-submit');
   var data = new FormData(form);
-  // Tri de la boîte de réception : service et ville dans l'objet du courriel
-  data.set('subject', 'Soumission — ' + data.get('service') + (data.get('ville') ? ' — ' + data.get('ville') : ''));
+  // Tri de la boîte de réception : urgence, service, ville, date et parrainage dans l'objet du courriel
+  var dateVoulue = data.get('date'), jours = dateVoulue ? (new Date(dateVoulue + 'T12:00') - new Date()) / 864e5 : NaN;
+  data.set('subject', (jours < 7 ? 'URGENT · ' : '') + 'Soumission — ' + data.get('service')
+    + (data.get('ville') ? ' — ' + data.get('ville') : '')
+    + (dateVoulue ? ' — le ' + dateVoulue : '')
+    + (data.get('recommande_par') ? ' — Parrainage 25 $' : ''));
   data.set('provenance', provenanceVisite());
   document.getElementById('s-error').style.display = 'none';
   btn.disabled = true; btn.textContent = 'Envoi en cours…';
