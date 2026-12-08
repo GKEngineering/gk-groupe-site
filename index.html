@@ -945,6 +945,7 @@ function mesurer(evenement, params){
 }
 // D'où vient le clic : en-tête, barre mobile, chatbot, ou la section de la page
 function emplacement(el){
+  if(el === document.body) return 'lien-entrant';  // ouverte par une adresse /?service=…#soumission
   if(!el || !el.closest) return 'autre';
   if(el.closest('.mobile-cta-bar')) return 'barre-mobile';
   if(el.closest('#chatbot-bubble')) return 'chatbot';
@@ -960,6 +961,8 @@ document.addEventListener('click', function(e){
   var lien = e.target.closest && e.target.closest('a[href^="tel:"]');
   if(lien) mesurer('appel_clic', { emplacement: emplacement(lien) });
   if(e.target.closest && e.target.closest('.chat-wa-choice')) mesurer('whatsapp_clic', { emplacement: 'chatbot' });
+  var resa = e.target.closest && e.target.closest('a[href^="espace-client#reserver"]');
+  if(resa) mesurer('reservation_clic', { emplacement: emplacement(resa) });
 }, true);
 
 function openModal(id, poste){
