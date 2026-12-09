@@ -300,7 +300,7 @@
     <div class="ticket soon">
       <div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></div>
       <h3>Détaillage auto</h3>
-      <p>Intérieur et extérieur, du lavage au traitement du cuir.</p>
+      <p>Intérieur et extérieur, du lavage au traitement du cuir. <a href="detaillage-saguenay" class="inline-link">Les forfaits</a></p>
       <button type="button" class="badge badge-notify" onclick="openAttente('Détaillage auto')">Prochain lancement · M'aviser</button>
     </div>
     <div class="ticket soon">
@@ -426,7 +426,7 @@
       <div class="work-info">
         <span class="cat">Détaillage auto · bientôt</span>
         <h3>Détaillage intérieur &amp; extérieur</h3>
-        <p>Lavage complet, polissage carrosserie, traitement cuir, désinfection de l'intérieur.</p>
+        <p>Lavage complet, polissage carrosserie, traitement cuir, désinfection de l'intérieur. <a href="detaillage-saguenay" class="inline-link">Tout sur le détaillage</a></p>
         <ul class="work-tags"><li>Intérieur</li><li>Extérieur</li><li>Polissage</li><li>Protection</li></ul>
       </div>
     </div>
@@ -632,7 +632,7 @@
       <a href="demenagement-saguenay">Déménagement</a>
       <a href="demenagement-saguenay#prix">Prix du déménagement</a>
       <a href="#services">Service auto (à venir)</a>
-      <a href="#packs">Forfaits détaillage (à venir)</a>
+      <a href="detaillage-saguenay">Détaillage auto (à venir)</a>
     </div>
     <div>
       <h2>Compagnie</h2>
@@ -1083,6 +1083,8 @@ window.addEventListener('load', function(){
     if(s){ sService.value = s; sService.dispatchEvent(new Event('change')); }
     if(location.hash === '#inventaire') openInventaire(); else openModal('soumission');
   }
+  /* /?service=detaillage#attente ouvre la liste d'attente du détaillage */
+  if(location.hash === '#attente' && new URLSearchParams(location.search).get('service') === 'detaillage') openAttente('Détaillage auto');
   /* Lien de parrainage : /?parrain=Nom#soumission remplit « Recommandé par » */
   if(window.GK_PARRAIN) document.getElementById('s-parrain').value = window.GK_PARRAIN;
 });

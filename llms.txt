@@ -59,4 +59,5 @@ Urgence hors des heures : WhatsApp.
 - [Accueil](https://gkgroupeinc.com/) : services, prix, garantie d'heures, forfaits, démarche, FAQ, parrainage, carrières
 - [Livraison à Saguenay](https://gkgroupeinc.com/livraison-saguenay) : ce qu'on livre, prix par livraison, délais, suivi GKX, FAQ livraison
 - [Déménagement à Saguenay](https://gkgroupeinc.com/demenagement-saguenay) : ce qui est inclus, étapes, FAQ déménagement
+- [Détaillage auto à Saguenay (prochain lancement)](https://gkgroupeinc.com/detaillage-saguenay) : forfaits Base, Standard et Premium, liste d'attente
 - [Politique de confidentialité](https://gkgroupeinc.com/confidentialite.html) : Loi 25
