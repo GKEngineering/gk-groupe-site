@@ -1,15 +1,16 @@
 # GK Groupe inc
 
-> Entreprise de livraison et de déménagement à Saguenay (Saguenay–Lac-Saint-Jean, Québec, Canada). Une seule équipe et
+> Entreprise de livraison, de déménagement et d'entretien ménager à Saguenay (Saguenay–Lac-Saint-Jean, Québec, Canada). Une seule équipe et
 > un seul numéro, 7 jours sur 7. Service auto et détaillage sont les prochains lancements ; jardinage, déneigement
 > (hiver 2027-2028) et expédition maritime suivent.
 
-Dernière mise à jour : 2026-12-07.
+Dernière mise à jour : 2026-12-12.
 
 ## Services offerts aujourd'hui
 
 - Livraison locale et express : colis, palettes et envois urgents dans la région de Saguenay, pour particuliers et commerces. Suivi en ligne avec un numéro GKX.
 - Déménagement résidentiel et commercial : appartements, maisons et bureaux à Saguenay ; longue distance au cas par cas. Couvertures et film plastique compris. Les biens sont assurés en cas de bris : prendre des photos et aviser GK le plus tôt possible.
+- Entretien ménager, sous la marque GK Cleaning Services : ménage résidentiel (maisons, appartements, condos), commercial (bureaux, commerces, espaces communs), après construction et après déménagement.
 
 ## Services à venir (pas encore offerts)
 
@@ -28,6 +29,7 @@ Les inscrits à la liste d'attente du site sont avisés 48 h avant l'annonce pub
 - Garantie d'heures : si un déménagement dépasse de plus d'une heure les heures prévues dans la soumission, les heures en trop ne sont pas facturées (sauf si des meubles s'ajoutent à ceux de la soumission).
 - Le 1er juillet est la journée la plus demandée : réserver dès que la date est connue.
 - Livraison : prix établi pour chaque mandat, par soumission gratuite et sans engagement.
+- Entretien ménager : prix établi pour chaque ménage, par soumission gratuite et sans engagement.
 - Réponse avec un prix sous 24 h.
 
 ## Parrainage
@@ -59,5 +61,6 @@ Urgence hors des heures : WhatsApp.
 - [Accueil](https://gkgroupeinc.com/) : services, prix, garantie d'heures, forfaits, démarche, FAQ, parrainage, carrières
 - [Livraison à Saguenay](https://gkgroupeinc.com/livraison-saguenay) : ce qu'on livre, prix par livraison, délais, suivi GKX, FAQ livraison
 - [Déménagement à Saguenay](https://gkgroupeinc.com/demenagement-saguenay) : ce qui est inclus, étapes, FAQ déménagement
+- [Entretien ménager à Saguenay (GK Cleaning Services)](https://gkgroupeinc.com/menage-saguenay) : ménage résidentiel, commercial, après construction et après déménagement, prix par soumission, FAQ
 - [Détaillage auto à Saguenay (prochain lancement)](https://gkgroupeinc.com/detaillage-saguenay) : forfaits Base, Standard et Premium, liste d'attente
 - [Politique de confidentialité](https://gkgroupeinc.com/confidentialite.html) : Loi 25

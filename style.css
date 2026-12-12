@@ -372,7 +372,8 @@
     color:var(--blue);
   }
   .ticket.soon .badge{color:var(--gold);}
-  .ticket-wide{grid-column:1 / -1;min-height:0;}  /* 7e carte : toute la largeur, pas de case vide dans la grille de 3 */
+  .ticket-wide{grid-column:span 2;}  /* 8e carte : 2 colonnes, pas de case vide dans la grille de 3 */
+  @media(max-width:900px){.ticket-wide{grid-column:auto;}}
   /* « Bientôt » cliquable : ouvre la liste d'attente */
   .badge-notify{
     align-self:flex-start;background:none;border:none;cursor:pointer;

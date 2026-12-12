@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=202612080600">
+<link rel="stylesheet" href="style.css?v=202612120100">
 <!-- Animations Motion (animations.js) : cache les éléments avant leur entrée ; sécurité : tout réapparaît après 3 s si le script n'a pas chargé -->
 <style>.mo .hero-bar,.mo .hero-top .lede,.mo .hero-cta>*,.mo .hero-info,.mo .hero-panel,.mo .hero-visual .trk,.mo .pack-grid>*,.mo .work-grid>*,.mo .ref-row>*,.mo .career-grid>*,.mo .stat-card li{opacity:0}</style>
 <script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('mo');setTimeout(function(){if(!window.Motion)document.documentElement.classList.remove('mo')},3000)}</script>
@@ -72,7 +72,8 @@
     "itemListElement": [
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Livraison locale et express", "description": "Colis, palettes et envois express livrés dans la région du Saguenay, pour particuliers et commerces." } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Déménagement résidentiel et commercial", "url": "https://gkgroupeinc.com/demenagement-saguenay", "description": "Appartements, maisons et bureaux à Saguenay ; longue distance au cas par cas. 2 déménageurs et le camion, couvertures et film plastique compris, minimum 2 heures." },
-        "priceSpecification": { "@type": "UnitPriceSpecification", "price": "140", "priceCurrency": "CAD", "unitCode": "HUR", "unitText": "heure", "valueAddedTaxIncluded": false, "eligibleQuantity": { "@type": "QuantitativeValue", "minValue": 2, "unitCode": "HUR" } } }
+        "priceSpecification": { "@type": "UnitPriceSpecification", "price": "140", "priceCurrency": "CAD", "unitCode": "HUR", "unitText": "heure", "valueAddedTaxIncluded": false, "eligibleQuantity": { "@type": "QuantitativeValue", "minValue": 2, "unitCode": "HUR" } } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Entretien ménager (GK Cleaning Services)", "url": "https://gkgroupeinc.com/menage-saguenay", "description": "Ménage résidentiel, commercial, après construction et après déménagement à Saguenay. Prix par soumission." } }
     ]
   },
   "openingHoursSpecification": [
@@ -114,7 +115,7 @@
     {
       "@type": "Question",
       "name": "Quels services offrez-vous ?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Livraison locale et express, déménagement résidentiel et commercial. Service mécanique auto, détaillage intérieur et extérieur, jardinage, déneigement et expédition maritime en conteneur arrivent bientôt." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Livraison locale et express, déménagement résidentiel et commercial, entretien ménager (résidentiel, commercial, après construction et après déménagement). Service mécanique auto, détaillage intérieur et extérieur, jardinage, déneigement et expédition maritime en conteneur arrivent bientôt." }
     },
     {
       "@type": "Question",
@@ -268,15 +269,15 @@
 
   <div class="ticker">
     <div class="ticker-track">
-      <span>Livraison locale</span><span>Déménagement résidentiel &amp; commercial</span><span>Service auto, prochain lancement</span><span>Détaillage intérieur et extérieur, prochain lancement</span><span>Jardinage, bientôt</span><span>Déneigement, hiver 2027-2028</span><span>Expédition maritime, bientôt</span>
+      <span>Livraison locale</span><span>Déménagement résidentiel &amp; commercial</span><span>Entretien ménager</span><span>Service auto, prochain lancement</span><span>Détaillage intérieur et extérieur, prochain lancement</span><span>Jardinage, bientôt</span><span>Déneigement, hiver 2027-2028</span><span>Expédition maritime, bientôt</span>
     </div>
   </div>
 </section>
 
 <section id="services" class="services">
   <div class="section-head" data-reveal>
-    <h2>Deux services aujourd'hui, cinq de plus bientôt</h2>
-    <p>Livraison et déménagement dès maintenant. Service auto et détaillage arrivent en premier ; jardinage, déneigement (hiver 2027-2028) et expédition maritime suivent. Inscrivez-vous : vous serez avisé 48&nbsp;h avant tout le monde.</p>
+    <h2>Trois services aujourd'hui, cinq de plus bientôt</h2>
+    <p>Livraison, déménagement et entretien ménager dès maintenant. Service auto et détaillage arrivent en premier ; jardinage, déneigement (hiver 2027-2028) et expédition maritime suivent. Inscrivez-vous : vous serez avisé 48&nbsp;h avant tout le monde.</p>
   </div>
   <div class="service-grid" data-reveal>
     <div class="ticket">
@@ -290,6 +291,12 @@
       <h3>Déménagement</h3>
       <p>Résidentiel ou commercial, avec une équipe soignée et du matériel de protection adapté.</p>
       <button type="button" class="badge badge-notify" onclick="openInventaire()">Disponible · Faire mon inventaire (2 min)</button>
+    </div>
+    <div class="ticket">
+      <div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></div>
+      <h3>Entretien ménager</h3>
+      <p>GK Cleaning Services : résidentiel, commercial, après construction et après déménagement. <a href="menage-saguenay" class="inline-link">Tout sur le ménage</a></p>
+      <span class="badge">Disponible</span>
     </div>
     <div class="ticket soon">
       <div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
@@ -526,7 +533,7 @@
   <div class="faq-list" data-reveal>
     <details class="faq-item">
       <summary>Quels services offrez-vous ?<span class="faq-plus">+</span></summary>
-      <p>Livraison locale et express, déménagement résidentiel et commercial. Service mécanique auto, détaillage intérieur et extérieur, jardinage, déneigement et expédition maritime en conteneur arrivent bientôt.</p>
+      <p>Livraison locale et express, déménagement résidentiel et commercial, entretien ménager (résidentiel, commercial, après construction et après déménagement). Service mécanique auto, détaillage intérieur et extérieur, jardinage, déneigement et expédition maritime en conteneur arrivent bientôt.</p>
     </details>
     <details class="faq-item">
       <summary>Combien coûte une soumission ?<span class="faq-plus">+</span></summary>
@@ -623,7 +630,7 @@
 <footer>
   <div>
     <img src="logo.png" alt="GK Groupe inc" class="logo">
-    <p>Livraison et déménagement. Service auto, détaillage, jardinage, déneigement et expédition maritime à venir.</p>
+    <p>Livraison, déménagement et entretien ménager. Service auto, détaillage, jardinage, déneigement et expédition maritime à venir.</p>
   </div>
   <div class="foot-cols">
     <div>
@@ -631,6 +638,7 @@
       <a href="livraison-saguenay">Livraison</a>
       <a href="demenagement-saguenay">Déménagement</a>
       <a href="demenagement-saguenay#prix">Prix du déménagement</a>
+      <a href="menage-saguenay">Entretien ménager</a>
       <a href="#services">Service auto (à venir)</a>
       <a href="detaillage-saguenay">Détaillage auto (à venir)</a>
     </div>
@@ -699,6 +707,7 @@
           <option value="">— Choisir un service —</option>
           <option>Livraison</option>
           <option>Déménagement</option>
+          <option>Entretien ménager</option>
           <option>Service mécanique (bientôt)</option>
           <option>Détaillage auto (bientôt)</option>
           <option>Jardinage (bientôt)</option>
@@ -1077,7 +1086,7 @@ function inventaireTotal(){
 }
 /* Liens entrants : /?service=demenagement#soumission ouvre la soumission, #inventaire ouvre l'inventaire */
 window.addEventListener('load', function(){
-  var services = { demenagement: 'Déménagement', livraison: 'Livraison' };
+  var services = { demenagement: 'Déménagement', livraison: 'Livraison', menage: 'Entretien ménager' };
   var s = services[new URLSearchParams(location.search).get('service')];
   if(location.hash === '#soumission' || location.hash === '#inventaire'){
     if(s){ sService.value = s; sService.dispatchEvent(new Event('change')); }
@@ -1333,7 +1342,7 @@ function showMainMenu(){
 var _qa = {
   services:{
     user: 'Vos services ?',
-    bot: 'On offre :<br><b>Livraison</b> locale &amp; express<br><b>Déménagement</b> résidentiel &amp; commercial<br>Bientôt : <b>service mécanique</b>, <b>détaillage</b>, jardinage, déneigement et <b>expédition maritime</b> en conteneur',
+    bot: 'On offre :<br><b>Livraison</b> locale &amp; express<br><b>Déménagement</b> résidentiel &amp; commercial<br><b>Entretien ménager</b> résidentiel, commercial, après construction et après déménagement<br>Bientôt : <b>service mécanique</b>, <b>détaillage</b>, jardinage, déneigement et <b>expédition maritime</b> en conteneur',
     wa: false
   },
   forfaits:{
