@@ -325,7 +325,7 @@
     <div class="ticket soon ticket-wide">
       <div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l1.5 5h15L21 15H3z"/><path d="M6 15V9h12v6"/><path d="M9 9V5h6v4"/><path d="M2 21c1.5 0 2.5-1 4-1s2.5 1 4 1 2.5-1 4-1 2.5 1 4 1 2.5-1 4-1"/></svg></div>
       <h3>Expédition maritime</h3>
-      <p>Effets personnels, véhicules et marchandises envoyés en conteneur, du Canada vers l'étranger, avec suivi en ligne.</p>
+      <p>Effets personnels, véhicules et marchandises envoyés en conteneur, du Canada vers l'étranger, avec suivi en ligne. <a href="expedition-maritime-saguenay" class="inline-link">En savoir plus</a></p>
       <button type="button" class="badge badge-notify" onclick="openAttente('Expédition maritime')">Bientôt · M'aviser du lancement</button>
     </div>
   </div>
@@ -641,6 +641,7 @@
       <a href="menage-saguenay">Entretien ménager</a>
       <a href="mecanique-saguenay">Service auto (à venir)</a>
       <a href="detaillage-saguenay">Détaillage auto (à venir)</a>
+      <a href="expedition-maritime-saguenay">Expédition maritime (à venir)</a>
     </div>
     <div>
       <h2>Compagnie</h2>
@@ -1092,8 +1093,8 @@ window.addEventListener('load', function(){
     if(s){ sService.value = s; sService.dispatchEvent(new Event('change')); }
     if(location.hash === '#inventaire') openInventaire(); else openModal('soumission');
   }
-  /* /?service=detaillage#attente ou /?service=mecanique#attente ouvre la liste d'attente du service */
-  var attente = { detaillage: 'Détaillage auto', mecanique: 'Service auto' }[new URLSearchParams(location.search).get('service')];
+  /* /?service=<detaillage|mecanique|maritime>#attente ouvre la liste d'attente du service */
+  var attente = { detaillage: 'Détaillage auto', mecanique: 'Service auto', maritime: 'Expédition maritime' }[new URLSearchParams(location.search).get('service')];
   if(location.hash === '#attente' && attente) openAttente(attente);
   /* Lien de parrainage : /?parrain=Nom#soumission remplit « Recommandé par » */
   if(window.GK_PARRAIN) document.getElementById('s-parrain').value = window.GK_PARRAIN;
