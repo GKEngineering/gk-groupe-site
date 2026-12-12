@@ -780,4 +780,6 @@
     .filter-btn,.job-btn,.call-btn,.ec-tab,.ec-chip,.ec-textbtn,.cta-phone,.adm-btn{min-height:44px;}
     a:has(> .logo){display:inline-flex;align-items:center;min-height:44px;}
     .ec-back,.cta-phone{display:inline-flex;align-items:center;justify-content:center;min-height:44px;}
+    .breadcrumb a,.legal-top a.back,.legal-foot a,.legal-foot button{display:inline-flex;align-items:center;min-height:44px;}
+    .breadcrumb{align-items:center;margin-top:-13px;margin-bottom:5px;}
   }
