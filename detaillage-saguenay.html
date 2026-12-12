@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=202612122000">
+<link rel="stylesheet" href="style.css?v=202612122100">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gkgroupeinc.com/detaillage-saguenay">
@@ -92,7 +92,39 @@
     <a href="/">Tous nos services</a>
   </nav>
   <a href="/?service=detaillage#attente" class="call-btn">M'aviser du lancement</a>
+  <button class="burger" onclick="toggleMobileNav()" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNavOverlay">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
 </header>
+<div class="mobile-nav-overlay" id="mobileNavOverlay">
+  <div class="mobile-nav-panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="mobile-nav-top">
+      <a href="/" aria-label="GK Groupe inc, accueil"><img src="logo.png" alt="GK Groupe inc"></a>
+      <button class="mobile-nav-close" onclick="toggleMobileNav()" aria-label="Fermer le menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav-links" aria-label="Sur cette page">
+      <a href="#soins">Les soins</a>
+      <a href="#forfaits">Forfaits</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <p class="mobile-nav-sub">Nos services</p>
+    <nav class="mobile-nav-links mobile-nav-svc" aria-label="Nos services">
+      <a href="livraison-saguenay">Livraison</a>
+      <a href="demenagement-saguenay">Déménagement</a>
+      <a href="menage-saguenay">Entretien ménager</a>
+      <a href="mecanique-saguenay">Service auto</a>
+      <a href="detaillage-saguenay" aria-current="page">Détaillage auto</a>
+      <a href="jardinage-saguenay">Jardinage</a>
+      <a href="deneigement-saguenay">Déneigement</a>
+      <a href="expedition-maritime-saguenay">Expédition maritime</a>
+      <a href="/">Accueil</a>
+    </nav>
+    <a href="/?service=detaillage#attente" class="call-btn">M'aviser du lancement</a>
+    <a href="espace-client" class="btn-ghost">Espace client</a>
+  </div>
+</div>
 
 <div class="mobile-cta-bar">
   <a href="tel:+15814470086" class="mcb-btn mcb-call"> Appeler</a>
@@ -302,6 +334,21 @@
     sessionStorage.setItem('gk-prov', p + ' (entrée : ' + (location.pathname.replace(/\.html$/, '') || '/') + ')');
   } catch(err){}
 })();
+</script>
+<script>
+/* Menu mobile : fermé par le X, un clic hors du panneau, Échap ou un lien de la page */
+function toggleMobileNav(){
+  var o = document.getElementById('mobileNavOverlay'), open = o.classList.toggle('open');
+  document.body.style.overflow = open ? 'hidden' : '';
+  document.querySelector('.burger').setAttribute('aria-expanded', open);
+  if(open) o.querySelector('.mobile-nav-close').focus(); else document.querySelector('.burger').focus();
+}
+document.getElementById('mobileNavOverlay').addEventListener('click', function(e){
+  if(e.target === this || e.target.closest('a[href^="#"]')) toggleMobileNav();
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape' && document.getElementById('mobileNavOverlay').classList.contains('open')) toggleMobileNav();
+});
 </script>
 <script src="consent.js?v=202612070200"></script>
 <script>

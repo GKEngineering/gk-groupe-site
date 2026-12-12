@@ -108,6 +108,10 @@
   .mobile-nav-links a{font-size:17px;font-weight:600;padding:14px 2px;border-bottom:1px solid var(--line);color:var(--ink);}
   .mobile-nav-panel .call-btn{margin-top:24px;justify-content:center;}
   .mobile-nav-panel .btn-ghost{margin-top:12px;text-align:center;display:block;}
+  .mobile-nav-sub{margin:26px 0 0;font-size:13px;font-weight:600;color:var(--mono-grey);}
+  .mobile-nav-svc{margin-top:6px;}
+  .mobile-nav-svc a{font-size:15px;padding:12px 2px;}
+  .mobile-nav-links a[aria-current=page]{color:var(--blue);}
 
   /* ---------- hero ---------- */
   .hero{
