@@ -11,7 +11,7 @@ function mesurer(evenement, params){
   var ENTREPRISE = { tps: '', tvq: '' };
 
   var LABELS = {
-    service: { livraison:'Livraison', demenagement:'Déménagement', service_auto:'Service auto', detaillage:'Détaillage auto', autre:'Autre' },
+    service: { livraison:'Livraison', demenagement:'Déménagement', menage:'Entretien ménager', service_auto:'Service auto', detaillage:'Détaillage auto', autre:'Autre' },
     plage:   { matin:'Matin', apres_midi:'Après-midi', soir:'Soir' },
     resa:    { en_attente:'En attente', confirmee:'Confirmée', refusee:'Refusée', terminee:'Terminée', annulee:'Annulée' },
     livr:    { recue:'Reçue', en_preparation:'En préparation', en_route:'En route', livree:'Livrée', probleme:'Problème' }

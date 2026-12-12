@@ -9,7 +9,7 @@ create table if not exists public.soumissions (
   id            uuid primary key default gen_random_uuid(),
   numero        bigint generated always as identity,
   client_id     uuid not null default auth.uid() references public.profiles(id) on delete cascade,
-  service       text not null check (service in ('livraison','demenagement','service_auto','detaillage','autre')),
+  service       text not null check (service in ('livraison','demenagement','menage','service_auto','detaillage','autre')),
   description   text not null,
   adresse       text,
   date_souhaitee date,
@@ -30,6 +30,11 @@ create table if not exists public.soumissions (
 );
 
 alter table public.soumissions enable row level security;
+
+-- Entretien ménager (GK Cleaning Services), ajouté le 2026-12-12.
+alter table public.soumissions drop constraint if exists soumissions_service_check;
+alter table public.soumissions add constraint soumissions_service_check
+  check (service in ('livraison','demenagement','menage','service_auto','detaillage','autre'));
 
 drop policy if exists "soum: lecture" on public.soumissions;
 create policy "soum: lecture" on public.soumissions for select

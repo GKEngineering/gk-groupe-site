@@ -40,7 +40,7 @@ $$;
 create table if not exists public.reservations (
   id          uuid primary key default gen_random_uuid(),
   client_id   uuid not null default auth.uid() references public.profiles(id) on delete cascade,
-  service     text not null check (service in ('livraison','demenagement','service_auto','detaillage')),
+  service     text not null check (service in ('livraison','demenagement','menage','service_auto','detaillage')),
   date_souhaitee date not null,
   plage_horaire  text not null check (plage_horaire in ('matin','apres_midi','soir')),
   adresse     text not null,
@@ -61,6 +61,11 @@ alter table public.reservations add column if not exists repondu_at    timestamp
 alter table public.reservations drop constraint if exists reservations_statut_check;
 alter table public.reservations add constraint reservations_statut_check
   check (statut in ('en_attente','confirmee','refusee','terminee','annulee'));
+
+-- Entretien ménager (GK Cleaning Services), ajouté le 2026-12-12.
+alter table public.reservations drop constraint if exists reservations_service_check;
+alter table public.reservations add constraint reservations_service_check
+  check (service in ('livraison','demenagement','menage','service_auto','detaillage'));
 
 -- Square : paiement (lien Square Checkout) et rendez-vous dans l'agenda Square Appointments.
 -- Ces colonnes sont remplies uniquement par les fonctions supabase/functions/square*.

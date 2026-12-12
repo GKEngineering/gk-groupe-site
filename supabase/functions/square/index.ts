@@ -25,7 +25,7 @@ const LOCATION_ID = Deno.env.get('SQUARE_LOCATION_ID') ?? '';
 const SITE = 'https://gkgroupeinc.com/espace-client';
 
 const SERVICE_LABELS: Record<string, string> = {
-  livraison: 'Livraison', demenagement: 'Déménagement',
+  livraison: 'Livraison', demenagement: 'Déménagement', menage: 'Entretien ménager',
   service_auto: 'Service auto', detaillage: 'Détaillage auto',
 };
 
