@@ -875,6 +875,7 @@
 </script>
 <script src="consent.js?v=202612070200"></script>
 <script src="vehicules.js?v=202612062400"></script>
+<script src="supabase-config.js?v=202611211200"></script>
 <script src="motion.min.js?v=202612072330"></script>
 <script src="animations.js?v=202612072345"></script>
 <script>
@@ -1183,6 +1184,13 @@ document.getElementById('form-attente').addEventListener('submit', function(e){
   var data = new FormData(form);
   data.set('subject', "Liste d'attente — " + data.get('service'));
   document.getElementById('a-error').style.display = 'none';
+  // Copie dans Supabase pour l'onglet admin « Liste d'attente » ; le courriel Web3Forms reste l'envoi principal.
+  var cle = { 'Service auto':'service_auto', 'Détaillage auto':'detaillage', 'Jardinage':'jardinage', 'Déneigement':'deneigement', 'Expédition maritime':'maritime' }[data.get('service')];
+  if(window.GK_SUPABASE && cle && !data.get('botcheck')) fetch(GK_SUPABASE.url + '/rest/v1/rpc/inscrire_attente', {
+    method: 'POST',
+    headers: { 'apikey': GK_SUPABASE.anonKey, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_service: cle, p_courriel: data.get('courriel') })
+  }).catch(function(){});
   btn.disabled = true; btn.textContent = 'Envoi en cours…';
   fetch(form.action, {
     method: 'POST', body: data, headers: { 'Accept': 'application/json' }

@@ -1228,7 +1228,74 @@ function mesurer(evenement, params){
       });
     loadAdminSoums();
     loadAdminFactures();
+    loadAttente();
   }
+
+  /* ── Liste d'attente des nouveaux services (formulaire de l'accueil) ── */
+  var ATT_SERVICES = { service_auto:'Service auto', detaillage:'Détaillage auto', jardinage:'Jardinage', deneigement:'Déneigement', maritime:'Expédition maritime' };
+  var att = { rows:[], filter:'tous' };
+
+  function loadAttente(){
+    sb.from('liste_attente').select('*').order('created_at', { ascending:false }).then(function(res){
+      if(res.error){ $('#at-list').innerHTML = empty("Impossible de charger la liste d'attente : " + res.error.message); return; }
+      att.rows = res.data;
+      renderAttente();
+    });
+  }
+  function attVisibles(){
+    var avises = $('#at-show-avises').checked;
+    return att.rows.filter(function(r){ return (att.filter === 'tous' || r.service === att.filter) && (avises || !r.avise_at); });
+  }
+  function renderAttente(){
+    var actifs = att.rows.filter(function(r){ return !r.avise_at; });
+    var n = $('#adm-att-count'); n.textContent = actifs.length; n.hidden = !actifs.length;
+    var chips = [['tous', 'Tous']].concat(Object.keys(ATT_SERVICES).map(function(k){ return [k, ATT_SERVICES[k]]; }));
+    $('#at-chips').innerHTML = chips.map(function(c){
+      var nb = actifs.filter(function(r){ return c[0] === 'tous' || r.service === c[0]; }).length;
+      return '<button class="ec-chip' + (att.filter === c[0] ? ' active' : '') + '" data-at-filter="' + esc(c[0]) + '">' + esc(c[1]) + ' · ' + nb + '</button>';
+    }).join('');
+    $('#at-title').textContent = att.filter === 'tous' ? 'Tous les services' : ATT_SERVICES[att.filter];
+    var rows = attVisibles();
+    $('#at-list').innerHTML = rows.length ? rows.map(function(r){
+      return '<div class="ec-item" data-att="' + esc(r.id) + '">' +
+        '<div class="ec-item-main"><strong>' + esc(r.courriel) + '</strong>' +
+          '<span class="ec-muted">' + esc(ATT_SERVICES[r.service] || r.service) + ' · inscrit le ' + esc(fmtDate(r.created_at)) +
+          (r.avise_at ? ' · avisé le ' + esc(fmtDate(r.avise_at)) : '') + '</span></div>' +
+        '<div class="ec-item-side">' +
+          (r.avise_at ? '<span class="ec-badge ec-ok">Avisé</span>' : '<button class="adm-btn adm-ok" data-at="avise">Marquer avisé</button>') +
+          '<button class="ec-textbtn ec-danger" data-at="suppr">Retirer</button>' +
+        '</div></div>';
+    }).join('') : empty("Personne dans cette liste pour l'instant.");
+  }
+  $('#at-chips').addEventListener('click', function(e){
+    var c = e.target.closest('[data-at-filter]');
+    if(!c) return;
+    att.filter = c.dataset.atFilter;
+    renderAttente();
+  });
+  $('#at-show-avises').addEventListener('change', renderAttente);
+  $('#at-copy').addEventListener('click', function(){
+    var emails = attVisibles().filter(function(r){ return !r.avise_at; }).map(function(r){ return r.courriel; });
+    if(!emails.length){ alert('Aucun courriel à copier.'); return; }
+    navigator.clipboard.writeText(emails.join(', ')).then(function(){
+      showToast(emails.length + ' courriel' + (emails.length > 1 ? 's copiés' : ' copié') + ' (à mettre en Cci).', '');
+    }, function(){ prompt('Copiez les courriels :', emails.join(', ')); });
+  });
+  $('#at-list').addEventListener('click', function(e){
+    var b = e.target.closest('[data-at]');
+    if(!b) return;
+    var id = b.closest('[data-att]').dataset.att;
+    var r = att.rows.filter(function(x){ return x.id === id; })[0];
+    if(b.dataset.at === 'suppr' && !confirm('Retirer ' + r.courriel + " de la liste d'attente " + ATT_SERVICES[r.service] + ' ?')) return;
+    b.disabled = true;
+    var q = b.dataset.at === 'suppr'
+      ? sb.from('liste_attente').delete().eq('id', id)
+      : sb.from('liste_attente').update({ avise_at: new Date().toISOString() }).eq('id', id);
+    q.then(function(res){
+      if(res.error){ b.disabled = false; alert(res.error.message); return; }
+      loadAttente();
+    });
+  });
 
   function renderAdmin(){
     var today = dateLocale();
@@ -1384,7 +1451,7 @@ function mesurer(evenement, params){
     t.addEventListener('click', function(){
       $$('[data-adm-tab]').forEach(function(x){ x.classList.toggle('active', x === t); });
       $$('[data-adm-panel]').forEach(function(p){ p.hidden = p.dataset.admPanel !== t.dataset.admTab; });
-      $('#adm-h1').textContent = { site:'Réservations', soumissions:'Soumissions', factures:'Factures', square:'Agenda Square' }[t.dataset.admTab];
+      $('#adm-h1').textContent = { site:'Réservations', soumissions:'Soumissions', factures:'Factures', square:'Agenda Square', attente:"Liste d'attente" }[t.dataset.admTab];
       if(t.dataset.admTab === 'factures') renderAdminFactures();
       if(t.dataset.admTab === 'square' && !agendaLoaded){ agendaLoaded = true; loadAgenda(); }
     });

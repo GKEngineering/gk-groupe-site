@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=202612121400">
-<link rel="stylesheet" href="espace-client.css?v=202612080150">
+<link rel="stylesheet" href="espace-client.css?v=202612121900">
 </head>
 <body class="ec-body">
 
@@ -260,6 +260,7 @@
       <button class="ec-tab active" data-adm-tab="site" role="tab">Réservations du site</button>
       <button class="ec-tab" data-adm-tab="soumissions" role="tab">Soumissions <span class="adm-tab-count" id="adm-soum-count" hidden></span></button>
       <button class="ec-tab" data-adm-tab="factures" role="tab">Factures <span class="adm-tab-count" id="adm-fact-count" hidden></span></button>
+      <button class="ec-tab" data-adm-tab="attente" role="tab">Liste d'attente <span class="adm-tab-count" id="adm-att-count" hidden></span></button>
       <button class="ec-tab" data-adm-tab="square" role="tab">Agenda Square</button>
     </div>
 
@@ -291,6 +292,19 @@
         </div>
       </div>
       <div id="as-list" class="ec-list"></div>
+    </div>
+
+    <div class="ec-card" data-adm-panel="attente" hidden>
+      <div class="ec-card-head">
+        <h2 class="ec-h" id="at-title">Tous les services</h2>
+        <div class="ec-chips" id="at-chips"></div>
+      </div>
+      <div class="at-tools">
+        <button class="adm-btn" id="at-copy">Copier les courriels</button>
+        <label class="as-check"><input type="checkbox" id="at-show-avises"> Afficher les déjà avisés</label>
+      </div>
+      <p class="ec-muted ec-small">Retirez une personne dès qu'elle le demande (Loi 25). Supprimez la liste d'un service après son lancement.</p>
+      <div id="at-list" class="ec-list"></div>
     </div>
 
     <div class="ec-card" data-adm-panel="square" hidden>
@@ -398,6 +412,6 @@
 <script src="consent.js?v=202612070200"></script>
 <script src="supabase-config.js?v=202611211200"></script>
 <script src="vehicules.js?v=202612062400"></script>
-<script src="espace-client.js?v=202612120200"></script>
+<script src="espace-client.js?v=202612121900"></script>
 </body>
 </html>
