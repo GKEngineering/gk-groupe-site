@@ -269,7 +269,7 @@
 
   <div class="ticker">
     <div class="ticker-track">
-      <span>Livraison locale</span><span>Déménagement résidentiel &amp; commercial</span><span>Entretien ménager</span><span>Service auto, prochain lancement</span><span>Détaillage intérieur et extérieur, prochain lancement</span><span>Jardinage, bientôt</span><span>Déneigement, hiver 2027-2028</span><span>Expédition maritime, bientôt</span>
+      <span>Livraison locale</span><span>Déménagement résidentiel &amp; commercial</span><span>Entretien ménager</span><span>Service auto, printemps 2027</span><span>Détaillage intérieur et extérieur, prochain lancement</span><span>Jardinage, bientôt</span><span>Déneigement, hiver 2027-2028</span><span>Expédition maritime, bientôt</span>
     </div>
   </div>
 </section>
@@ -301,8 +301,8 @@
     <div class="ticket soon">
       <div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
       <h3>Service auto</h3>
-      <p>Entretien, réparations et inspections de votre véhicule.</p>
-      <button type="button" class="badge badge-notify" onclick="openAttente('Service auto')">Prochain lancement · M'aviser</button>
+      <p>Entretien, réparations et inspections de votre véhicule. <a href="mecanique-saguenay" class="inline-link">Les travaux</a></p>
+      <button type="button" class="badge badge-notify" onclick="openAttente('Service auto')">Printemps 2027 · M'aviser</button>
     </div>
     <div class="ticket soon">
       <div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></div>
@@ -352,7 +352,7 @@
       <source src="videos/services-gk-groupe.mp4" type="video/mp4">
     </video>
     <ul>
-      <li><b>2 services actifs</b>, 5 autres à venir</li>
+      <li><b>3 services actifs</b>, 5 autres à venir</li>
       <li><b>Soumission gratuite</b> en 24 h</li>
       <li><b>Disponibles 7 jours sur 7</b> pour vos urgences</li>
       <li><b>Réservation en ligne</b>, soumissions et factures dans votre espace client</li>
@@ -418,9 +418,9 @@
         <img src="illustrations/service-auto.jpg" alt="Mécanicien qui serre une roue à la clé dynamométrique, service auto à venir" loading="lazy" width="1200" height="679" style="width:100%;height:100%;object-fit:cover">
       </div>
       <div class="work-info">
-        <span class="cat">Service mécanique · bientôt</span>
+        <span class="cat">Service mécanique · printemps 2027</span>
         <h3>Entretien &amp; réparations auto</h3>
-        <p>Vidange, freins, inspection pré-achat, diagnostics, avec le prix annoncé avant de commencer.</p>
+        <p>Vidange, freins, inspection pré-achat, diagnostics, avec le prix annoncé avant de commencer. <a href="mecanique-saguenay" class="inline-link">Tout sur le service auto</a></p>
         <ul class="work-tags"><li>Inspection</li><li>Réparation</li><li>Diagnostic</li><li>Entretien</li></ul>
       </div>
     </div>
@@ -639,7 +639,7 @@
       <a href="demenagement-saguenay">Déménagement</a>
       <a href="demenagement-saguenay#prix">Prix du déménagement</a>
       <a href="menage-saguenay">Entretien ménager</a>
-      <a href="#services">Service auto (à venir)</a>
+      <a href="mecanique-saguenay">Service auto (à venir)</a>
       <a href="detaillage-saguenay">Détaillage auto (à venir)</a>
     </div>
     <div>
@@ -1092,8 +1092,9 @@ window.addEventListener('load', function(){
     if(s){ sService.value = s; sService.dispatchEvent(new Event('change')); }
     if(location.hash === '#inventaire') openInventaire(); else openModal('soumission');
   }
-  /* /?service=detaillage#attente ouvre la liste d'attente du détaillage */
-  if(location.hash === '#attente' && new URLSearchParams(location.search).get('service') === 'detaillage') openAttente('Détaillage auto');
+  /* /?service=detaillage#attente ou /?service=mecanique#attente ouvre la liste d'attente du service */
+  var attente = { detaillage: 'Détaillage auto', mecanique: 'Service auto' }[new URLSearchParams(location.search).get('service')];
+  if(location.hash === '#attente' && attente) openAttente(attente);
   /* Lien de parrainage : /?parrain=Nom#soumission remplit « Recommandé par » */
   if(window.GK_PARRAIN) document.getElementById('s-parrain').value = window.GK_PARRAIN;
 });
