@@ -313,7 +313,7 @@
     <div class="ticket soon">
       <div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-6 7-11 15-11 0 8-3 15-11 15-1.5 0-3-.3-4.2-1"/><path d="M4 20L12 12"/></svg></div>
       <h3>Jardinage</h3>
-      <p>Entretien de terrain, tonte et aménagement paysager.</p>
+      <p>Entretien de terrain, tonte et aménagement paysager. <a href="jardinage-saguenay" class="inline-link">Les travaux</a></p>
       <button type="button" class="badge badge-notify" onclick="openAttente('Jardinage')">Bientôt · M'aviser du lancement</button>
     </div>
     <div class="ticket soon">
@@ -641,6 +641,7 @@
       <a href="menage-saguenay">Entretien ménager</a>
       <a href="mecanique-saguenay">Service auto (à venir)</a>
       <a href="detaillage-saguenay">Détaillage auto (à venir)</a>
+      <a href="jardinage-saguenay">Jardinage (à venir)</a>
       <a href="expedition-maritime-saguenay">Expédition maritime (à venir)</a>
     </div>
     <div>
@@ -1093,8 +1094,8 @@ window.addEventListener('load', function(){
     if(s){ sService.value = s; sService.dispatchEvent(new Event('change')); }
     if(location.hash === '#inventaire') openInventaire(); else openModal('soumission');
   }
-  /* /?service=<detaillage|mecanique|maritime>#attente ouvre la liste d'attente du service */
-  var attente = { detaillage: 'Détaillage auto', mecanique: 'Service auto', maritime: 'Expédition maritime' }[new URLSearchParams(location.search).get('service')];
+  /* /?service=<detaillage|mecanique|maritime|jardinage>#attente ouvre la liste d'attente du service */
+  var attente = { detaillage: 'Détaillage auto', mecanique: 'Service auto', maritime: 'Expédition maritime', jardinage: 'Jardinage' }[new URLSearchParams(location.search).get('service')];
   if(location.hash === '#attente' && attente) openAttente(attente);
   /* Lien de parrainage : /?parrain=Nom#soumission remplit « Recommandé par » */
   if(window.GK_PARRAIN) document.getElementById('s-parrain').value = window.GK_PARRAIN;
