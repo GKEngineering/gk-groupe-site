@@ -243,6 +243,7 @@
         <figure class="hero-slide"><img data-src="illustrations/service-auto.jpg" alt="" width="1200" height="679"><figcaption>Service auto · printemps 2027</figcaption></figure>
         <figure class="hero-slide"><img data-src="illustrations/detaillage.jpg" alt="" width="1200" height="679"><figcaption>Détaillage auto · bientôt</figcaption></figure>
         <figure class="hero-slide"><img data-src="illustrations/jar-hero.jpg" alt="" width="1200" height="679"><figcaption>Jardinage · bientôt</figcaption></figure>
+        <figure class="hero-slide"><img data-src="illustrations/den-hero.jpg" alt="" width="1200" height="679"><figcaption>Déneigement · hiver 2027-2028</figcaption></figure>
         <figure class="hero-slide"><img data-src="illustrations/mar-hero.jpg" alt="" width="1200" height="679"><figcaption>Expédition maritime · bientôt</figcaption></figure>
       </div>
       <div class="trk" id="trk">
@@ -326,7 +327,7 @@
     <div class="ticket soon">
       <div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1l14.2-14.2"/></svg></div>
       <h3>Déneigement</h3>
-      <p>Déblaiement résidentiel et commercial de vos entrées et stationnements.</p>
+      <p>Déblaiement résidentiel et commercial de vos entrées et stationnements, en contrat de saison. <a href="deneigement-saguenay" class="inline-link">En savoir plus</a></p>
       <button type="button" class="badge badge-notify" onclick="openAttente('Déneigement')">Hiver 2027-2028 · M'aviser</button>
     </div>
     <div class="ticket soon ticket-wide">
@@ -649,6 +650,7 @@
       <a href="mecanique-saguenay">Service auto (à venir)</a>
       <a href="detaillage-saguenay">Détaillage auto (à venir)</a>
       <a href="jardinage-saguenay">Jardinage (à venir)</a>
+      <a href="deneigement-saguenay">Déneigement (à venir)</a>
       <a href="expedition-maritime-saguenay">Expédition maritime (à venir)</a>
     </div>
     <div>
@@ -1118,8 +1120,8 @@ window.addEventListener('load', function(){
     if(s){ sService.value = s; sService.dispatchEvent(new Event('change')); }
     if(location.hash === '#inventaire') openInventaire(); else openModal('soumission');
   }
-  /* /?service=<detaillage|mecanique|maritime|jardinage>#attente ouvre la liste d'attente du service */
-  var attente = { detaillage: 'Détaillage auto', mecanique: 'Service auto', maritime: 'Expédition maritime', jardinage: 'Jardinage' }[new URLSearchParams(location.search).get('service')];
+  /* /?service=<detaillage|mecanique|maritime|jardinage|deneigement>#attente ouvre la liste d'attente du service */
+  var attente = { detaillage: 'Détaillage auto', mecanique: 'Service auto', maritime: 'Expédition maritime', jardinage: 'Jardinage', deneigement: 'Déneigement' }[new URLSearchParams(location.search).get('service')];
   if(location.hash === '#attente' && attente) openAttente(attente);
   /* Lien de parrainage : /?parrain=Nom#soumission remplit « Recommandé par » */
   if(window.GK_PARRAIN) document.getElementById('s-parrain').value = window.GK_PARRAIN;
