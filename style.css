@@ -466,6 +466,7 @@
     color:var(--ink-text-2);margin-bottom:32px;
   }
   .logo-track-wrap{position:relative;overflow:hidden;}
+  .partners-label-2{margin-top:44px;}
   .logo-track{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;padding:0 6vw;}
   .partner-logo{
     display:inline-flex;align-items:center;justify-content:center;
