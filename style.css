@@ -414,8 +414,20 @@
   .land-h2{font-size:clamp(28px,3.6vw,42px);font-weight:500;margin-bottom:32px;max-width:480px;}
 
   /* ---------- parrainage ---------- */
-  .ref-row{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;}
-  .ref-note{flex:1;min-width:240px;max-width:520px;font-size:13.5px;line-height:1.55;color:var(--mono-grey);}
+  /* Parrainage : un cadre, texte à gauche, deux encadrés d'action à droite */
+  .ref-card{display:grid;grid-template-columns:1.1fr 1fr;gap:40px 56px;align-items:center;max-width:1200px;margin:0 auto;padding:48px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);}
+  .ref-intro h2{font-size:clamp(26px,3.2vw,38px);margin-bottom:16px;}
+  .ref-intro p{color:var(--mono-grey);line-height:1.6;}
+  .ref-note{margin-top:16px;font-size:13px;line-height:1.55;color:var(--mono-grey);}
+  .ref-row{display:grid;gap:16px;}
+  .ref-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;}
+  .ref-box h3{font-family:'Archivo',sans-serif;font-size:16px;font-weight:600;margin-bottom:6px;}
+  .ref-box p{font-size:13.5px;line-height:1.55;color:var(--mono-grey);margin-bottom:14px;}
+  .ref-share{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;}
+  .ref-share .fg{margin:0;flex:1;min-width:180px;}
+  .ref-share #ref-lien{flex-basis:100%;margin:0;font-size:13.5px;word-break:break-all;}
+  .ref-share #ref-lien:empty{display:none;}
+  @media(max-width:900px){.ref-card{grid-template-columns:1fr;padding:28px 20px;gap:28px;}}
 
   /* ---------- inventaire de déménagement (outil gratuit) ---------- */
   .inv-group{border:none;padding:0;margin:0 0 18px;}

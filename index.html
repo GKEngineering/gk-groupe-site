@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=202612201200">
+<link rel="stylesheet" href="style.css?v=202612201400">
 <!-- Animations Motion (animations.js) : cache les éléments avant leur entrée ; sécurité : tout réapparaît après 3 s si le script n'a pas chargé -->
 <style>.mo .hero-bar,.mo .hero-top .lede,.mo .hero-cta>*,.mo .hero-info,.mo .hero-panel,.mo .hero-visual .trk,.mo .pack-grid>*,.mo .work-grid>*,.mo .ref-row>*,.mo .career-grid>*,.mo .stat-card li{opacity:0}</style>
 <script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('mo');setTimeout(function(){if(!window.Motion)document.documentElement.classList.remove('mo')},3000)}</script>
@@ -536,18 +536,27 @@
 </section>
 
 <section id="parrainage">
-  <div class="section-head" data-reveal>
-    <h2>Recommandez-nous : 25&nbsp;$ pour vous, 25&nbsp;$ pour votre proche</h2>
-    <p>Votre proche indique votre nom dans sa demande de soumission et obtient 25&nbsp;$ de rabais sur son premier mandat. Une fois ce mandat payé, vous recevez 25&nbsp;$ de crédit sur votre prochain mandat.</p>
-  </div>
-  <div class="ref-row" data-reveal>
-    <button type="button" class="btn-primary" onclick="openModal('soumission')">Demander une soumission</button>
-    <form class="ref-share" id="ref-share" style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;">
-      <div class="fg" style="margin:0;min-width:220px;"><label for="ref-nom">Déjà client ? Votre nom</label><input id="ref-nom" maxlength="60" autocomplete="name" required placeholder="Jean Tremblay"></div>
-      <button type="submit" class="btn-primary btn-primary-outline">Partager mon lien</button>
-      <p id="ref-lien" role="status" style="flex-basis:100%;font-size:13.5px;word-break:break-all;"></p>
-    </form>
-    <p class="ref-note">Rabais et crédit avant taxes. Un crédit par nouveau client, offert seulement aux personnes qui n'ont jamais fait affaire avec GK Groupe. Crédit non monnayable.</p>
+  <div class="ref-card" data-reveal>
+    <div class="ref-intro">
+      <h2>Recommandez-nous : 25&nbsp;$ pour vous, 25&nbsp;$ pour votre proche</h2>
+      <p>Votre proche indique votre nom dans sa demande de soumission et obtient 25&nbsp;$ de rabais sur son premier mandat. Une fois ce mandat payé, vous recevez 25&nbsp;$ de crédit sur votre prochain mandat.</p>
+      <p class="ref-note">Rabais et crédit avant taxes. Un crédit par nouveau client, offert seulement aux personnes qui n'ont jamais fait affaire avec GK Groupe. Crédit non monnayable.</p>
+    </div>
+    <div class="ref-row">
+      <div class="ref-box">
+        <h3>On vous a recommandé ?</h3>
+        <p>Écrivez le nom de la personne dans votre demande : 25&nbsp;$ de rabais sur votre premier mandat.</p>
+        <button type="button" class="btn-primary" onclick="openModal('soumission')">Demander une soumission</button>
+      </div>
+      <div class="ref-box">
+        <h3>Déjà client ?</h3>
+        <form class="ref-share" id="ref-share">
+          <div class="fg"><label for="ref-nom">Votre nom</label><input id="ref-nom" maxlength="60" autocomplete="name" required placeholder="Jean Tremblay"></div>
+          <button type="submit" class="btn-primary btn-primary-outline">Partager mon lien</button>
+          <p id="ref-lien" role="status"></p>
+        </form>
+      </div>
+    </div>
   </div>
 </section>
 
