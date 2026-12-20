@@ -66,6 +66,7 @@ begin
   new.valide_jusqu := null;
   new.envoyee_at   := null;
   new.repondue_at  := null;
+  new.divisions    := null;
   new.created_at   := now();
   return new;
 end $$;

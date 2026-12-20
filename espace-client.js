@@ -16,6 +16,12 @@ function mesurer(evenement, params){
     resa:    { en_attente:'En attente', confirmee:'Confirmée', refusee:'Refusée', terminee:'Terminée', annulee:'Annulée' },
     livr:    { recue:'Reçue', en_preparation:'En préparation', en_route:'En route', livree:'Livrée', probleme:'Problème' }
   };
+  // Divisions d'une soumission : celles cochées dans GK SERVICE, sinon le service demandé.
+  function soumService(s){
+    return s.divisions && s.divisions.length
+      ? s.divisions.map(function(d){ return LABELS.service[d] || d; }).join(' · ')
+      : LABELS.service[s.service];
+  }
   var TONE = {
     demandee:'info', en_attente:'warn', confirmee:'ok', terminee:'muted', annulee:'bad',
     envoyee:'warn', acceptee:'ok', refusee:'bad', payee:'ok', en_retard:'bad',
@@ -484,7 +490,7 @@ function mesurer(evenement, params){
     var t = s.statut === 'demandee' ? null : soumTotaux(s.lignes || [], s.taxes);
     var exp = soumExpiree(s);
     return '<div class="ec-item" data-soum="' + esc(s.id) + '">' +
-      '<div class="ec-item-main"><strong>Soumission ' + esc(soumNumero(s)) + ' · ' + esc(LABELS.service[s.service]) + '</strong>' +
+      '<div class="ec-item-main"><strong>Soumission ' + esc(soumNumero(s)) + ' · ' + esc(soumService(s)) + '</strong>' +
         '<span class="ec-muted">Demandée le ' + esc(fmtDate(s.created_at)) +
           (s.valide_jusqu && s.statut === 'envoyee' ? ' · valide jusqu\'au ' + esc(fmtDate(s.valide_jusqu)) : '') + '</span>' +
         '<span class="ec-muted ec-small soum-desc">' + esc(s.description) + '</span>' +
@@ -524,7 +530,7 @@ function mesurer(evenement, params){
       if(rep !== 'annulee'){
         var t = soumTotaux(s.lignes || [], s.taxes);
         notifyOwnerSoum('Soumission ' + soumNumero(s) + ' ' + (rep === 'acceptee' ? 'ACCEPTÉE' : 'refusée') + ' par le client', {
-          Soumission: soumNumero(s), Service: LABELS.service[s.service], Total: fmtMoney(t.total)
+          Soumission: soumNumero(s), Service: soumService(s), Total: fmtMoney(t.total)
         });
       }
     });
@@ -606,7 +612,7 @@ function mesurer(evenement, params){
       y += 16 + Math.max(de.length, dest.length) * 14.5 + 14;
 
       // Objet de la demande
-      var objet = [LABELS.service[s.service], soumVehiculeTexte(s) && 'Véhicule : ' + soumVehiculeTexte(s),
+      var objet = [soumService(s), soumVehiculeTexte(s) && 'Véhicule : ' + soumVehiculeTexte(s),
                    s.date_souhaitee && 'Date souhaitée : ' + fmtDate(s.date_souhaitee)].filter(Boolean).join('  ·  ');
       var besoin = doc.splitTextToSize(pdfText(s.description), W - 2 * M - 24);
       var boxH = 30 + besoin.length * 13;
@@ -748,7 +754,7 @@ function mesurer(evenement, params){
         '</div><p class="ec-msg" role="status"></p>';
     }
     return '<div class="adm-item" data-soum-id="' + esc(s.id) + '">' +
-      '<div class="adm-head"><div><strong>' + esc(soumNumero(s)) + ' · ' + esc(LABELS.service[s.service]) + '</strong> ' + soumBadge(s, SOUM_ADMIN_BADGE) +
+      '<div class="adm-head"><div><strong>' + esc(soumNumero(s)) + ' · ' + esc(soumService(s)) + '</strong> ' + soumBadge(s, SOUM_ADMIN_BADGE) +
         (soumExpiree(s) ? ' <span class="ec-badge ec-bad">Expirée</span>' : '') + '</div>' +
         '<span class="adm-date">Demandée le ' + esc(fmtDateTime(s.created_at)) + '</span></div>' +
       '<div class="adm-grid">' +
@@ -797,7 +803,7 @@ function mesurer(evenement, params){
     var c = s.profiles || {};
     if(!c.email) return '';
     var body = 'Bonjour ' + (c.nom_complet || '') + ',\n\n' +
-      'Votre soumission ' + soumNumero(s) + ' (' + LABELS.service[s.service] + ') est prête : ' + fmtMoney(total) + '.\n\n' +
+      'Votre soumission ' + soumNumero(s) + ' (' + soumService(s) + ') est prête : ' + fmtMoney(total) + '.\n\n' +
       'Consultez-la, téléchargez-la en PDF et acceptez-la dans votre espace client : https://gkgroupeinc.com/espace-client\n\n' +
       'GK Groupe inc\n581-447-0086';
     return 'mailto:' + encodeURIComponent(c.email) + '?subject=' + encodeURIComponent('Votre soumission GK Groupe ' + soumNumero(s)) +

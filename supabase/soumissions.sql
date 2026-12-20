@@ -47,4 +47,11 @@ drop policy if exists "soum: admin" on public.soumissions;
 create policy "soum: admin" on public.soumissions for all
   using (public.is_admin()) with check (public.is_admin());
 
+-- Divisions cochées dans GK SERVICE (une soumission peut en concerner plusieurs), ajouté le 2026-12-20.
+-- Seul l'admin les remplit : le déclencheur soumissions_colonnes_admin (securite.sql) les vide pour un client.
+alter table public.soumissions add column if not exists divisions text[];
+alter table public.soumissions drop constraint if exists soumissions_divisions_check;
+alter table public.soumissions add constraint soumissions_divisions_check
+  check (divisions is null or divisions <@ array['livraison','demenagement','menage','service_auto','detaillage']::text[]);
+
 -- La réponse du client (repondre_soumission) est définie dans securite.sql : lancer securite.sql ensuite.
