@@ -16,7 +16,7 @@ function mesurer(evenement, params){
     resa:    { en_attente:'En attente', confirmee:'Confirmée', refusee:'Refusée', terminee:'Terminée', annulee:'Annulée' },
     livr:    { recue:'Reçue', en_preparation:'En préparation', en_route:'En route', livree:'Livrée', probleme:'Problème' }
   };
-  // Divisions d'une soumission ou d'une facture : celles cochées dans GK SERVICE, sinon le service demandé.
+  // Divisions d'une réservation, soumission ou facture : celles cochées dans GK SERVICE, sinon le service demandé.
   function soumService(s){
     return s.divisions && s.divisions.length
       ? s.divisions.map(function(d){ return LABELS.service[d] || d; }).join(' · ')
@@ -260,7 +260,7 @@ function mesurer(evenement, params){
   }
   function resaItem(r, withCancel){
     return '<div class="ec-item">' +
-      '<div class="ec-item-main"><strong>' + esc(LABELS.service[r.service]) + '</strong>' +
+      '<div class="ec-item-main"><strong>' + esc(soumService(r)) + '</strong>' +
       '<span class="ec-muted">' + esc(fmtDate(r.date_souhaitee)) + ' · ' + esc(LABELS.plage[r.plage_horaire]) + '</span>' +
       (vehiculeTexte(r) ? '<span class="ec-muted ec-small">' + esc(vehiculeTexte(r)) + '</span>' : '') +
       '<span class="ec-muted ec-small">' + esc(r.adresse) + '</span>' +
@@ -1336,7 +1336,7 @@ function mesurer(evenement, params){
       ? '<button class="adm-btn adm-ok" data-adm-action="terminee">Marquer terminée</button><button class="adm-btn adm-bad" data-adm-action="refusee">Annuler / refuser</button>'
       : '<button class="adm-btn adm-bad" data-adm-delete>Supprimer</button>';
     return '<div class="adm-item" data-id="' + esc(r.id) + '">' +
-      '<div class="adm-head"><div><strong>' + esc(LABELS.service[r.service]) + '</strong> ' + badge(r.statut, 'resa') +
+      '<div class="adm-head"><div><strong>' + esc(soumService(r)) + '</strong> ' + badge(r.statut, 'resa') +
         (r.creee_par_admin ? ' <span class="sq-src sq-src-site">Créée par GK</span>' : '') + '</div>' +
       '<span class="adm-date">' + esc(fmtDate(r.date_souhaitee)) + ' · ' + esc(LABELS.plage[r.plage_horaire]) + '</span></div>' +
       '<div class="adm-grid">' +
@@ -1481,7 +1481,7 @@ function mesurer(evenement, params){
     var item = btn.closest('.adm-item');
     var r = adm.rows.filter(function(x){ return x.id === item.dataset.id; })[0];
     var c = resaClient(r);
-    if(!confirm('Supprimer définitivement cette réservation ?\n\n' + LABELS.service[r.service] + ' — ' + (c.nom_complet || '') + ' — ' + fmtDate(r.date_souhaitee) +
+    if(!confirm('Supprimer définitivement cette réservation ?\n\n' + soumService(r) + ' — ' + (c.nom_complet || '') + ' — ' + fmtDate(r.date_souhaitee) +
                 '\n\nElle disparaîtra aussi de l\'espace du client.')) return;
     btn.disabled = true;
     deleteReservations([r.id], function(err){
@@ -1541,7 +1541,7 @@ function mesurer(evenement, params){
     var c = resaClient(r);
     if(!c.email) return '';
     var body = 'Bonjour ' + (c.nom_complet || '') + ',\n\n' +
-      'Votre réservation « ' + LABELS.service[r.service] + ' » du ' + fmtDate(r.date_souhaitee) +
+      'Votre réservation « ' + soumService(r) + ' » du ' + fmtDate(r.date_souhaitee) +
       ' (' + LABELS.plage[r.plage_horaire] + ') est maintenant : ' + LABELS.resa[r.statut] + '.\n' +
       (message ? '\n' + message + '\n' : '') +
       '\nSuivez vos réservations dans votre espace client : https://gkgroupeinc.com/espace-client\n\n' +

@@ -15,6 +15,13 @@ alter table public.reservations add constraint reservations_annulation_raison_ch
          or annulation_raison in ('date_changee', 'moins_cher', 'autre_fournisseur', 'plus_besoin', 'autre'));
 
 
+-- ── 0 bis. Divisions choisies dans GK SERVICE à la planification (ajouté le 2026-12-20) ──
+alter table public.reservations add column if not exists divisions text[];
+alter table public.reservations drop constraint if exists reservations_divisions_check;
+alter table public.reservations add constraint reservations_divisions_check
+  check (divisions is null or divisions <@ array['livraison','demenagement','menage','service_auto','detaillage']::text[]);
+
+
 -- ── 1. Réservations : un client ne peut pas remplir les colonnes réservées à GK Groupe ──
 -- Sans ce trigger, un client pouvait créer (via l'API) une réservation déjà « payée »,
 -- avec un faux message de GK Groupe ou un faux lien de paiement.
@@ -42,6 +49,7 @@ begin
   new.client_telephone  := null;
   new.client_courriel   := null;
   new.annulation_raison := null;
+  new.divisions         := null;
   new.created_at        := now();
   return new;
 end $$;
