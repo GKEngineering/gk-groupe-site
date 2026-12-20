@@ -259,7 +259,7 @@
       </div>
       <div class="trk" id="trk">
         <div class="trk-head">
-          <div><span class="trk-lbl">Suivi de votre service</span><span class="trk-num">Ménage · GK-1042</span></div>
+          <div><span class="trk-lbl">Suivi · Ménage</span><span class="trk-num">GK-1042</span></div>
           <span class="trk-status" id="trk-status">En route</span>
         </div>
         <!-- État statique = équipe à mi-chemin ; le script (bas de page) rejoue le trajet complet -->
@@ -984,27 +984,40 @@
   if(document.readyState === 'complete') start(); else window.addEventListener('load', start);
 })();
 
-/* ── HERO : la carte de suivi rejoue un service complet (équipe en route puis travail terminé), une seule fois ── */
+/* ── HERO : la carte de suivi rejoue un service complet, puis passe au suivant (ménage, livraison, déménagement) ── */
 (function(){
   var card = document.getElementById('trk');
   if(!card || !window.requestAnimationFrame) return;
   var route = document.getElementById('trk-route'), done = document.getElementById('trk-done');
   var truck = document.getElementById('trk-truck'), dest = document.getElementById('trk-dest');
   var status = document.getElementById('trk-status'), steps = document.querySelectorAll('#trk-steps li');
+  var lbl = card.querySelector('.trk-lbl'), num = card.querySelector('.trk-num'), lastLbl = steps[3].querySelector('span'), lastTime = steps[3].querySelector('time');
+  var services = [
+    { nom: 'Ménage', no: 'GK-1042', fin: 'Terminé', h: '16 h 48' },
+    { nom: 'Livraison', no: 'GK-1043', fin: 'Livrée', h: '15 h 22' },
+    { nom: 'Déménagement', no: 'GK-1044', fin: 'Terminé', h: '17 h 05' }
+  ], k = 0;
   var len = route.getTotalLength();
   function at(p){ var pt = route.getPointAtLength(len * p); truck.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1) + ')'); done.setAttribute('stroke-dashoffset', (1 - p).toFixed(4)); }
-  function step(i){ steps.forEach(function(li, k){ li.className = k < i ? 'done' : (k === i ? 'now' : ''); }); }
+  function step(i){ steps.forEach(function(li, n){ li.className = n < i ? 'done' : (n === i ? 'now' : ''); }); }
   function setStatus(txt, cls){ status.textContent = txt; status.className = 'trk-status' + (cls ? ' ' + cls : ''); }
+  function show(svc){ lbl.textContent = 'Suivi · ' + svc.nom; num.textContent = svc.no; lastLbl.textContent = svc.fin; lastTime.textContent = 'vers 17 h'; }
   function delivered(){
-    step(4); steps[3].className = 'now ok'; steps[3].querySelector('time').textContent = '16 h 48';
-    setStatus('Terminé', 'ok'); dest.setAttribute('fill', '#1657ff'); dest.setAttribute('stroke', '#1657ff');
+    var svc = services[k];
+    step(4); steps[3].className = 'now ok'; lastTime.textContent = svc.h;
+    setStatus(svc.fin, 'ok'); dest.setAttribute('fill', '#1657ff'); dest.setAttribute('stroke', '#1657ff');
     card.classList.add('arrived'); // halo et camion s'effacent en douceur, l'épingle bleue prend le relais
     setTimeout(function(){ card.classList.remove('moving'); }, 300);
   }
-  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ at(1); delivered(); return; }
+  function reset(){
+    show(services[k]); card.classList.remove('arrived');
+    dest.setAttribute('fill', '#fff'); dest.setAttribute('stroke', '#1b2233');
+    at(0); step(1); setStatus('Confirmée');
+  }
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ show(services[0]); at(1); delivered(); return; }
 
   // Départ caché sous le préchargeur : équipe à Chicoutimi, rendez-vous confirmé
-  at(0); step(1); setStatus('Confirmée');
+  reset();
   function drive(){
     setTimeout(function(){
       step(2); setStatus('En route'); card.classList.add('moving');
@@ -1014,7 +1027,8 @@
         var x = Math.min((now - t0) / dur, 1);
         var p = x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; // ease-in-out doux : démarre et freine sans temps mort
         at(p);
-        if(p < .985) requestAnimationFrame(frame); else { at(1); delivered(); }
+        if(p < .985) requestAnimationFrame(frame);
+        else { at(1); delivered(); setTimeout(function(){ k = (k + 1) % services.length; reset(); drive(); }, 3200); }
       })(performance.now());
     }, 1100);
   }
