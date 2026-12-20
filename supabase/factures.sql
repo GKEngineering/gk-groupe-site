@@ -42,7 +42,7 @@ alter table public.factures enable row level security;
 alter table public.factures add column if not exists divisions text[];
 alter table public.factures drop constraint if exists factures_divisions_check;
 alter table public.factures add constraint factures_divisions_check
-  check (divisions is null or divisions <@ array['livraison','demenagement','menage','service_auto','detaillage']::text[]);
+  check (divisions is null or divisions <@ array['livraison','demenagement','menage','service_auto','detaillage','jardinage','deneigement','maritime']::text[]);
 
 -- Le client voit ses factures envoyées (jamais les brouillons).
 drop policy if exists "fact: lecture client" on public.factures;

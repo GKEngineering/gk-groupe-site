@@ -11,7 +11,8 @@ function mesurer(evenement, params){
   var ENTREPRISE = { tps: '', tvq: '' };
 
   var LABELS = {
-    service: { livraison:'Livraison', demenagement:'Déménagement', menage:'Entretien ménager', service_auto:'Service auto', detaillage:'Détaillage auto', autre:'Autre' },
+    service: { livraison:'Livraison', demenagement:'Déménagement', menage:'Entretien ménager', service_auto:'Service auto', detaillage:'Détaillage auto', autre:'Autre',
+               jardinage:'Jardinage', deneigement:'Déneigement', maritime:'Expédition maritime' },
     plage:   { matin:'Matin', apres_midi:'Après-midi', soir:'Soir' },
     resa:    { en_attente:'En attente', confirmee:'Confirmée', refusee:'Refusée', terminee:'Terminée', annulee:'Annulée' },
     livr:    { recue:'Reçue', en_preparation:'En préparation', en_route:'En route', livree:'Livrée', probleme:'Problème' }
@@ -1428,8 +1429,11 @@ function mesurer(evenement, params){
     ['detaillage',   /lavage|d[ée]taill|polissage|cire|c[ée]ramique|shampo|forfait/i],
     ['service_auto', /m[ée]cani|pneu|huile|vidange|frein|diagnostic|inspection|alignement|batterie/i],
     ['demenagement', /d[ée]m[ée]nag/i],
-    ['livraison',    /livraison|exp[ée]dition|colis/i],
-    ['menage',       /(^|[^a-zà-ÿ])m[ée]nage|cleaning/i]
+    ['livraison',    /livraison|colis/i],
+    ['menage',       /(^|[^a-zà-ÿ])m[ée]nage|cleaning/i],
+    ['jardinage',    /jardin|tonte|gazon|haie|paysag/i],
+    ['deneigement',  /d[ée]neig|neige/i],
+    ['maritime',     /maritime|conteneur|bateau|fret/i]
   ];
   function sqDivisions(b){
     return SQ_DIVISION_MOTS.filter(function(m){ return m[1].test(b.service); }).map(function(m){ return m[0]; });

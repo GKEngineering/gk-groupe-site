@@ -52,6 +52,6 @@ create policy "soum: admin" on public.soumissions for all
 alter table public.soumissions add column if not exists divisions text[];
 alter table public.soumissions drop constraint if exists soumissions_divisions_check;
 alter table public.soumissions add constraint soumissions_divisions_check
-  check (divisions is null or divisions <@ array['livraison','demenagement','menage','service_auto','detaillage']::text[]);
+  check (divisions is null or divisions <@ array['livraison','demenagement','menage','service_auto','detaillage','jardinage','deneigement','maritime']::text[]);
 
 -- La réponse du client (repondre_soumission) est définie dans securite.sql : lancer securite.sql ensuite.

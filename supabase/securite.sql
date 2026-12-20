@@ -19,7 +19,7 @@ alter table public.reservations add constraint reservations_annulation_raison_ch
 alter table public.reservations add column if not exists divisions text[];
 alter table public.reservations drop constraint if exists reservations_divisions_check;
 alter table public.reservations add constraint reservations_divisions_check
-  check (divisions is null or divisions <@ array['livraison','demenagement','menage','service_auto','detaillage']::text[]);
+  check (divisions is null or divisions <@ array['livraison','demenagement','menage','service_auto','detaillage','jardinage','deneigement','maritime']::text[]);
 
 
 -- ── 1. Réservations : un client ne peut pas remplir les colonnes réservées à GK Groupe ──
