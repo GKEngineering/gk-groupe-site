@@ -396,6 +396,10 @@
     text-decoration:underline;text-underline-offset:3px;
   }
   .badge-notify:hover{color:var(--blue);}
+  /* Action sous chaque carte de la section Services (fond sombre) */
+  .work-act{display:inline-flex;align-items:center;margin-top:14px;font-family:'Archivo',sans-serif;font-size:12.5px;font-weight:600;color:var(--blue-on-ink);}
+  .work-act.soon{color:#e8b54d;}  /* or clair : --gold est trop sombre sur le fond noir */
+  .work-act.badge-notify:hover{color:#fff;}
 
   /* ---------- page déménagement ---------- */
   .portfolio .inline-link{color:#fff;}  /* bleu sur la carte sombre : 3,2:1, sous AA */

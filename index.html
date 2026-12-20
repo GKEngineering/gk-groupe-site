@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=202612171200">
+<link rel="stylesheet" href="style.css?v=202612201200">
 <!-- Animations Motion (animations.js) : cache les éléments avant leur entrée ; sécurité : tout réapparaît après 3 s si le script n'a pas chargé -->
 <style>.mo .hero-bar,.mo .hero-top .lede,.mo .hero-cta>*,.mo .hero-info,.mo .hero-panel,.mo .hero-visual .trk,.mo .pack-grid>*,.mo .work-grid>*,.mo .ref-row>*,.mo .career-grid>*,.mo .stat-card li{opacity:0}</style>
 <script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('mo');setTimeout(function(){if(!window.Motion)document.documentElement.classList.remove('mo')},3000)}</script>
@@ -288,60 +288,134 @@
 
 </section>
 
-<section id="services" class="services">
+<section id="services" class="portfolio">
   <div class="section-head" data-reveal>
     <h2>Trois services aujourd'hui, cinq de plus bientôt</h2>
     <p>Livraison, déménagement et entretien ménager dès maintenant. Service auto et détaillage arrivent en premier ; jardinage, déneigement (hiver 2027-2028) et expédition maritime suivent. Inscrivez-vous : vous serez avisé 48&nbsp;h avant tout le monde.</p>
   </div>
-  <div class="service-grid" data-reveal>
-    <div class="ticket">
-      <div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></div>
-      <h3>Livraison</h3>
-      <p>Colis, palettes et envois express livrés dans les délais, partout dans la région.</p>
-      <span class="badge">Disponible</span>
+  <div class="filters" data-reveal>
+    <button class="filter-btn active" data-filter="tout" aria-pressed="true">Tout</button>
+    <button class="filter-btn" data-filter="livraison" aria-pressed="false">Livraison</button>
+    <button class="filter-btn" data-filter="demenagement" aria-pressed="false">Déménagement</button>
+    <button class="filter-btn" data-filter="menage" aria-pressed="false">Ménage</button>
+    <button class="filter-btn" data-filter="auto" aria-pressed="false">Auto</button>
+    <button class="filter-btn" data-filter="exterieur" aria-pressed="false">Jardinage &amp; déneigement</button>
+    <button class="filter-btn" data-filter="maritime" aria-pressed="false">Maritime</button>
+  </div>
+  <div class="work-grid" data-reveal>
+
+    <div class="work-card" data-cat="livraison">
+      <div class="work-visual delivery-bg">
+        <!-- Image générée (Higgsfield) : remplacer par une vraie photo du même nom -->
+        <img src="illustrations/livraison.webp" alt="Fourgon de livraison GK Express garé devant une maison, livreur qui apporte un colis" loading="lazy" width="1200" height="679" style="width:100%;height:100%;object-fit:cover">
+      </div>
+      <div class="work-info">
+        <span class="cat">Livraison</span>
+        <h3>Livraison</h3>
+        <p>Colis, envois urgents et commandes livrés partout dans la région, dans les délais promis. Pour particuliers et commerces. <a href="livraison-saguenay" class="inline-link">Tout sur la livraison</a></p>
+        <ul class="work-tags"><li>Résidentiel</li><li>Commercial</li><li>Express</li><li>Nationex</li><li>Intelcom</li></ul>
+        <span class="work-act">Disponible</span>
+      </div>
     </div>
-    <div class="ticket">
-      <div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="14" height="11"/><path d="M15 9h4l3 3v5h-7z"/><circle cx="6" cy="19" r="2"/><circle cx="17.5" cy="19" r="2"/></svg></div>
-      <h3>Déménagement</h3>
-      <p>Résidentiel ou commercial, avec une équipe soignée et du matériel de protection adapté.</p>
-      <button type="button" class="badge badge-notify" onclick="openInventaire()">Disponible · Faire mon inventaire (2 min)</button>
+
+    <div class="work-card" data-cat="demenagement">
+      <div class="work-visual moving-bg">
+        <!-- Image générée (Higgsfield) : remplacer par une vraie photo du même nom -->
+        <img src="illustrations/demenagement.webp" alt="Camion GK Express : deux déménageurs montent un sofa protégé par une couverture" loading="lazy" width="1200" height="679" style="width:100%;height:100%;object-fit:cover">
+      </div>
+      <div class="work-info">
+        <span class="cat">Déménagement</span>
+        <h3>Déménagement</h3>
+        <p>Appartements, maisons et bureaux, avec une équipe soignée et du matériel de protection. Local, et longue distance au cas par cas. <a href="demenagement-saguenay" class="inline-link">Tout sur le déménagement</a></p>
+        <ul class="work-tags"><li>Local</li><li>Longue distance</li><li>Meubles protégés</li><li>Bureau</li></ul>
+        <button type="button" class="work-act badge-notify" onclick="openInventaire()">Disponible · Faire mon inventaire (2 min)</button>
+      </div>
     </div>
-    <div class="ticket">
-      <div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></div>
-      <h3>Entretien ménager</h3>
-      <p>GK Cleaning Services : résidentiel, commercial, après construction et après déménagement. <a href="menage-saguenay" class="inline-link">Tout sur le ménage</a></p>
-      <span class="badge">Disponible</span>
+
+    <div class="work-card" data-cat="menage">
+      <div class="work-visual">
+        <!-- Image générée (Higgsfield) : remplacer par une vraie photo du même nom -->
+        <img src="illustrations/men-hero.webp" alt="Deux employés de GK Cleaning Services : l'une essuie une table basse, l'autre passe l'aspirateur dans un salon" loading="lazy" width="1200" height="679" style="width:100%;height:100%;object-fit:cover">
+      </div>
+      <div class="work-info">
+        <span class="cat">Entretien ménager</span>
+        <h3>Entretien ménager</h3>
+        <p>GK Cleaning Services : maisons, condos et bureaux, après construction et après déménagement. <a href="menage-saguenay" class="inline-link">Tout sur le ménage</a></p>
+        <ul class="work-tags"><li>Résidentiel</li><li>Commercial</li><li>Après construction</li><li>Après déménagement</li></ul>
+        <span class="work-act">Disponible</span>
+      </div>
     </div>
-    <div class="ticket soon">
-      <div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
-      <h3>Service auto</h3>
-      <p>Entretien, réparations et inspections de votre véhicule. <a href="mecanique-saguenay" class="inline-link">Les travaux</a></p>
-      <button type="button" class="badge badge-notify" onclick="openAttente('Service auto')">Printemps 2027 · M'aviser</button>
+
+    <div class="work-card" data-cat="auto">
+      <div class="work-visual mec-bg">
+        <!-- Image générée (Higgsfield) : remplacer par une vraie photo du même nom -->
+        <img src="illustrations/service-auto.webp" alt="Mécanicien qui serre une roue à la clé dynamométrique, service auto à venir" loading="lazy" width="1200" height="679" style="width:100%;height:100%;object-fit:cover">
+      </div>
+      <div class="work-info">
+        <span class="cat">Service mécanique · printemps 2027</span>
+        <h3>Entretien &amp; réparations auto</h3>
+        <p>Vidange, freins, inspection pré-achat, diagnostics, avec le prix annoncé avant de commencer. <a href="mecanique-saguenay" class="inline-link">Tout sur le service auto</a></p>
+        <ul class="work-tags"><li>Inspection</li><li>Réparation</li><li>Diagnostic</li><li>Entretien</li></ul>
+        <button type="button" class="work-act soon badge-notify" onclick="openAttente('Service auto')">Printemps 2027 · M'aviser</button>
+      </div>
     </div>
-    <div class="ticket soon">
-      <div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></div>
-      <h3>Détaillage auto</h3>
-      <p>Intérieur et extérieur, du lavage au traitement du cuir. <a href="detaillage-saguenay" class="inline-link">Les forfaits</a></p>
-      <button type="button" class="badge badge-notify" onclick="openAttente('Détaillage auto')">Prochain lancement · M'aviser</button>
+
+    <div class="work-card" data-cat="auto">
+      <div class="work-visual detail-bg">
+        <!-- Image générée (Higgsfield) : remplacer par une vraie photo du même nom -->
+        <img src="illustrations/detaillage.webp" alt="Capot bleu fraîchement poli essuyé à la microfibre, détaillage auto à venir" loading="lazy" width="1200" height="679" style="width:100%;height:100%;object-fit:cover">
+      </div>
+      <div class="work-info">
+        <span class="cat">Détaillage auto · bientôt</span>
+        <h3>Détaillage intérieur &amp; extérieur</h3>
+        <p>Lavage complet, polissage carrosserie, traitement cuir, désinfection de l'intérieur. <a href="detaillage-saguenay" class="inline-link">Tout sur le détaillage</a></p>
+        <ul class="work-tags"><li>Intérieur</li><li>Extérieur</li><li>Polissage</li><li>Protection</li></ul>
+        <button type="button" class="work-act soon badge-notify" onclick="openAttente('Détaillage auto')">Prochain lancement · M'aviser</button>
+      </div>
     </div>
-    <div class="ticket soon">
-      <div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-6 7-11 15-11 0 8-3 15-11 15-1.5 0-3-.3-4.2-1"/><path d="M4 20L12 12"/></svg></div>
-      <h3>Jardinage</h3>
-      <p>Entretien de terrain, tonte et aménagement paysager. <a href="jardinage-saguenay" class="inline-link">Les travaux</a></p>
-      <button type="button" class="badge badge-notify" onclick="openAttente('Jardinage')">Bientôt · M'aviser du lancement</button>
+
+    <div class="work-card" data-cat="exterieur">
+      <div class="work-visual">
+        <!-- Image générée (Higgsfield) : remplacer par une vraie photo du même nom -->
+        <img src="illustrations/jar-hero.webp" alt="Pelouse tondue et plates-bandes fleuries devant une maison, jardinage à venir" loading="lazy" width="1200" height="679" style="width:100%;height:100%;object-fit:cover">
+      </div>
+      <div class="work-info">
+        <span class="cat">Jardinage · bientôt</span>
+        <h3>Jardinage</h3>
+        <p>Tonte de pelouse, entretien des plates-bandes, aménagement paysager et nettoyage de terrain. <a href="jardinage-saguenay" class="inline-link">Tout sur le jardinage</a></p>
+        <ul class="work-tags"><li>Tonte</li><li>Plates-bandes</li><li>Aménagement</li><li>Nettoyage</li></ul>
+        <button type="button" class="work-act soon badge-notify" onclick="openAttente('Jardinage')">Bientôt · M'aviser du lancement</button>
+      </div>
     </div>
-    <div class="ticket soon">
-      <div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1l14.2-14.2"/></svg></div>
-      <h3>Déneigement</h3>
-      <p>Déblaiement résidentiel et commercial de vos entrées et stationnements, en contrat de saison. <a href="deneigement-saguenay" class="inline-link">En savoir plus</a></p>
-      <button type="button" class="badge badge-notify" onclick="openAttente('Déneigement')">Hiver 2027-2028 · M'aviser</button>
+
+    <div class="work-card" data-cat="exterieur">
+      <div class="work-visual">
+        <!-- Image générée (Higgsfield) : remplacer par une vraie photo du même nom -->
+        <img src="illustrations/den-hero.webp" alt="Tracteur souffleur qui déneige une entrée de maison au petit matin, déneigement à venir" loading="lazy" width="1200" height="679" style="width:100%;height:100%;object-fit:cover">
+      </div>
+      <div class="work-info">
+        <span class="cat">Déneigement · hiver 2027-2028</span>
+        <h3>Déneigement</h3>
+        <p>Contrat de saison pour vos entrées et stationnements, passage après chaque chute de neige. <a href="deneigement-saguenay" class="inline-link">Tout sur le déneigement</a></p>
+        <ul class="work-tags"><li>Résidentiel</li><li>Commercial</li><li>Contrat de saison</li></ul>
+        <button type="button" class="work-act soon badge-notify" onclick="openAttente('Déneigement')">Hiver 2027-2028 · M'aviser</button>
+      </div>
     </div>
-    <div class="ticket soon ticket-wide">
-      <div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l1.5 5h15L21 15H3z"/><path d="M6 15V9h12v6"/><path d="M9 9V5h6v4"/><path d="M2 21c1.5 0 2.5-1 4-1s2.5 1 4 1 2.5-1 4-1 2.5 1 4 1 2.5-1 4-1"/></svg></div>
-      <h3>Expédition maritime</h3>
-      <p>Effets personnels, véhicules et marchandises envoyés en conteneur, du Canada vers l'étranger, avec suivi en ligne. <a href="expedition-maritime-saguenay" class="inline-link">En savoir plus</a></p>
-      <button type="button" class="badge badge-notify" onclick="openAttente('Expédition maritime')">Bientôt · M'aviser du lancement</button>
+
+    <div class="work-card" data-cat="maritime">
+      <div class="work-visual">
+        <!-- Image générée (Higgsfield) : remplacer par une vraie photo du même nom -->
+        <img src="illustrations/mar-hero.webp" alt="Employé qui ferme un conteneur maritime chargé sur un camion, expédition maritime à venir" loading="lazy" width="1200" height="679" style="width:100%;height:100%;object-fit:cover">
+      </div>
+      <div class="work-info">
+        <span class="cat">Expédition maritime · bientôt</span>
+        <h3>Expédition maritime</h3>
+        <p>Effets personnels, véhicules et marchandises en conteneur, du Canada vers l'étranger, avec suivi en ligne. <a href="expedition-maritime-saguenay" class="inline-link">Tout sur l'expédition</a></p>
+        <ul class="work-tags"><li>Effets personnels</li><li>Véhicules</li><li>Conteneur</li><li>Suivi en ligne</li></ul>
+        <button type="button" class="work-act soon badge-notify" onclick="openAttente('Expédition maritime')">Bientôt · M'aviser du lancement</button>
+      </div>
     </div>
+
   </div>
 </section>
 
@@ -391,129 +465,6 @@
     </div>
   </div>
 </div>
-
-<section id="portfolio" class="portfolio">
-  <div class="section-head" data-reveal>
-    <h2>Ce qu'on fait, en bref</h2>
-    <p>Un aperçu de nos services actuels et de ceux qui arrivent bientôt.</p>
-  </div>
-  <div class="filters" data-reveal>
-    <button class="filter-btn active" data-filter="tout" aria-pressed="true">Tout</button>
-    <button class="filter-btn" data-filter="livraison" aria-pressed="false">Livraison</button>
-    <button class="filter-btn" data-filter="demenagement" aria-pressed="false">Déménagement</button>
-    <button class="filter-btn" data-filter="menage" aria-pressed="false">Ménage</button>
-    <button class="filter-btn" data-filter="auto" aria-pressed="false">Auto</button>
-    <button class="filter-btn" data-filter="exterieur" aria-pressed="false">Jardinage &amp; déneigement</button>
-    <button class="filter-btn" data-filter="maritime" aria-pressed="false">Maritime</button>
-  </div>
-  <div class="work-grid" data-reveal>
-
-    <div class="work-card" data-cat="livraison">
-      <div class="work-visual delivery-bg">
-        <!-- Image générée (Higgsfield) : remplacer par une vraie photo du même nom -->
-        <img src="illustrations/livraison.webp" alt="Fourgon de livraison GK Express garé devant une maison, livreur qui apporte un colis" loading="lazy" width="1200" height="679" style="width:100%;height:100%;object-fit:cover">
-      </div>
-      <div class="work-info">
-        <span class="cat">Livraison</span>
-        <h3>Livraison</h3>
-        <p>Colis, envois urgents et commandes livrés partout dans la région, dans les délais promis. Pour particuliers et commerces. <a href="livraison-saguenay" class="inline-link">Tout sur la livraison</a></p>
-        <ul class="work-tags"><li>Résidentiel</li><li>Commercial</li><li>Express</li><li>Nationex</li><li>Intelcom</li></ul>
-      </div>
-    </div>
-
-    <div class="work-card" data-cat="demenagement">
-      <div class="work-visual moving-bg">
-        <!-- Image générée (Higgsfield) : remplacer par une vraie photo du même nom -->
-        <img src="illustrations/demenagement.webp" alt="Camion GK Express : deux déménageurs montent un sofa protégé par une couverture" loading="lazy" width="1200" height="679" style="width:100%;height:100%;object-fit:cover">
-      </div>
-      <div class="work-info">
-        <span class="cat">Déménagement</span>
-        <h3>Déménagement</h3>
-        <p>Appartements, maisons et bureaux, avec une équipe soignée et du matériel de protection. Local, et longue distance au cas par cas. <a href="demenagement-saguenay" class="inline-link">Tout sur le déménagement</a></p>
-        <ul class="work-tags"><li>Local</li><li>Longue distance</li><li>Meubles protégés</li><li>Bureau</li></ul>
-      </div>
-    </div>
-
-    <div class="work-card" data-cat="menage">
-      <div class="work-visual">
-        <!-- Image générée (Higgsfield) : remplacer par une vraie photo du même nom -->
-        <img src="illustrations/men-hero.webp" alt="Deux employés de GK Cleaning Services : l'une essuie une table basse, l'autre passe l'aspirateur dans un salon" loading="lazy" width="1200" height="679" style="width:100%;height:100%;object-fit:cover">
-      </div>
-      <div class="work-info">
-        <span class="cat">Entretien ménager</span>
-        <h3>Entretien ménager</h3>
-        <p>GK Cleaning Services : maisons, condos et bureaux, après construction et après déménagement. <a href="menage-saguenay" class="inline-link">Tout sur le ménage</a></p>
-        <ul class="work-tags"><li>Résidentiel</li><li>Commercial</li><li>Après construction</li><li>Après déménagement</li></ul>
-      </div>
-    </div>
-
-    <div class="work-card" data-cat="auto">
-      <div class="work-visual mec-bg">
-        <!-- Image générée (Higgsfield) : remplacer par une vraie photo du même nom -->
-        <img src="illustrations/service-auto.webp" alt="Mécanicien qui serre une roue à la clé dynamométrique, service auto à venir" loading="lazy" width="1200" height="679" style="width:100%;height:100%;object-fit:cover">
-      </div>
-      <div class="work-info">
-        <span class="cat">Service mécanique · printemps 2027</span>
-        <h3>Entretien &amp; réparations auto</h3>
-        <p>Vidange, freins, inspection pré-achat, diagnostics, avec le prix annoncé avant de commencer. <a href="mecanique-saguenay" class="inline-link">Tout sur le service auto</a></p>
-        <ul class="work-tags"><li>Inspection</li><li>Réparation</li><li>Diagnostic</li><li>Entretien</li></ul>
-      </div>
-    </div>
-
-    <div class="work-card" data-cat="auto">
-      <div class="work-visual detail-bg">
-        <!-- Image générée (Higgsfield) : remplacer par une vraie photo du même nom -->
-        <img src="illustrations/detaillage.webp" alt="Capot bleu fraîchement poli essuyé à la microfibre, détaillage auto à venir" loading="lazy" width="1200" height="679" style="width:100%;height:100%;object-fit:cover">
-      </div>
-      <div class="work-info">
-        <span class="cat">Détaillage auto · bientôt</span>
-        <h3>Détaillage intérieur &amp; extérieur</h3>
-        <p>Lavage complet, polissage carrosserie, traitement cuir, désinfection de l'intérieur. <a href="detaillage-saguenay" class="inline-link">Tout sur le détaillage</a></p>
-        <ul class="work-tags"><li>Intérieur</li><li>Extérieur</li><li>Polissage</li><li>Protection</li></ul>
-      </div>
-    </div>
-
-    <div class="work-card" data-cat="exterieur">
-      <div class="work-visual">
-        <!-- Image générée (Higgsfield) : remplacer par une vraie photo du même nom -->
-        <img src="illustrations/jar-hero.webp" alt="Pelouse tondue et plates-bandes fleuries devant une maison, jardinage à venir" loading="lazy" width="1200" height="679" style="width:100%;height:100%;object-fit:cover">
-      </div>
-      <div class="work-info">
-        <span class="cat">Jardinage · bientôt</span>
-        <h3>Jardinage</h3>
-        <p>Tonte de pelouse, entretien des plates-bandes, aménagement paysager et nettoyage de terrain. <a href="jardinage-saguenay" class="inline-link">Tout sur le jardinage</a></p>
-        <ul class="work-tags"><li>Tonte</li><li>Plates-bandes</li><li>Aménagement</li><li>Nettoyage</li></ul>
-      </div>
-    </div>
-
-    <div class="work-card" data-cat="exterieur">
-      <div class="work-visual">
-        <!-- Image générée (Higgsfield) : remplacer par une vraie photo du même nom -->
-        <img src="illustrations/den-hero.webp" alt="Tracteur souffleur qui déneige une entrée de maison au petit matin, déneigement à venir" loading="lazy" width="1200" height="679" style="width:100%;height:100%;object-fit:cover">
-      </div>
-      <div class="work-info">
-        <span class="cat">Déneigement · hiver 2027-2028</span>
-        <h3>Déneigement</h3>
-        <p>Contrat de saison pour vos entrées et stationnements, passage après chaque chute de neige. <a href="deneigement-saguenay" class="inline-link">Tout sur le déneigement</a></p>
-        <ul class="work-tags"><li>Résidentiel</li><li>Commercial</li><li>Contrat de saison</li></ul>
-      </div>
-    </div>
-
-    <div class="work-card" data-cat="maritime">
-      <div class="work-visual">
-        <!-- Image générée (Higgsfield) : remplacer par une vraie photo du même nom -->
-        <img src="illustrations/mar-hero.webp" alt="Employé qui ferme un conteneur maritime chargé sur un camion, expédition maritime à venir" loading="lazy" width="1200" height="679" style="width:100%;height:100%;object-fit:cover">
-      </div>
-      <div class="work-info">
-        <span class="cat">Expédition maritime · bientôt</span>
-        <h3>Expédition maritime</h3>
-        <p>Effets personnels, véhicules et marchandises en conteneur, du Canada vers l'étranger, avec suivi en ligne. <a href="expedition-maritime-saguenay" class="inline-link">Tout sur l'expédition</a></p>
-        <ul class="work-tags"><li>Effets personnels</li><li>Véhicules</li><li>Conteneur</li><li>Suivi en ligne</li></ul>
-      </div>
-    </div>
-
-  </div>
-</section>
 
 <section id="packs" class="packs">
   <div class="section-head" data-reveal>
@@ -721,7 +672,7 @@
     </div>
     <div>
       <h2>Compagnie</h2>
-      <a href="#portfolio">Portfolio</a>
+      <a href="#services">Nos services</a>
       <a href="#process">Démarche</a>
       <a href="#faq">FAQ</a>
       <a href="#parrainage">Parrainage</a>
