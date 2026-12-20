@@ -16,11 +16,11 @@ function mesurer(evenement, params){
     resa:    { en_attente:'En attente', confirmee:'Confirmée', refusee:'Refusée', terminee:'Terminée', annulee:'Annulée' },
     livr:    { recue:'Reçue', en_preparation:'En préparation', en_route:'En route', livree:'Livrée', probleme:'Problème' }
   };
-  // Divisions d'une soumission : celles cochées dans GK SERVICE, sinon le service demandé.
+  // Divisions d'une soumission ou d'une facture : celles cochées dans GK SERVICE, sinon le service demandé.
   function soumService(s){
     return s.divisions && s.divisions.length
       ? s.divisions.map(function(d){ return LABELS.service[d] || d; }).join(' · ')
-      : LABELS.service[s.service];
+      : (LABELS.service[s.service] || s.service);
   }
   var TONE = {
     demandee:'info', en_attente:'warn', confirmee:'ok', terminee:'muted', annulee:'bad',
@@ -925,7 +925,7 @@ function mesurer(evenement, params){
     var t = soumTotaux(f.lignes || [], f.taxes);
     var enRetard = f.statut === 'envoyee' && f.date_echeance && f.date_echeance < dateLocale();
     return '<div class="ec-item" data-fact="' + esc(f.id) + '">' +
-      '<div class="ec-item-main"><strong>Facture ' + esc(factureNumero(f)) + ' · ' + esc(LABELS.service[f.service] || f.service) + '</strong>' +
+      '<div class="ec-item-main"><strong>Facture ' + esc(factureNumero(f)) + ' · ' + esc(soumService(f)) + '</strong>' +
         '<span class="ec-muted">Émise le ' + esc(fmtDate(f.envoyee_at || f.created_at)) +
           (f.date_echeance && f.statut === 'envoyee' ? ' · à payer avant le ' + esc(fmtDate(f.date_echeance)) : '') +
           (f.statut === 'payee' && f.payee_at ? ' · payée le ' + esc(fmtDate(f.payee_at)) : '') + '</span>' +
@@ -968,11 +968,13 @@ function mesurer(evenement, params){
 
   function creerFacture(s){
     var titre = s.description.split('\n')[0].slice(0, 140);
-    return sb.from('factures').insert({
+    var row = {
       client_id: s.client_id, soumission_id: s.id, service: s.service, titre: titre,
       lignes: s.lignes || [], taxes: s.taxes, total: s.total, statut: 'brouillon',
       date_echeance: dateLocale(15)
-    }).then(function(res){
+    };
+    if(s.divisions && s.divisions.length) row.divisions = s.divisions;
+    return sb.from('factures').insert(row).then(function(res){
       if(res.error) throw new Error(/factures_une_par_soumission|duplicate/.test(res.error.message)
         ? 'Une facture existe déjà pour cette soumission.' : res.error.message);
       return loadAdminFactures();
@@ -1026,7 +1028,7 @@ function mesurer(evenement, params){
         '</div><p class="ec-msg" role="status"></p>';
     }
     return '<div class="adm-item" data-fact-id="' + esc(f.id) + '">' +
-      '<div class="adm-head"><div><strong>' + esc(factureNumero(f)) + ' · ' + esc(LABELS.service[f.service] || f.service) + '</strong> ' + factBadge(f, FACT_ADMIN) + '</div>' +
+      '<div class="adm-head"><div><strong>' + esc(factureNumero(f)) + ' · ' + esc(soumService(f)) + '</strong> ' + factBadge(f, FACT_ADMIN) + '</div>' +
         '<span class="adm-date">' + esc(fmtMoney(t.total)) + '</span></div>' +
       '<div class="adm-grid">' +
         '<div><span class="adm-k">Client</span>' + esc(c.nom_complet || '—') + '</div>' +
@@ -1040,7 +1042,7 @@ function mesurer(evenement, params){
     var c = f.profiles || {};
     if(!c.email) return '';
     var body = 'Bonjour ' + (c.nom_complet || '') + ',\n\n' +
-      'Votre facture ' + factureNumero(f) + ' (' + (LABELS.service[f.service] || f.service) + ') est disponible : ' + fmtMoney(total) + '.\n' +
+      'Votre facture ' + factureNumero(f) + ' (' + soumService(f) + ') est disponible : ' + fmtMoney(total) + '.\n' +
       (f.date_echeance ? 'À payer avant le ' + fmtDate(f.date_echeance) + '.\n' : '') +
       '\nTéléchargez-la en PDF dans votre espace client : https://gkgroupeinc.com/espace-client\n\n' +
       'Merci de votre confiance !\nGK Groupe inc\n581-447-0086';
