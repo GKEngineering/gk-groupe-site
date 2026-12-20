@@ -1568,7 +1568,7 @@ function mesurer(evenement, params){
       '\nSuivez vos réservations dans votre espace client : https://gkgroupeinc.com/espace-client\n\n' +
       'GK Groupe inc\n581-447-0086';
     return 'mailto:' + encodeURIComponent(c.email) +
-      '?subject=' + encodeURIComponent('Votre réservation GK Groupe — ' + LABELS.resa[r.statut]) +
+      '?subject=' + encodeURIComponent('Votre réservation GK Groupe (' + soumService(r).split(' · ').join(', ') + ') — ' + LABELS.resa[r.statut]) +
       '&body=' + encodeURIComponent(body);
   }
 
