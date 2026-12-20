@@ -197,6 +197,10 @@
 #sq-agenda .ec-spinner{margin:40px auto;}
 .sq-tools{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
 .sq-tools .as-check{margin-bottom:0;font-size:13.5px;}
+.sq-select{min-height:40px;padding:6px 10px;border:1.5px solid var(--line);border-radius:9px;background:#fff;font:inherit;font-size:14px;}
+.sq-select:focus{border-color:var(--blue);outline:none;}
+.sq-div{color:var(--blue-deep);font-weight:600;}
+@media (max-width:860px){.sq-select{font-size:16px;}}
 .at-tools{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px;}
 .at-tools .as-check{margin-bottom:0;font-size:13.5px;}
 

@@ -1422,6 +1422,18 @@ function mesurer(evenement, params){
   // Les RDV annulés/refusés sont masqués par défaut (Square ne permet pas de les supprimer).
   var sqBookings = [];
   function isCancelled(b){ return /^CANCELLED/.test(b.status) || b.status === 'DECLINED'; }
+  // Division d'un RDV Square, déduite du nom du service (les RDV Square ne sont pas liés aux réservations du site).
+  // shortcut: mots-clés fixes ; un nouveau service Square au nom inhabituel reste sans division, ajouter son mot ici.
+  var SQ_DIVISION_MOTS = [
+    ['detaillage',   /lavage|d[ée]taill|polissage|cire|c[ée]ramique|shampo|forfait/i],
+    ['service_auto', /m[ée]cani|pneu|huile|vidange|frein|diagnostic|inspection|alignement|batterie/i],
+    ['demenagement', /d[ée]m[ée]nag/i],
+    ['livraison',    /livraison|exp[ée]dition|colis/i],
+    ['menage',       /(^|[^a-zà-ÿ])m[ée]nage|cleaning/i]
+  ];
+  function sqDivisions(b){
+    return SQ_DIVISION_MOTS.filter(function(m){ return m[1].test(b.service); }).map(function(m){ return m[0]; });
+  }
   function loadAgenda(){
     var out = $('#sq-agenda');
     out.innerHTML = '<div class="ec-spinner"></div>';
@@ -1435,8 +1447,10 @@ function mesurer(evenement, params){
     var showCancelled = $('#sq-show-cancelled').checked;
     var nbCancelled = sqBookings.filter(isCancelled).length;
     $('#sq-cancelled-count').textContent = nbCancelled ? ' (' + nbCancelled + ')' : '';
-    var rows = showCancelled ? sqBookings : sqBookings.filter(function(b){ return !isCancelled(b); });
-    if(!rows.length){ out.innerHTML = empty('Aucun rendez-vous' + (showCancelled ? '' : ' actif') + ' dans les 30 prochains jours.'); return; }
+    var div = $('#sq-division').value;
+    var rows = (showCancelled ? sqBookings : sqBookings.filter(function(b){ return !isCancelled(b); }))
+      .filter(function(b){ return !div || sqDivisions(b).indexOf(div) !== -1; });
+    if(!rows.length){ out.innerHTML = empty('Aucun rendez-vous' + (showCancelled ? '' : ' actif') + (div ? ' pour ' + LABELS.service[div] : '') + ' dans les 30 prochains jours.'); return; }
     var day = '';
     out.innerHTML = rows.map(function(b){
         var d = new Date(b.start_at);
@@ -1444,15 +1458,18 @@ function mesurer(evenement, params){
         var head = label !== day ? '<h3 class="sq-day">' + esc(label) + '</h3>' : '';
         day = label;
         var st = SQ_STATUS[b.status] || [b.status, 'muted'];
+        var divs = sqDivisions(b).map(function(x){ return LABELS.service[x]; }).join(' · ');
         return head + '<div class="ec-item">' +
           '<div class="ec-item-main"><strong>' + esc(d.toLocaleTimeString('fr-CA', { hour:'2-digit', minute:'2-digit' })) + ' · ' + esc(b.service) + '</strong>' +
           '<span class="ec-muted">' + esc(b.client.nom) + (b.client.telephone ? ' · <a class="ec-link" href="tel:' + esc(b.client.telephone) + '">' + esc(b.client.telephone) + '</a>' : '') + '</span>' +
+          (divs ? '<span class="ec-small sq-div">' + esc(divs) + '</span>' : '') +
           (b.note ? '<span class="ec-muted ec-small sq-note">' + esc(b.note) + '</span>' : '') + '</div>' +
           '<div class="ec-item-side"><span class="ec-muted ec-small">' + esc(b.duration_minutes) + ' min</span>' +
           '<span class="ec-badge ec-' + st[1] + '">' + esc(st[0]) + '</span></div></div>';
       }).join('');
   }
   $('#sq-show-cancelled').addEventListener('change', renderAgenda);
+  $('#sq-division').addEventListener('change', renderAgenda);
 
   var agendaLoaded = false;
   $$('[data-adm-tab]').forEach(function(t){
