@@ -175,7 +175,7 @@
   <nav>
     <a href="#services">Services</a>
     <a href="demenagement-saguenay">Déménagement</a>
-    <a href="demenagement-saguenay#prix">Prix</a>
+    <a href="menage-saguenay">Ménage</a>
     <a href="#faq">FAQ</a>
     <a href="espace-client">Espace client</a>
   </nav>
@@ -196,7 +196,7 @@
     <nav class="mobile-nav-links">
       <a href="#services" onclick="toggleMobileNav()">Services</a>
       <a href="demenagement-saguenay">Déménagement</a>
-      <a href="demenagement-saguenay#prix">Prix</a>
+      <a href="menage-saguenay">Ménage</a>
       <a href="#packs" onclick="toggleMobileNav()">Forfaits à venir</a>
       <a href="#faq" onclick="toggleMobileNav()">FAQ</a>
       <a href="#carrieres" onclick="toggleMobileNav()">Carrières</a>
@@ -259,10 +259,10 @@
       </div>
       <div class="trk" id="trk">
         <div class="trk-head">
-          <div><span class="trk-lbl">Suivi de livraison</span><span class="trk-num">GKX-1042</span></div>
+          <div><span class="trk-lbl">Suivi de votre service</span><span class="trk-num">Ménage · GK-1042</span></div>
           <span class="trk-status" id="trk-status">En route</span>
         </div>
-        <!-- État statique = livraison à mi-chemin ; le script (bas de page) rejoue le trajet complet -->
+        <!-- État statique = équipe à mi-chemin ; le script (bas de page) rejoue le trajet complet -->
         <svg class="trk-map" viewBox="0 0 440 120">
           <path d="M-10 22 C 110 8, 250 34, 450 14" fill="none" stroke="#dbe4fb" stroke-width="10" stroke-linecap="round"/>
           <path id="trk-route" d="M396 84 C 340 84, 300 44, 240 56 C 180 68, 120 34, 48 48" fill="none" stroke="#b9c1d1" stroke-width="2" stroke-dasharray="6 6"/>
@@ -277,10 +277,10 @@
           <text x="48" y="72" font-family="Archivo, sans-serif" font-size="11.5" fill="#636a78">Jonquière</text>
         </svg>
         <ol class="trk-steps" id="trk-steps">
-          <li class="done"><span>Reçue</span><time>9 h 12</time></li>
-          <li class="done"><span>En préparation</span><time>10 h 40</time></li>
+          <li class="done"><span>Demande reçue</span><time>9 h 12</time></li>
+          <li class="done"><span>Confirmée</span><time>10 h 40</time></li>
           <li class="now"><span>En route</span><time>13 h 05</time></li>
-          <li><span>Livrée</span><time>vers 17 h</time></li>
+          <li><span>Terminé</span><time>vers 17 h</time></li>
         </ol>
       </div>
     </div>
@@ -352,16 +352,16 @@
 
 <section class="why">
   <div data-reveal>
-    <h2 style="font-size:clamp(28px,3.6vw,42px);font-weight:500;margin-bottom:32px;max-width:480px;">À l'heure, bien protégé, prix écrit d'avance</h2>
+    <h2 style="font-size:clamp(28px,3.6vw,42px);font-weight:500;margin-bottom:32px;max-width:480px;">À l'heure, travail soigné, prix écrit d'avance</h2>
     <div class="why-list">
       <div class="why-item">
-        <div><h3>Ponctualité</h3><p>On respecte l'heure convenue, à chaque livraison et chaque rendez-vous.</p></div>
+        <div><h3>Ponctualité</h3><p>On respecte l'heure convenue, à chaque rendez-vous, quel que soit le service.</p></div>
       </div>
       <div class="why-item">
-        <div><h3>Travail soigné</h3><p>Matériel de protection pour vos meubles, et vos biens assurés en cas de bris.</p></div>
+        <div><h3>Travail soigné</h3><p>Le bon équipement pour chaque travail, et vos biens assurés en cas de bris.</p></div>
       </div>
       <div class="why-item">
-        <div><h3>Prix transparents</h3><p>Déménagement à 140&nbsp;$ de l'heure avant taxes pour 2 déménageurs et le camion, minimum 2&nbsp;h. Couvertures et film plastique compris. Exemples dans Saguenay : un 3&nbsp;½ prend habituellement 3 à 4&nbsp;h (420&nbsp;$ à 560&nbsp;$ avant taxes), un 4&nbsp;½ 4 à 5&nbsp;h (560&nbsp;$ à 700&nbsp;$ avant taxes), un 5&nbsp;½ 6 à 7&nbsp;h (840&nbsp;$ à 980&nbsp;$ avant taxes). Taux et heures prévues écrits dans la soumission, avant de commencer. <b>Garantie d'heures :</b> si le déménagement dépasse de plus d'une heure les heures prévues dans votre soumission, les heures en trop ne sont pas facturées (sauf si des meubles s'ajoutent à ceux de la soumission). <a class="inline-link" href="demenagement-saguenay#prix">Voir le détail des prix</a> ou <a class="inline-link" href="/?service=demenagement#inventaire" onclick="openInventaire();return false;">faire mon inventaire de meubles (2 min)</a></p></div>
+        <div><h3>Prix transparents</h3><p>Le taux et le temps prévu sont écrits dans votre soumission avant de commencer, pour chaque service. Exemple : déménagement à 140&nbsp;$ de l'heure avant taxes pour 2 déménageurs et le camion, avec garantie d'heures. <a class="inline-link" href="demenagement-saguenay#prix">Voir les prix du déménagement</a></p></div>
       </div>
     </div>
   </div>
@@ -406,7 +406,10 @@
     <button class="filter-btn active" data-filter="tout" aria-pressed="true">Tout</button>
     <button class="filter-btn" data-filter="livraison" aria-pressed="false">Livraison</button>
     <button class="filter-btn" data-filter="demenagement" aria-pressed="false">Déménagement</button>
+    <button class="filter-btn" data-filter="menage" aria-pressed="false">Ménage</button>
     <button class="filter-btn" data-filter="auto" aria-pressed="false">Auto</button>
+    <button class="filter-btn" data-filter="exterieur" aria-pressed="false">Jardinage &amp; déneigement</button>
+    <button class="filter-btn" data-filter="maritime" aria-pressed="false">Maritime</button>
   </div>
   <div class="work-grid" data-reveal>
 
@@ -436,6 +439,19 @@
       </div>
     </div>
 
+    <div class="work-card" data-cat="menage">
+      <div class="work-visual">
+        <!-- Image générée (Higgsfield) : remplacer par une vraie photo du même nom -->
+        <img src="illustrations/men-hero.webp" alt="Deux employés de GK Cleaning Services : l'une essuie une table basse, l'autre passe l'aspirateur dans un salon" loading="lazy" width="1200" height="679" style="width:100%;height:100%;object-fit:cover">
+      </div>
+      <div class="work-info">
+        <span class="cat">Entretien ménager</span>
+        <h3>Entretien ménager</h3>
+        <p>GK Cleaning Services : maisons, condos et bureaux, après construction et après déménagement. <a href="menage-saguenay" class="inline-link">Tout sur le ménage</a></p>
+        <ul class="work-tags"><li>Résidentiel</li><li>Commercial</li><li>Après construction</li><li>Après déménagement</li></ul>
+      </div>
+    </div>
+
     <div class="work-card" data-cat="auto">
       <div class="work-visual mec-bg">
         <!-- Image générée (Higgsfield) : remplacer par une vraie photo du même nom -->
@@ -459,6 +475,45 @@
         <h3>Détaillage intérieur &amp; extérieur</h3>
         <p>Lavage complet, polissage carrosserie, traitement cuir, désinfection de l'intérieur. <a href="detaillage-saguenay" class="inline-link">Tout sur le détaillage</a></p>
         <ul class="work-tags"><li>Intérieur</li><li>Extérieur</li><li>Polissage</li><li>Protection</li></ul>
+      </div>
+    </div>
+
+    <div class="work-card" data-cat="exterieur">
+      <div class="work-visual">
+        <!-- Image générée (Higgsfield) : remplacer par une vraie photo du même nom -->
+        <img src="illustrations/jar-hero.webp" alt="Pelouse tondue et plates-bandes fleuries devant une maison, jardinage à venir" loading="lazy" width="1200" height="679" style="width:100%;height:100%;object-fit:cover">
+      </div>
+      <div class="work-info">
+        <span class="cat">Jardinage · bientôt</span>
+        <h3>Jardinage</h3>
+        <p>Tonte de pelouse, entretien des plates-bandes, aménagement paysager et nettoyage de terrain. <a href="jardinage-saguenay" class="inline-link">Tout sur le jardinage</a></p>
+        <ul class="work-tags"><li>Tonte</li><li>Plates-bandes</li><li>Aménagement</li><li>Nettoyage</li></ul>
+      </div>
+    </div>
+
+    <div class="work-card" data-cat="exterieur">
+      <div class="work-visual">
+        <!-- Image générée (Higgsfield) : remplacer par une vraie photo du même nom -->
+        <img src="illustrations/den-hero.webp" alt="Tracteur souffleur qui déneige une entrée de maison au petit matin, déneigement à venir" loading="lazy" width="1200" height="679" style="width:100%;height:100%;object-fit:cover">
+      </div>
+      <div class="work-info">
+        <span class="cat">Déneigement · hiver 2027-2028</span>
+        <h3>Déneigement</h3>
+        <p>Contrat de saison pour vos entrées et stationnements, passage après chaque chute de neige. <a href="deneigement-saguenay" class="inline-link">Tout sur le déneigement</a></p>
+        <ul class="work-tags"><li>Résidentiel</li><li>Commercial</li><li>Contrat de saison</li></ul>
+      </div>
+    </div>
+
+    <div class="work-card" data-cat="maritime">
+      <div class="work-visual">
+        <!-- Image générée (Higgsfield) : remplacer par une vraie photo du même nom -->
+        <img src="illustrations/mar-hero.webp" alt="Employé qui ferme un conteneur maritime chargé sur un camion, expédition maritime à venir" loading="lazy" width="1200" height="679" style="width:100%;height:100%;object-fit:cover">
+      </div>
+      <div class="work-info">
+        <span class="cat">Expédition maritime · bientôt</span>
+        <h3>Expédition maritime</h3>
+        <p>Effets personnels, véhicules et marchandises en conteneur, du Canada vers l'étranger, avec suivi en ligne. <a href="expedition-maritime-saguenay" class="inline-link">Tout sur l'expédition</a></p>
+        <ul class="work-tags"><li>Effets personnels</li><li>Véhicules</li><li>Conteneur</li><li>Suivi en ligne</li></ul>
       </div>
     </div>
 
@@ -929,7 +984,7 @@
   if(document.readyState === 'complete') start(); else window.addEventListener('load', start);
 })();
 
-/* ── HERO : la carte de suivi rejoue une livraison complète, une seule fois ── */
+/* ── HERO : la carte de suivi rejoue un service complet (équipe en route puis travail terminé), une seule fois ── */
 (function(){
   var card = document.getElementById('trk');
   if(!card || !window.requestAnimationFrame) return;
@@ -942,14 +997,14 @@
   function setStatus(txt, cls){ status.textContent = txt; status.className = 'trk-status' + (cls ? ' ' + cls : ''); }
   function delivered(){
     step(4); steps[3].className = 'now ok'; steps[3].querySelector('time').textContent = '16 h 48';
-    setStatus('Livrée', 'ok'); dest.setAttribute('fill', '#1657ff'); dest.setAttribute('stroke', '#1657ff');
+    setStatus('Terminé', 'ok'); dest.setAttribute('fill', '#1657ff'); dest.setAttribute('stroke', '#1657ff');
     card.classList.add('arrived'); // halo et camion s'effacent en douceur, l'épingle bleue prend le relais
     setTimeout(function(){ card.classList.remove('moving'); }, 300);
   }
   if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ at(1); delivered(); return; }
 
-  // Départ caché sous le préchargeur : camion à Chicoutimi, colis en préparation
-  at(0); step(1); setStatus('En préparation');
+  // Départ caché sous le préchargeur : équipe à Chicoutimi, rendez-vous confirmé
+  at(0); step(1); setStatus('Confirmée');
   function drive(){
     setTimeout(function(){
       step(2); setStatus('En route'); card.classList.add('moving');
