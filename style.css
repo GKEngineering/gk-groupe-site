@@ -623,6 +623,9 @@
     padding:40px 32px 32px;display:flex;flex-direction:column;position:relative;
   }
   .pack-card.featured{border:2px solid var(--blue);z-index:1;}
+  /* photo en haut de carte, bord à bord (annule le padding de la carte) */
+  .pack-img{display:block;width:calc(100% + 64px);max-width:none;height:170px;object-fit:cover;margin:-40px -32px 26px;border-radius:calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;}
+  .pack-card.featured .pack-img{width:calc(100% + 64px);border-radius:calc(var(--radius) - 2px) calc(var(--radius) - 2px) 0 0;}
   .pack-badge{
     position:absolute;top:-15px;left:50%;transform:translateX(-50%);
     background:var(--blue);color:#fff;font-family:'Archivo',sans-serif;font-size:12px;font-weight:600;
