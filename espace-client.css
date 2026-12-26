@@ -31,6 +31,11 @@
 .ec-textbtn:hover{text-decoration:underline;}
 .ec-textbtn.ec-danger{color:#d12c2c;}
 .ec-auth-title{font-size:24px;margin-bottom:2px;}
+.ec-oauth-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:15px;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s;}
+.ec-oauth-btn:hover{border-color:#b9bfcc;background:#fafbfc;}
+.ec-oauth-btn:disabled{opacity:.6;cursor:wait;}
+.ec-oauth-btn svg{width:20px;height:20px;flex-shrink:0;}
+.ec-form .ec-divider{margin:18px 0 4px;}
 .ec-switch{margin-top:6px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:13.5px;color:#5b6270;}
 .ec-form .ec-switch .ec-textbtn{display:inline;margin:0;padding:6px 2px;}
 .ec-form .ec-textbtn{display:block;margin:10px auto 0;}

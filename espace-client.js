@@ -143,6 +143,18 @@ function mesurer(evenement, params){
     }).finally(function(){ busy(form, false); });
   });
 
+  // Connexion Google : redirige vers Google puis revient ici ; la session est lue au retour
+  $$('[data-oauth]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      btn.disabled = true;
+      try { if(location.hash === '#reserver') localStorage.setItem('gk-apres-inscription', 'reserver'); } catch(err){}
+      sb.auth.signInWithOAuth({ provider: btn.dataset.oauth, options: { redirectTo: location.origin + location.pathname } })
+        .then(function(res){
+          if(res.error){ setMsg($('#auth-msg'), authError(res.error), true); btn.disabled = false; }
+        });
+    });
+  });
+
   // Renvoyer le lien de confirmation (Supabase limite la fréquence : le message d'erreur s'affiche alors)
   var emailInscrit = '';
   $('#btn-resend').addEventListener('click', function(){
@@ -230,11 +242,38 @@ function mesurer(evenement, params){
         $('#adm-name').textContent = res.data.nom_complet || user.email;
         show('view-admin'); loadAdmin(); return;
       }
+      // Compte Google : ni téléphone ni nom_complet dans les métadonnées, on les demande une fois
+      if(!meta.telephone) return askProfil(user, apres);
       show('view-app');
       $('#resa-date').min = dateLocale(1);
       loadAll();
       if(location.hash === '#reserver' || apres === 'reserver') goTab('reserver');
     });
+  }
+
+  function askProfil(user, apres){
+    var meta = user.user_metadata || {};
+    $('#pf-name').value = meta.nom_complet || meta.full_name || meta.name || '';
+    show('view-profil');
+    var form = $('#form-profil');
+    form.onsubmit = function(e){
+      e.preventDefault();
+      var nom = $('#pf-name').value.trim(), tel = $('#pf-phone').value.trim();
+      busy(form, true);
+      // Métadonnées (lues partout comme pour l'inscription par courriel) + table profiles (lue par l'admin)
+      sb.auth.updateUser({ data: { nom_complet: nom, telephone: tel } }).then(function(res){
+        if(res.error) throw res.error;
+        return sb.from('profiles').update({ nom_complet: nom, telephone: tel }).eq('id', user.id).then(function(r){
+          if(r.error) throw r.error;
+          return res.data.user;
+        });
+      }).then(function(u){
+        if(apres) try { localStorage.setItem('gk-apres-inscription', apres); } catch(err){}
+        state.user = null;
+        enterApp(u);
+      }).catch(function(err){ setMsg($('#profil-msg'), authError(err), true); })
+        .finally(function(){ busy(form, false); });
+    };
   }
 
   function goTab(name){

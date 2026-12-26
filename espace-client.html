@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=202612261400">
-<link rel="stylesheet" href="espace-client.css?v=202612261200">
+<link rel="stylesheet" href="espace-client.css?v=202612261500">
 <script>/* Actualiser la page ramène toujours en haut (les liens #section et le bouton Retour gardent leur position) */if((performance.getEntriesByType('navigation')[0]||{}).type==='reload'){history.scrollRestoration='manual';addEventListener('load',function(){scrollTo({top:0,behavior:'instant'});});}</script>
 </head>
 <body class="ec-body">
@@ -63,6 +63,8 @@
     <div class="ec-card ec-auth-card">
       <form id="form-login" class="ec-form" data-auth-panel="login">
         <h2 class="ec-auth-title">Connexion</h2>
+        <button type="button" class="ec-oauth-btn" data-oauth="google"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.7V6.6h-4a12 12 0 0 0 0 10.9l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg>Continuer avec Google</button>
+        <div class="ec-divider"><span>ou avec votre courriel</span></div>
         <div class="fg"><label for="login-email">Courriel</label><input id="login-email" type="email" autocomplete="email" required></div>
         <div class="fg"><label for="login-pass">Mot de passe</label><div class="ec-pass"><input id="login-pass" type="password" autocomplete="current-password" required><button type="button" class="ec-eye" data-eye aria-label="Afficher le mot de passe" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
         <button type="submit" class="form-submit">Se connecter</button>
@@ -72,6 +74,8 @@
 
       <form id="form-signup" class="ec-form" data-auth-panel="signup" hidden>
         <h2 class="ec-auth-title">Créer un compte</h2>
+        <button type="button" class="ec-oauth-btn" data-oauth="google"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.7V6.6h-4a12 12 0 0 0 0 10.9l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg>S'inscrire avec Google</button>
+        <div class="ec-divider"><span>ou avec votre courriel</span></div>
         <div class="fg"><label for="su-name">Nom complet</label><input id="su-name" type="text" autocomplete="name" required></div>
         <div class="fg"><label for="su-phone">Téléphone</label><input id="su-phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="su-phone-aide"><span class="ec-help" id="su-phone-aide">Pour confirmer l'heure de votre rendez-vous.</span></div>
         <div class="fg"><label for="su-email">Courriel</label><input id="su-email" type="email" autocomplete="email" required><button type="button" class="ec-textbtn ec-typo" id="su-email-typo" hidden></button></div>
@@ -105,6 +109,20 @@
         <button type="submit" class="form-submit">Enregistrer</button>
       </form>
       <p class="ec-msg" id="reset-msg" role="status"></p>
+    </div>
+  </section>
+
+  <!-- ── Compléter le profil (compte Google : pas de téléphone fourni) ── -->
+  <section class="ec-view" id="view-profil" hidden>
+    <div class="ec-card ec-narrow">
+      <h2>Compléter votre profil</h2>
+      <p class="ec-muted">Une seule fois : votre téléphone sert à confirmer l'heure de vos rendez-vous.</p>
+      <form id="form-profil" class="ec-form">
+        <div class="fg"><label for="pf-name">Nom complet</label><input id="pf-name" type="text" autocomplete="name" required></div>
+        <div class="fg"><label for="pf-phone">Téléphone</label><input id="pf-phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+        <button type="submit" class="form-submit">Continuer</button>
+      </form>
+      <p class="ec-msg" id="profil-msg" role="status"></p>
     </div>
   </section>
 
@@ -423,6 +441,6 @@
 <script src="consent.js?v=202612070200"></script>
 <script src="supabase-config.js?v=202611211200"></script>
 <script src="vehicules.js?v=202612062400"></script>
-<script src="espace-client.js?v=202612261200"></script>
+<script src="espace-client.js?v=202612261500"></script>
 </body>
 </html>
