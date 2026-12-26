@@ -12,9 +12,9 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=202612201400">
+<link rel="stylesheet" href="style.css?v=202612251900">
 <!-- Animations Motion (animations.js) : cache les éléments avant leur entrée ; sécurité : tout réapparaît après 3 s si le script n'a pas chargé -->
-<style>.mo .hero-bar,.mo .hero-top .lede,.mo .hero-cta>*,.mo .hero-info,.mo .hero-panel,.mo .hero-visual .trk,.mo .pack-grid>*,.mo .work-grid>*,.mo .ref-row>*,.mo .career-grid>*,.mo .stat-card li{opacity:0}</style>
+<style>.mo .pack-grid>*,.mo .work-grid>*,.mo .ref-row>*,.mo .career-grid>*,.mo .stat-card li{opacity:0}</style>
 <script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('mo');setTimeout(function(){if(!window.Motion)document.documentElement.classList.remove('mo')},3000)}</script>
 
 
@@ -162,7 +162,7 @@
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <script>/* Actualiser la page ramène toujours en haut (les liens #section et le bouton Retour gardent leur position) */if((performance.getEntriesByType('navigation')[0]||{}).type==='reload'){history.scrollRestoration='manual';addEventListener('load',function(){scrollTo({top:0,behavior:'instant'});});}</script>
 </head>
 <body>
@@ -211,17 +211,40 @@
   <button onclick="openModal('soumission')" class="mcb-btn mcb-quote"> Soumission gratuite</button>
 </div>
 
-<section class="hero" id="contenu" tabindex="-1">
-  <div class="route-track" aria-hidden="true">
-    <svg viewBox="0 0 1200 700" preserveAspectRatio="none">
-      <path class="route-line" d="M -50 600 C 250 500, 350 650, 600 500 S 950 250, 1300 350"/>
-    </svg>
+<section class="hp" id="contenu" tabindex="-1">
+  <!-- Haut de page inspiré de « Wild Pil » (MotionSites) : un trait entre G et K s'ouvre en pilule sur nos services -->
+  <div class="hp-bg" aria-hidden="true">
+    <svg viewBox="0 0 2200 900" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-linecap="round"><path d="M-200 900 C -40 620, 260 420, 520 -60" stroke-width="1.2" stroke-opacity="0.7"/><path d="M-50 900 C 110 612, 410 426, 670 -60" stroke-width="2.4" stroke-opacity="0.55"/><path d="M100 900 C 260 604, 560 432, 820 -60" stroke-width="1.6" stroke-opacity="0.85"/><path d="M250 900 C 410 596, 710 438, 970 -60" stroke-width="3.2" stroke-opacity="0.6"/><path d="M400 900 C 560 588, 860 444, 1120 -60" stroke-width="1.4" stroke-opacity="0.75"/><path d="M550 900 C 710 580, 1010 450, 1270 -60" stroke-width="2.8" stroke-opacity="0.55"/><path d="M700 900 C 860 572, 1160 456, 1420 -60" stroke-width="1.8" stroke-opacity="0.8"/><path d="M850 900 C 1010 564, 1310 462, 1570 -60" stroke-width="3.9" stroke-opacity="0.6"/><path d="M1000 900 C 1160 556, 1460 468, 1720 -60" stroke-width="1.3" stroke-opacity="0.7"/><path d="M1150 900 C 1310 548, 1610 474, 1870 -60" stroke-width="2.2" stroke-opacity="0.85"/><path d="M1300 900 C 1460 540, 1760 480, 2020 -60" stroke-width="1.7" stroke-opacity="0.55"/><path d="M1450 900 C 1610 532, 1910 486, 2170 -60" stroke-width="3.0" stroke-opacity="0.65"/><path d="M1600 900 C 1760 524, 2060 492, 2320 -60" stroke-width="1.5" stroke-opacity="0.8"/><path d="M1750 900 C 1910 516, 2210 498, 2470 -60" stroke-width="2.6" stroke-opacity="0.6"/><path d="M1900 900 C 2060 508, 2360 504, 2620 -60" stroke-width="2.0" stroke-opacity="0.75"/></svg>
   </div>
 
-  <div class="hero-top">
-    <div>
+  <ul class="hp-top hero-info">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+15814470086">581-447-0086</a></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Saguenay–Lac-Saint-Jean</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>7&nbsp;jours sur&nbsp;7</li>
+  </ul>
+
+  <div class="hp-word">
+    <span class="hp-l" aria-hidden="true">G</span>
+    <div class="hp-pill" id="hp-pill">
+      <div class="hp-media" aria-hidden="true">
+          <figure class="hp-slide on"><img src="illustrations/men-hero.webp" fetchpriority="high" alt="" width="1200" height="679"><figcaption>Entretien ménager</figcaption></figure>
+          <figure class="hp-slide"><img data-src="illustrations/livraison.webp" alt="" width="1200" height="679"><figcaption>Livraison</figcaption></figure>
+          <figure class="hp-slide"><img data-src="illustrations/demenagement.webp" alt="" width="1200" height="679"><figcaption>Déménagement</figcaption></figure>
+          <figure class="hp-slide"><img data-src="illustrations/service-auto.webp" alt="" width="1200" height="679"><figcaption>Service auto · printemps 2027</figcaption></figure>
+          <figure class="hp-slide"><img data-src="illustrations/detaillage.webp" alt="" width="1200" height="679"><figcaption>Détaillage auto · bientôt</figcaption></figure>
+          <figure class="hp-slide"><img data-src="illustrations/jar-hero.webp" alt="" width="1200" height="679"><figcaption>Jardinage · bientôt</figcaption></figure>
+          <figure class="hp-slide"><img data-src="illustrations/den-hero.webp" alt="" width="1200" height="679"><figcaption>Déneigement · hiver 2027-2028</figcaption></figure>
+          <figure class="hp-slide"><img data-src="illustrations/mar-hero.webp" alt="" width="1200" height="679"><figcaption>Expédition maritime · bientôt</figcaption></figure>
+      </div>
+      <span class="hp-line"></span>
+      <button type="button" class="hp-pause" id="hp-pause" aria-label="Mettre le diaporama en pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
+    </div>
+    <span class="hp-l" aria-hidden="true">K</span>
+  </div>
+
+  <div class="hp-foot">
+    <div class="hp-text">
       <h1>Tous vos services au Saguenay, une seule équipe</h1>
-      <span class="hero-bar" aria-hidden="true"></span>
       <ul class="hero-services" aria-label="Nos services">
         <li><a href="livraison-saguenay" class="hs-on">Livraison</a></li>
         <li><a href="demenagement-saguenay" class="hs-on">Déménagement</a></li>
@@ -232,59 +255,13 @@
         <li><a href="deneigement-saguenay" class="hs-soon">Déneigement <span>bientôt</span></a></li>
         <li><a href="expedition-maritime-saguenay" class="hs-soon">Expédition maritime <span>bientôt</span></a></li>
       </ul>
-      <div class="hero-cta">
-        <button type="button" onclick="openModal('soumission')" class="btn-primary">Recevoir ma soumission gratuite</button>
-        <a href="espace-client#reserver" class="btn-primary btn-primary-outline">Réserver en ligne</a>
-      </div>
-      <!-- Disposition inspirée de 21st.dev/@ravikatiyar162/components/hero-section-2 -->
-      <ul class="hero-info">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+15814470086">581-447-0086</a></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Saguenay–Lac-Saint-Jean</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>7&nbsp;jours sur&nbsp;7</li>
-      </ul>
     </div>
-
-    <div class="hero-visual" aria-hidden="true">
-      <!-- Diaporama de tous les services : les photos suivantes se chargent après la page (script en bas) -->
-      <div class="hero-panel">
-        <figure class="hero-slide on"><img src="illustrations/demenagement.webp" fetchpriority="high" alt="" width="1200" height="679" style="object-position:0 50%"><figcaption>Déménagement</figcaption></figure>
-        <figure class="hero-slide"><img data-src="illustrations/livraison.webp" alt="" width="1200" height="679"><figcaption>Livraison</figcaption></figure>
-        <figure class="hero-slide"><img data-src="illustrations/men-hero.webp" alt="" width="1200" height="679"><figcaption>Entretien ménager</figcaption></figure>
-        <figure class="hero-slide"><img data-src="illustrations/service-auto.webp" alt="" width="1200" height="679"><figcaption>Service auto · printemps 2027</figcaption></figure>
-        <figure class="hero-slide"><img data-src="illustrations/detaillage.webp" alt="" width="1200" height="679"><figcaption>Détaillage auto · bientôt</figcaption></figure>
-        <figure class="hero-slide"><img data-src="illustrations/jar-hero.webp" alt="" width="1200" height="679"><figcaption>Jardinage · bientôt</figcaption></figure>
-        <figure class="hero-slide"><img data-src="illustrations/den-hero.webp" alt="" width="1200" height="679"><figcaption>Déneigement · hiver 2027-2028</figcaption></figure>
-        <figure class="hero-slide"><img data-src="illustrations/mar-hero.webp" alt="" width="1200" height="679"><figcaption>Expédition maritime · bientôt</figcaption></figure>
-      </div>
-      <div class="trk" id="trk">
-        <div class="trk-head">
-          <div><span class="trk-lbl">Suivi · Ménage</span><span class="trk-num">GK-1042</span></div>
-          <span class="trk-status" id="trk-status">En route</span>
-        </div>
-        <!-- État statique = équipe à mi-chemin ; le script (bas de page) rejoue le trajet complet -->
-        <svg class="trk-map" viewBox="0 0 440 120">
-          <path d="M-10 22 C 110 8, 250 34, 450 14" fill="none" stroke="#dbe4fb" stroke-width="10" stroke-linecap="round"/>
-          <path id="trk-route" d="M396 84 C 340 84, 300 44, 240 56 C 180 68, 120 34, 48 48" fill="none" stroke="#b9c1d1" stroke-width="2" stroke-dasharray="6 6"/>
-          <path id="trk-done" d="M396 84 C 340 84, 300 44, 240 56 C 180 68, 120 34, 48 48" fill="none" stroke="#1657ff" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0.5"/>
-          <circle cx="396" cy="84" r="4" fill="#1b2233"/>
-          <circle id="trk-dest" cx="48" cy="48" r="5" fill="#fff" stroke="#1b2233" stroke-width="2"/>
-          <g id="trk-truck" transform="translate(240 56)">
-            <circle class="trk-halo" r="10" fill="#1657ff" fill-opacity=".14"/>
-            <circle r="5" fill="#1657ff"/>
-          </g>
-          <text x="396" y="106" text-anchor="end" font-family="Archivo, sans-serif" font-size="11.5" fill="#636a78">Chicoutimi</text>
-          <text x="48" y="72" font-family="Archivo, sans-serif" font-size="11.5" fill="#636a78">Jonquière</text>
-        </svg>
-        <ol class="trk-steps" id="trk-steps">
-          <li class="done"><span>Demande reçue</span><time>9 h 12</time></li>
-          <li class="done"><span>Confirmée</span><time>10 h 40</time></li>
-          <li class="now"><span>En route</span><time>13 h 05</time></li>
-          <li><span>Terminé</span><time>vers 17 h</time></li>
-        </ol>
-      </div>
+    <span class="hp-rule" aria-hidden="true"></span>
+    <div class="hp-cta">
+      <button type="button" onclick="openModal('soumission')" class="btn-primary">Recevoir ma soumission gratuite</button>
+      <a href="espace-client#reserver" class="btn-primary btn-primary-outline">Réserver en ligne</a>
     </div>
   </div>
-
 </section>
 
 <section id="services" class="portfolio">
@@ -919,76 +896,74 @@
   else setTimeout(hide, 250);
 })();
 
-/* ── HERO : diaporama des services, une photo toutes les 4 s (arrêt au survol, aucun défilement si mouvement réduit) ── */
+/* ── HERO : un trait entre G et K s'ouvre en pilule (2,1 s), puis la pilule fait défiler nos services ── */
 (function(){
-  var slides = document.querySelectorAll('.hero-slide');
-  if(slides.length < 2 || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-  var i = 0, paused = false, panel = slides[0].parentNode;
-  function start(){
+  var pill = document.getElementById('hp-pill');
+  if(!pill) return;
+  var hp = pill.closest('.hp'), word = pill.parentNode, btn = document.getElementById('hp-pause');
+  var slides = pill.querySelectorAll('.hp-slide'), i = 0;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var paused = reduce, timer = null;
+
+  // Diaporama : une photo toutes les 3,5 s, bouton pause (contenu qui bouge plus de 5 s)
+  function setPaused(v){
+    paused = v; hp.classList.toggle('hp-paused', v);
+    btn.setAttribute('aria-label', v ? 'Relancer le diaporama' : 'Mettre le diaporama en pause');
+    btn.innerHTML = v ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>';
+  }
+  btn.addEventListener('click', function(){ setPaused(!paused); });
+  if(reduce) setPaused(true);
+  function startSlides(){
     slides.forEach(function(f){ var im = f.querySelector('img[data-src]'); if(im){ im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); } });
-    setInterval(function(){
+    if(timer) return;
+    timer = setInterval(function(){
       if(paused || document.hidden) return;
       slides[i].classList.remove('on'); i = (i + 1) % slides.length; slides[i].classList.add('on');
-    }, 4000);
+    }, 3500);
   }
-  panel.addEventListener('mouseenter', function(){ paused = true; });
-  panel.addEventListener('mouseleave', function(){ paused = false; });
-  if(document.readyState === 'complete') start(); else window.addEventListener('load', start);
-})();
+  if(document.readyState === 'complete') startSlides(); else window.addEventListener('load', startSlides);
 
-/* ── HERO : la carte de suivi rejoue un service complet, puis passe au suivant (ménage, livraison, déménagement) ── */
-(function(){
-  var card = document.getElementById('trk');
-  if(!card || !window.requestAnimationFrame) return;
-  var route = document.getElementById('trk-route'), done = document.getElementById('trk-done');
-  var truck = document.getElementById('trk-truck'), dest = document.getElementById('trk-dest');
-  var status = document.getElementById('trk-status'), steps = document.querySelectorAll('#trk-steps li');
-  var lbl = card.querySelector('.trk-lbl'), num = card.querySelector('.trk-num'), lastLbl = steps[3].querySelector('span'), lastTime = steps[3].querySelector('time');
-  var services = [
-    { nom: 'Ménage', no: 'GK-1042', fin: 'Terminé', h: '16 h 48' },
-    { nom: 'Livraison', no: 'GK-1043', fin: 'Livrée', h: '15 h 22' },
-    { nom: 'Déménagement', no: 'GK-1044', fin: 'Terminé', h: '17 h 05' }
-  ], k = 0;
-  var len = route.getTotalLength();
-  function at(p){ var pt = route.getPointAtLength(len * p); truck.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1) + ')'); done.setAttribute('stroke-dashoffset', (1 - p).toFixed(4)); }
-  function step(i){ steps.forEach(function(li, n){ li.className = n < i ? 'done' : (n === i ? 'now' : ''); }); }
-  function setStatus(txt, cls){ status.textContent = txt; status.className = 'trk-status' + (cls ? ' ' + cls : ''); }
-  function show(svc){ lbl.textContent = 'Suivi · ' + svc.nom; num.textContent = svc.no; lastLbl.textContent = svc.fin; lastTime.textContent = 'vers 17 h'; }
-  function delivered(){
-    var svc = services[k];
-    step(4); steps[3].className = 'now ok'; lastTime.textContent = svc.h;
-    setStatus(svc.fin, 'ok'); dest.setAttribute('fill', '#1657ff'); dest.setAttribute('stroke', '#1657ff');
-    card.classList.add('arrived'); // halo et camion s'effacent en douceur, l'épingle bleue prend le relais
-    setTimeout(function(){ card.classList.remove('moving'); }, 300);
-  }
-  function reset(){
-    show(services[k]); card.classList.remove('arrived');
-    dest.setAttribute('fill', '#fff'); dest.setAttribute('stroke', '#1b2233');
-    at(0); step(1); setStatus('Confirmée');
-  }
-  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ show(services[0]); at(1); delivered(); return; }
+  if(reduce || !pill.animate) return;  // état final affiché tel quel
 
-  // Départ caché sous le préchargeur : équipe à Chicoutimi, rendez-vous confirmé
-  reset();
-  function drive(){
-    setTimeout(function(){
-      step(2); setStatus('En route'); card.classList.add('moving');
-      var t0 = null, dur = 2600;
-      (function frame(now){
-        if(t0 === null) t0 = now;
-        var x = Math.min((now - t0) / dur, 1);
-        var p = x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; // ease-in-out doux : démarre et freine sans temps mort
-        at(p);
-        if(p < .985) requestAnimationFrame(frame);
-        else { at(1); delivered(); setTimeout(function(){ k = (k + 1) % services.length; reset(); drive(); }, 3200); }
-      })(performance.now());
-    }, 1100);
+  var D = 2100, anims = [];
+  var phone = window.matchMedia && matchMedia('(max-width:720px)').matches;
+  function a(el, frames, opts){ if(el) anims.push(el.animate(frames, Object.assign({duration:D, fill:'both'}, opts || {}))); }
+  if(phone){
+    // Téléphone : la pilule s'ouvre en hauteur, un trait horizontal part du centre
+    var H = pill.offsetHeight;
+    a(pill, [
+      {height:'1.5px', clipPath:'inset(0 50%)', offset:0},
+      {height:'1.5px', clipPath:'inset(0 0%)', offset:.14, easing:'cubic-bezier(.5,0,.3,1)'},
+      {height:(H * .10) + 'px', clipPath:'inset(0 0%)', offset:.30, easing:'cubic-bezier(.45,0,.3,1)'},
+      {height:(H * .55) + 'px', clipPath:'inset(0 0%)', offset:.58, easing:'cubic-bezier(.4,0,.2,1)'},
+      {height:H + 'px', clipPath:'inset(0 0%)', offset:1}
+    ]);
+    a(word, [{rowGap:'.03em', offset:0}, {rowGap:'.03em', offset:.14}, {rowGap:'.1em', offset:1}]);
+  } else {
+    // Ordinateur : trait (0,012 em), fente (0,16), cercle (1,81), pilule (3,62)
+    var W = getComputedStyle(pill).width;
+    a(pill, [
+      {width:'.012em', clipPath:'inset(50% 0)', offset:0},
+      {width:'.012em', clipPath:'inset(0% 0)', offset:.14, easing:'cubic-bezier(.5,0,.3,1)'},
+      {width:'.16em', clipPath:'inset(0% 0)', offset:.30, easing:'cubic-bezier(.45,0,.3,1)'},
+      {width:'1.81em', clipPath:'inset(0% 0)', offset:.58, easing:'cubic-bezier(.4,0,.2,1)'},
+      {width:W, clipPath:'inset(0% 0)', offset:1}
+    ]);
+    a(word, [{columnGap:'.026em', offset:0}, {columnGap:'.026em', offset:.14}, {columnGap:'.05em', offset:.58}, {columnGap:'.085em', offset:1}]);
   }
-  // Ne démarre que si la carte est à l'écran (sinon le visiteur raterait la scène)
-  if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); drive(); } }, {threshold:.5});
-    io.observe(card);
-  } else drive();
+  a(pill.querySelector('.hp-line'), [{opacity:1, offset:0}, {opacity:1, offset:.14}, {opacity:0, offset:.30}, {opacity:0, offset:1}]);
+  a(hp.querySelector('.hp-bg'), [{opacity:0, offset:0}, {opacity:0, offset:.45}, {opacity:1, offset:.78}, {opacity:1, offset:1}]);
+  a(hp.querySelector('.hp-top'), [{opacity:0, transform:'translateY(-140%)', offset:0}, {opacity:0, transform:'translateY(-140%)', offset:.50, easing:'cubic-bezier(.2,.8,.2,1)'}, {opacity:1, transform:'none', offset:.86}, {opacity:1, transform:'none', offset:1}]);
+  a(hp.querySelector('.hp-foot'), [{opacity:0, transform:'translateY(48px)', offset:0}, {opacity:0, transform:'translateY(48px)', offset:.52, easing:'cubic-bezier(.2,.8,.2,1)'}, {opacity:1, transform:'none', offset:.90}, {opacity:1, transform:'none', offset:1}]);
+  a(hp.querySelector('.hp-rule'), [{transform:'scaleX(0)', offset:0}, {transform:'scaleX(0)', offset:.40}, {transform:'scaleX(1)', offset:.95}, {transform:'scaleX(1)', offset:1}]);
+  a(btn, [{opacity:0, offset:0}, {opacity:0, offset:.80}, {opacity:1, offset:1}]);
+  anims.forEach(function(x){ x.pause(); });  // état de départ affiché sous le préchargeur
+
+  function play(){ anims.forEach(function(x){ x.play(); }); }
+  var go = function(){ setTimeout(play, 450); };  // après la disparition du préchargeur
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
+  // Redimensionnement : on termine l'ouverture et on rend la main au CSS
+  window.addEventListener('resize', function(){ anims.forEach(function(x){ x.finish(); x.cancel(); }); anims = []; }, {once:true});
 })();
 
 /* ── REVEAL ON SCROLL ── */

@@ -224,6 +224,51 @@
   /* ---------- hero : panneau incliné + coordonnées (inspiré de 21st.dev hero-section-2) ---------- */
   .hero-bar{display:block;width:80px;height:4px;border-radius:2px;background:var(--blue);margin-top:28px;}
   .hero-bar + .lede{margin-top:24px;}
+  /* ---------- Haut de page « pilule » (inspiré de Wild Pil, MotionSites) ---------- */
+  .hp{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;padding:104px 6vw 36px;display:flex;flex-direction:column;background:var(--paper);}
+  .hp>*{position:relative;}
+  .hp-bg{position:absolute;inset:0;pointer-events:none;}
+  .hp-bg svg{width:100%;height:100%;display:block;}
+  .hp-top.hero-info{margin-top:0;padding-top:0;border-top:0;}
+  .hp-word{flex:1;display:flex;align-items:center;justify-content:center;column-gap:.085em;margin:28px 0;
+    font-family:'Archivo',sans-serif;font-weight:800;font-stretch:112%;font-size:min(19.6vh,13.2vw);letter-spacing:-.045em;line-height:.8;color:var(--blue);}
+  .hp-l{display:block;}
+  .hp-pill{position:relative;flex:none;width:3.62em;height:1.81em;border-radius:999px;overflow:hidden;background:#d8d3cf;}
+  .hp-media{position:absolute;left:50%;top:50%;width:max(100%,4.2em);height:1.81em;transform:translate(-50%,-50%);}
+  .hp-slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1s ease;}
+  .hp-slide.on{opacity:1;}
+  .hp-slide img{width:100%;height:100%;object-fit:cover;display:block;}
+  .hp-slide.on img{animation:hpZoom 7s ease-out both;}
+  .hp-paused .hp-slide.on img{animation-play-state:paused;}
+  @keyframes hpZoom{from{transform:scale(1.12);}to{transform:scale(1);}}
+  .hp-slide figcaption{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);white-space:nowrap;
+    font:600 13px/1.3 'Archivo',sans-serif;letter-spacing:0;color:#fff;background:rgba(11,16,32,.55);backdrop-filter:blur(6px);padding:6px 13px;border-radius:999px;}
+  .hp-line{position:absolute;inset:0;background:#b9b9b9;opacity:0;pointer-events:none;}
+  .hp-pause{position:absolute;right:7%;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;
+    display:grid;place-items:center;color:#fff;background:rgba(11,16,32,.38);backdrop-filter:blur(6px);}
+  .hp-pause:hover{background:rgba(11,16,32,.6);}
+  .hp-pause svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
+  .hp-pause path[d^="M8 5"]{fill:currentColor;}
+  .hp-foot{display:flex;align-items:flex-end;gap:32px;}
+  .hp-text{max-width:720px;}
+  .hp-text .hero-services{max-width:none;}
+  .hp-text h1{font-size:clamp(24px,2.3vw,32px);font-weight:600;line-height:1.15;letter-spacing:-.01em;}
+  .hp-text .hero-services{margin-top:14px;}
+  .hp-rule{flex:1;height:1px;background:#a9a9a6;margin-bottom:24px;min-width:40px;}
+  .hp-cta{display:flex;flex-direction:column;gap:10px;}
+  .hp-cta>*{text-align:center;justify-content:center;}
+  @media(max-width:1100px){.hp-foot{flex-wrap:wrap;}.hp-rule{display:none;}.hp-cta{flex-direction:row;flex-wrap:wrap;}}
+  @media(max-width:720px){
+    .hp{min-height:0;padding:88px 20px 28px;}
+    .hp-top.hero-info{gap:8px 18px;font-size:13px;}
+    .hp-word{flex:none;flex-direction:column;row-gap:.1em;font-size:min(24vw,12vh);margin:20px 0 26px;}
+    .hp-pill{width:calc(100vw - 40px);height:calc((100vw - 40px) / 1.85);}
+    .hp-media{width:calc(100vw - 40px);height:calc((100vw - 40px) / 1.85);}
+    .hp-foot{flex-direction:column;align-items:stretch;gap:22px;}
+    .hp-cta>*{flex:1 1 100%;}
+  }
+  @media(prefers-reduced-motion:reduce){.hp-slide.on img{animation:none;}}
+
   .hero-services{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;max-width:600px;}
   .hero-services a{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600;border:1px solid var(--line);color:var(--ink-soft);transition:border-color .15s ease,background-color .15s ease;}
   .hero-services a.hs-on{background:var(--blue-tint);border-color:var(--blue-tint);color:var(--blue-deep);}
