@@ -30,6 +30,9 @@
 .ec-textbtn{background:none;border:none;color:var(--blue);font-weight:600;font-size:13.5px;cursor:pointer;padding:6px 0;}
 .ec-textbtn:hover{text-decoration:underline;}
 .ec-textbtn.ec-danger{color:#d12c2c;}
+.ec-auth-title{font-size:24px;margin-bottom:2px;}
+.ec-switch{margin-top:6px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:13.5px;color:#5b6270;}
+.ec-form .ec-switch .ec-textbtn{display:inline;margin:0;padding:6px 2px;}
 .ec-form .ec-textbtn{display:block;margin:10px auto 0;}
 
 /* Chargement */

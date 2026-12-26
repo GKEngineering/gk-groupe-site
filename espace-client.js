@@ -88,6 +88,8 @@ function mesurer(evenement, params){
     btn.addEventListener('click', function(){
       $$('[data-auth-tab]').forEach(function(b){ b.classList.toggle('active', b === btn); });
       $$('[data-auth-panel]').forEach(function(p){ p.hidden = p.dataset.authPanel !== btn.dataset.authTab; });
+      // Le lien cliqué vient d'être masqué avec son formulaire : le focus passe au premier champ de l'autre
+      var champ = $('[data-auth-panel="' + btn.dataset.authTab + '"] input'); if(champ) champ.focus();
       setMsg($('#auth-msg'), '');
       $('#btn-resend').hidden = true;
     });
